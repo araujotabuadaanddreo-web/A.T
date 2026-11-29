@@ -28,11 +28,7 @@
       background: var(--fondo);
       color: var(--texto);
       padding-top: 132px;
-      padding-bottom: 95px;
-    }
-
-    @media (min-width: 768px) {
-      body { padding-top: 96px; padding-bottom: 40px; }
+      padding-bottom: 130px;
     }
 
     /* ENCABEZADO */
@@ -177,6 +173,7 @@
     }
 
     @media (min-width: 768px) {
+      body { padding-top: 96px; padding-bottom: 40px; }
       .encabezado-top { flex-direction: row; align-items: center; }
       .buscador-wrap { max-width: 520px; margin: 0 16px; }
       .logo { font-size: 2.4rem; }
@@ -307,19 +304,19 @@
     /* CARRITO FLOTANTE */
     .carrito-flotante {
       position: fixed;
-      right: 20px;
-      bottom: 84px;
+      right: 16px;
+      bottom: 78px;
       z-index: 1800;
       background: var(--verde);
       color: #fff;
       border: none;
       border-radius: 999px;
-      padding: 12px 18px;
+      padding: 10px 15px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       cursor: pointer;
       box-shadow: 0 8px 24px rgba(5, 150, 105, 0.35);
       transition: transform 0.2s ease, background 0.2s ease;
@@ -329,6 +326,8 @@
       .carrito-flotante {
         right: 26px;
         bottom: 26px;
+        padding: 12px 18px;
+        font-size: 0.9rem;
       }
     }
 
@@ -834,6 +833,19 @@
       { id: "PRD-1004", producto: "Pantalón Cargo Streetwear Negro", categoria: "Pantalones", stock: 3, precio: 89.50, tallas: ["S", "M", "L", "XL"], imagen: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=600&q=80", resenas: [] }
     ];
 
+    function normalizarListaProductos(lista) {
+      return lista.map((item, i) => ({
+        id: item.id || ("PRD-" + (1001 + i)),
+        producto: item.producto || item.name || "Producto",
+        categoria: item.categoria || item.category || "General",
+        stock: Number(item.stock ?? 0),
+        precio: Number(item.precio ?? item.price ?? 0),
+        tallas: Array.isArray(item.tallas) && item.tallas.length ? item.tallas : (item.sizes || ["S", "M", "L", "XL"]),
+        imagen: item.imagen || item.image || "https://via.placeholder.com/400x450?text=Sin+Foto",
+        resenas: Array.isArray(item.resenas) ? item.resenas : (item.reviews || [])
+      }));
+    }
+
     function cargarInventarioConectado() {
       const guardado = localStorage.getItem("mi_inventario");
       if (!guardado) {
@@ -842,16 +854,7 @@
       }
       try {
         const lista = JSON.parse(guardado);
-        return lista.map((item, i) => ({
-          id: item.id || ("PRD-" + (1001 + i)),
-          producto: item.producto || item.name || "Producto",
-          categoria: item.categoria || item.category || "General",
-          stock: Number(item.stock ?? 0),
-          precio: Number(item.precio ?? item.price ?? 0),
-          tallas: Array.isArray(item.tallas) && item.tallas.length ? item.tallas : (item.sizes || ["S", "M", "L", "XL"]),
-          imagen: item.imagen || item.image || "https://via.placeholder.com/400x450?text=Sin+Foto",
-          resenas: Array.isArray(item.resenas) ? item.resenas : (item.reviews || [])
-        }));
+        return normalizarListaProductos(lista);
       } catch {
         return [...PRODUCTOS_BASE];
       }
@@ -1257,9 +1260,35 @@
       abrirPerfil();
     }
 
+    async function sincronizarTiendaDesdeNube() {
+      const cfg = JSON.parse(localStorage.getItem("mi_config_nube") || '{"url":"","key":""}');
+      if (!cfg.url || !cfg.key) return;
+      try {
+        const res = await fetch(cfg.url + "/rest/v1/catalogo_tienda?id=eq.andreoat&select=datos", {
+          headers: {
+            "apikey": cfg.key,
+            "Authorization": "Bearer " + cfg.key
+          }
+        });
+        if (!res.ok) return;
+        const filas = await res.json();
+        if (Array.isArray(filas) && filas.length && filas[0].datos && Array.isArray(filas[0].datos.inventario)) {
+          productos = normalizarListaProductos(filas[0].datos.inventario);
+          localStorage.setItem("mi_inventario", JSON.stringify(productos));
+          if (filas[0].datos.datosPago) {
+            localStorage.setItem("mi_datos_pago", JSON.stringify(filas[0].datos.datosPago));
+          }
+          renderCategorias();
+          renderProductos();
+          renderCarrito();
+        }
+      } catch (e) {}
+    }
+
     renderCategorias();
     renderProductos();
     renderCarrito();
+    sincronizarTiendaDesdeNube();
   </script>
 </body>
 </html>
