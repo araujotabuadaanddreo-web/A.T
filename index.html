@@ -279,7 +279,6 @@
       color: var(--verde);
     }
 
-    /* MINIATURAS DE COLORES / FOTOS */
     .variantes-mini {
       display: flex;
       gap: 5px;
@@ -974,7 +973,7 @@
     function sanearCarrito(lista) {
       if (!Array.isArray(lista)) return [];
       return lista
-        .filter(item => item && item.id && item.nombre)
+        .filter(item => item && item.id && item.nombre && !isNaN(Number(item.precio)))
         .map(item => ({
           id: String(item.id),
           nombre: String(item.nombre),
@@ -988,6 +987,7 @@
 
     let productos = cargarInventarioConectado();
     let carrito = sanearCarrito(JSON.parse(localStorage.getItem("andreoat_cart") || "[]"));
+    localStorage.setItem("andreoat_cart", JSON.stringify(carrito));
     let usuario = JSON.parse(localStorage.getItem("andreoat_user") || "null");
     let pedidos = JSON.parse(localStorage.getItem("andreoat_orders") || "[]");
 
