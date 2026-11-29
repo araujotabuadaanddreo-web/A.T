@@ -28,7 +28,7 @@
       background: var(--fondo);
       color: var(--texto);
       padding-top: 132px;
-      padding-bottom: 152px;
+      padding-bottom: 156px;
     }
 
     /* ENCABEZADO */
@@ -305,7 +305,7 @@
     .carrito-flotante {
       position: fixed;
       right: 16px;
-      bottom: 98px;
+      bottom: 102px;
       z-index: 1800;
       background: var(--verde);
       color: #fff;
@@ -586,7 +586,7 @@
     /* BARRA INFERIOR MÓVIL */
     .barra-movil {
       position: fixed;
-      bottom: 24px;
+      bottom: 26px;
       left: 14px;
       right: 14px;
       background: #fff;
@@ -637,12 +637,12 @@
 
     .aviso {
       position: fixed;
-      bottom: 162px;
+      bottom: 166px;
       left: 50%;
       transform: translateX(-50%);
       background: #1a1a1a;
       color: #fff;
-      padding: 8px 16px;
+      padding: 9px 16px;
       border-radius: 20px;
       font-size: 0.84rem;
       opacity: 0;
@@ -1518,9 +1518,9 @@
       abrirPerfil();
     }
 
-    /* CONTROL DEL BOTÓN REGRESAR DEL CELULAR: 1 toque retrocede/avisa, 2 toques seguidos sale */
+    /* CONTROL DE BOTÓN REGRESAR: 1 toque retrocede dentro de la app o avisa; 2 toques seguidos sale */
     let ultimoToqueRegresar = 0;
-    let salidaConfirmadaPorDobleToque = false;
+    let bloqueandoSalida = false;
 
     function hayVistaAbiertaParaRetroceder() {
       const modalActivo = document.querySelector(".modal.activo");
@@ -1535,16 +1535,15 @@
       return null;
     }
 
-    function prepararTrapHistorial() {
+    function asegurarEntradaHistorial() {
       try {
-        if (!window.history.state || !window.history.state.andreoatTrap) {
-          window.history.pushState({ andreoatTrap: true }, "", window.location.href);
-        }
+        window.history.pushState({ andreoAtGuard: Date.now() }, "", window.location.href);
       } catch (e) {}
     }
 
     window.addEventListener("popstate", () => {
-      if (salidaConfirmadaPorDobleToque) {
+      if (bloqueandoSalida) {
+        bloqueandoSalida = false;
         return;
       }
 
@@ -1555,34 +1554,35 @@
       const vistaAbierta = hayVistaAbiertaParaRetroceder();
 
       if (esDobleToque) {
-        salidaConfirmadaPorDobleToque = true;
-        mostrarAviso("Saliendo...");
+        bloqueandoSalida = true;
+        mostrarAviso("Saliendo de la aplicación...");
         setTimeout(() => {
-          if (window.history.length > 1) {
-            window.history.go(-1);
-          } else {
+          try {
             window.close();
+          } catch (e) {}
+          if (window.history.length > 2) {
+            window.history.go(-2);
           }
-        }, 80);
+        }, 60);
         return;
       }
 
-      // Primer toque: reinsertamos el estado para no salir de golpe
-      prepararTrapHistorial();
+      // Primer toque: reponemos el estado actual para evitar salir de golpe
+      asegurarEntradaHistorial();
 
       if (vistaAbierta) {
         if (vistaAbierta.tipo === "modal") {
           vistaAbierta.el.classList.remove("activo");
-          mostrarAviso("Retrocediste. Toca regresar 2 veces rápido para salir");
+          mostrarAviso("Ventana cerrada. Toca regresar 2 veces rápido para salir");
         } else if (vistaAbierta.tipo === "carrito") {
           abrirCarrito(false);
-          mostrarAviso("Cerraste el carrito. Toca regresar 2 veces rápido para salir");
+          mostrarAviso("Carrito cerrado. Toca regresar 2 veces rápido para salir");
         } else if (vistaAbierta.tipo === "detalle") {
           irInicio();
-          mostrarAviso("Volviste al catálogo. Toca regresar 2 veces rápido para salir");
+          mostrarAviso("Regresaste al inicio. Toca regresar 2 veces rápido para salir");
         }
       } else {
-        mostrarAviso("Toca regresar 2 veces seguidas para salir de la app");
+        mostrarAviso("Toca regresar 2 veces seguidas para salir");
       }
     });
 
@@ -1611,7 +1611,7 @@
       } catch (e) {}
     }
 
-    prepararTrapHistorial();
+    asegurarEntradaHistorial();
     renderCategorias();
     renderProductos();
     renderCarrito();
