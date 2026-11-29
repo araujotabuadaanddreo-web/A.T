@@ -268,6 +268,7 @@
             margin: 0;
         }
 
+        /* FILA DE PRODUCTO: ARRIBA FOTOS + DATOS, ABAJO BOTONES */
         li.fila-producto {
             display: flex;
             flex-direction: column;
@@ -276,32 +277,116 @@
             background-color: #1d2329;
             border: 1px solid #2b323a;
             border-radius: 10px;
-            padding: 12px;
-            margin-bottom: 10px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
             min-width: 0;
         }
 
+        .parte-superior-prod {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .tira-imagenes-prod {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            min-width: 0;
+        }
+
+        .tarjeta-foto-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            background-color: #15191d;
+            border: 1px solid #2f3740;
+            border-radius: 8px;
+            padding: 4px;
+            max-width: 82px;
+        }
+
+        .tarjeta-foto-item.principal {
+            border-color: #1db954;
+        }
+
+        .miniatura-producto {
+            width: 58px;
+            height: 58px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #343b42;
+            background-color: #14181b;
+            flex-shrink: 0;
+            display: block;
+        }
+
         @media (min-width: 720px) {
-            li.fila-producto {
-                flex-direction: row;
-                align-items: center;
-                justify-content: space-between;
-                padding: 12px 14px;
+            .miniatura-producto {
+                width: 64px;
+                height: 64px;
+            }
+        }
+
+        .etiqueta-foto-mini {
+            font-size: 10px;
+            color: #cbd5e1;
+            max-width: 64px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-align: center;
+        }
+
+        .btn-add-foto-arriba {
+            width: 66px;
+            height: 76px;
+            border-radius: 8px;
+            border: 1px dashed #1db954;
+            background-color: #142219;
+            color: #4ade80;
+            font-size: 11px;
+            font-weight: bold;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            padding: 4px;
+            flex-shrink: 0;
+        }
+
+        .sin-imagen {
+            width: 58px;
+            height: 58px;
+            border-radius: 6px;
+            border: 1px dashed #373e46;
+            background-color: #14181b;
+            color: #64748b;
+            font-size: 10.5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        @media (min-width: 720px) {
+            .sin-imagen {
+                width: 64px;
+                height: 64px;
             }
         }
 
         .info-producto {
             display: flex;
-            align-items: flex-start;
+            align-items: center;
             gap: 11px;
             min-width: 0;
             flex: 1;
-        }
-
-        @media (min-width: 720px) {
-            .info-producto {
-                align-items: center;
-            }
         }
 
         .detalle-texto {
@@ -331,83 +416,15 @@
             overflow-wrap: anywhere;
         }
 
-        .miniatura-producto {
-            width: 58px;
-            height: 58px;
-            object-fit: cover;
-            border-radius: 8px;
-            border: 1px solid #343b42;
-            background-color: #14181b;
-            flex-shrink: 0;
-        }
-
-        @media (min-width: 720px) {
-            .miniatura-producto {
-                width: 64px;
-                height: 64px;
-            }
-        }
-
-        .sin-imagen {
-            width: 58px;
-            height: 58px;
-            border-radius: 8px;
-            border: 1px dashed #373e46;
-            background-color: #14181b;
-            color: #64748b;
-            font-size: 10.5px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            flex-shrink: 0;
-        }
-
-        @media (min-width: 720px) {
-            .sin-imagen {
-                width: 64px;
-                height: 64px;
-            }
-        }
-
-        .variantes-admin-chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 4px;
-        }
-
-        .chip-color-admin {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            background-color: #14181c;
-            border: 1px solid #323942;
-            border-radius: 6px;
-            padding: 2px 7px;
-            font-size: 11px;
-            color: #e2e8f0;
-        }
-
-        .chip-color-admin img {
-            width: 18px;
-            height: 18px;
-            object-fit: cover;
-            border-radius: 4px;
-        }
-
+        /* PARTE INFERIOR: BOTONES ORDENADOS */
         .panel-acciones-prod {
             display: flex;
             flex-direction: column;
             align-items: stretch;
-            gap: 6px;
+            gap: 8px;
+            padding-top: 10px;
+            border-top: 1px solid #2b323a;
             min-width: 0;
-        }
-
-        @media (min-width: 720px) {
-            .panel-acciones-prod {
-                align-items: flex-end;
-            }
         }
 
         .acciones {
@@ -1891,21 +1908,25 @@
                     : "<span class='sin-imagen'>Sin foto</span>";
 
                 html += "<li class='fila-producto'>" +
-                    "<span class='info-producto'>" +
-                        htmlImgCarrito +
-                        "<span class='detalle-texto'>" +
-                            "<span class='linea-titulo'>" +
-                                "<strong>" + nombreActual + "</strong> " +
-                                "<span class='codigo-producto'>" + item.idProducto + "</span>" +
+                    "<div class='parte-superior-prod'>" +
+                        "<span class='info-producto'>" +
+                            htmlImgCarrito +
+                            "<span class='detalle-texto'>" +
+                                "<span class='linea-titulo'>" +
+                                    "<strong>" + nombreActual + "</strong> " +
+                                    "<span class='codigo-producto'>" + item.idProducto + "</span>" +
+                                "</span>" +
+                                "<span class='linea-meta'>S/ " + precioActual.toFixed(2) + " c/u — Subtotal: <strong>S/ " + subtotal.toFixed(2) + "</strong></span>" +
                             "</span>" +
-                            "<span class='linea-meta'>S/ " + precioActual.toFixed(2) + " c/u — Subtotal: <strong>S/ " + subtotal.toFixed(2) + "</strong></span>" +
                         "</span>" +
-                    "</span>" +
-                    "<div class='acciones'>" +
-                        "<button type='button' class='btn-vender' onclick='cambiarCantidadCarrito(" + i + ", -1)'>-</button>" +
-                        "<input type='number' class='input-cantidad' min='1' value='" + item.cantidad + "' onchange='fijarCantidadCarrito(" + i + ", this.value)'>" +
-                        "<button type='button' class='btn-reponer' onclick='cambiarCantidadCarrito(" + i + ", 1)'>+</button>" +
-                        "<button type='button' class='btn-eliminar' onclick='quitarDelCarrito(" + i + ")'>Quitar</button>" +
+                    "</div>" +
+                    "<div class='panel-acciones-prod'>" +
+                        "<div class='acciones'>" +
+                            "<button type='button' class='btn-vender' onclick='cambiarCantidadCarrito(" + i + ", -1)'>-</button>" +
+                            "<input type='number' class='input-cantidad' min='1' value='" + item.cantidad + "' onchange='fijarCantidadCarrito(" + i + ", this.value)'>" +
+                            "<button type='button' class='btn-reponer' onclick='cambiarCantidadCarrito(" + i + ", 1)'>+</button>" +
+                            "<button type='button' class='btn-eliminar' onclick='quitarDelCarrito(" + i + ")'>Quitar</button>" +
+                        "</div>" +
                     "</div>" +
                     "</li>";
             }
@@ -2165,20 +2186,42 @@
                     ? " <span class='sin-stock'>(Sin stock)</span>"
                     : (stockBajo ? " <span class='stock-bajo-badge'>Stock bajo (mín. " + minStock + ")</span>" : "");
 
-                let htmlImagen = prodObj.imagen
-                    ? "<img src='" + prodObj.imagen + "' alt='" + prodObj.producto + "' class='miniatura-producto'>"
-                    : "<span class='sin-imagen'>Sin foto</span>";
-
+                /* Tira superior de imágenes: portada + variantes de color + botón agregar */
+                let fotosArriba = [];
+                if (prodObj.imagen) {
+                    fotosArriba.push({ color: "Principal", imagen: prodObj.imagen, principal: true });
+                }
                 let variantes = Array.isArray(prodObj.variantesColor) ? prodObj.variantesColor : [];
-                let htmlVariantes = variantes.length
-                    ? "<div class='variantes-admin-chips'>" + variantes.map(function(v) {
-                        return "<span class='chip-color-admin'><img src='" + v.imagen + "' alt='" + v.color + "'>" + v.color + "</span>";
-                    }).join("") + "</div>"
-                    : "";
+                for (let vIdx = 0; vIdx < variantes.length; vIdx++) {
+                    let vItem = variantes[vIdx];
+                    if (vItem && vItem.imagen) {
+                        fotosArriba.push({ color: vItem.color || ("Color " + (vIdx + 1)), imagen: vItem.imagen, principal: false });
+                    }
+                }
+
+                let htmlTiraFotos = "<div class='tira-imagenes-prod'>";
+                if (fotosArriba.length === 0) {
+                    htmlTiraFotos += "<div class='tarjeta-foto-item'><span class='sin-imagen'>Sin foto</span><span class='etiqueta-foto-mini'>Vacío</span></div>";
+                } else {
+                    for (let fIdx = 0; fIdx < fotosArriba.length; fIdx++) {
+                        let fObj = fotosArriba[fIdx];
+                        htmlTiraFotos +=
+                            "<div class='tarjeta-foto-item" + (fObj.principal ? " principal" : "") + "'>" +
+                                "<img src='" + fObj.imagen + "' alt='" + fObj.color + "' class='miniatura-producto'>" +
+                                "<span class='etiqueta-foto-mini'>" + fObj.color + "</span>" +
+                            "</div>";
+                    }
+                }
+                htmlTiraFotos +=
+                    "<button type='button' class='btn-add-foto-arriba' onclick='abrirAgregarColorImagenAdmin(" + i + ")'>" +
+                        "<span style='font-size:15px; line-height:1;'>+</span>" +
+                        "<span>Agregar</span>" +
+                    "</button>" +
+                "</div>";
 
                 html += "<li class='" + clasesFila.join(" ") + "'>" +
-                    "<span class='info-producto'>" +
-                        htmlImagen +
+                    "<div class='parte-superior-prod'>" +
+                        htmlTiraFotos +
                         "<span class='detalle-texto'>" +
                             "<span class='linea-titulo'>" +
                                 "<span class='num-producto'>" + (i + 1) + ".</span> " +
@@ -2188,22 +2231,21 @@
                                 etiquetaEstado +
                             "</span>" +
                             "<span class='linea-meta'>Stock: <strong>" + prodObj.stock + "</strong> (Mín: " + minStock + ") | Precio: <strong>S/ " + precioUnitario.toFixed(2) + "</strong></span>" +
-                            htmlVariantes +
                         "</span>" +
-                    "</span>" +
+                    "</div>" +
                     "<div class='panel-acciones-prod'>" +
                         "<div class='acciones'>" +
                             "<button type='button' class='btn-carrito' onclick='agregarAlCarrito(" + i + ", false)'" + (agotado ? " disabled" : "") + ">+ Carrito</button>" +
                             "<button type='button' class='btn-ir-carrito' onclick='agregarAlCarrito(" + i + ", true)'" + (agotado ? " disabled" : "") + ">Ir al carrito</button>" +
                             "<button type='button' class='btn-vender' onclick='venderProducto(" + i + ", 1)'>-1</button>" +
                             "<button type='button' class='btn-reponer' onclick='reponerProducto(" + i + ", 1)'>+1</button>" +
-                        "</div>" +
-                        "<div class='acciones'>" +
                             "<input type='number' id='cant-" + i + "' class='input-cantidad' min='1' value='1'>" +
                             "<button type='button' class='btn-vender' onclick='venderProducto(" + i + ", obtenerCantidadFila(" + i + "))'>Vender</button>" +
                             "<button type='button' class='btn-reponer' onclick='reponerProducto(" + i + ", obtenerCantidadFila(" + i + "))'>Reponer</button>" +
-                            "<button type='button' class='btn-imagen' onclick='abrirSelectorImagen(" + i + ")'>Imagen</button>" +
-                            "<button type='button' class='btn-color-img' onclick='abrirAgregarColorImagenAdmin(" + i + ")'>+ Color/Img</button>" +
+                        "</div>" +
+                        "<div class='acciones'>" +
+                            "<button type='button' class='btn-imagen' onclick='abrirSelectorImagen(" + i + ")'>Cambiar principal</button>" +
+                            "<button type='button' class='btn-color-img' onclick='abrirAgregarColorImagenAdmin(" + i + ")'>+ Agregar color/img</button>" +
                             "<button type='button' class='btn-editar' onclick='editarNombre(" + i + ")'>Nombre</button>" +
                             "<button type='button' class='btn-editar' onclick='editarPrecio(" + i + ")'>Precio</button>" +
                             "<button type='button' class='btn-eliminar' onclick='eliminarProducto(" + i + ")'>Eliminar</button>" +
