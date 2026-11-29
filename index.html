@@ -28,10 +28,9 @@
       background: var(--fondo);
       color: var(--texto);
       padding-top: 132px;
-      padding-bottom: 185px;
+      padding-bottom: 130px;
     }
 
-    /* ENCABEZADO */
     .encabezado {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -87,7 +86,6 @@
       color: #854d0e;
     }
 
-    /* BUSCADOR */
     .buscador-wrap {
       position: relative;
       width: 100%;
@@ -141,7 +139,6 @@
 
     .sugerencia-item:hover { background: #f3f4f6; }
 
-    /* CATEGORÍAS */
     .categorias {
       max-width: 1320px;
       margin: 4px auto 0;
@@ -179,7 +176,6 @@
       .logo { font-size: 2.4rem; }
     }
 
-    /* FILTRO DE TALLAS */
     .filtro-tallas {
       max-width: 1320px;
       margin: 10px auto;
@@ -206,7 +202,6 @@
       color: var(--verde);
     }
 
-    /* CATÁLOGO */
     .contenedor {
       max-width: 1320px;
       margin: 0 auto;
@@ -232,11 +227,30 @@
       cursor: pointer;
     }
 
-    .tarjeta img {
+    .tarjeta-img-wrap {
+      position: relative;
       width: 100%;
       height: 175px;
-      object-fit: cover;
       background: #eee;
+    }
+
+    .tarjeta img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .etiqueta-color-activa {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      background: rgba(17, 24, 39, 0.82);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
     }
 
     .tarjeta-cuerpo {
@@ -244,7 +258,7 @@
       display: flex;
       flex-direction: column;
       flex: 1;
-      gap: 5px;
+      gap: 6px;
     }
 
     .titulo-prod {
@@ -263,6 +277,42 @@
       font-size: 1.08rem;
       font-weight: 900;
       color: var(--verde);
+    }
+
+    /* MINIATURAS DE COLORES / FOTOS */
+    .variantes-mini {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .variante-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      border-radius: 6px;
+      padding: 2px 5px 2px 2px;
+      cursor: pointer;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #374151;
+    }
+
+    .variante-btn img {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      object-fit: cover;
+    }
+
+    .variante-btn.activa {
+      border-color: var(--verde);
+      background: #ecfdf5;
+      color: #065f46;
+      box-shadow: 0 0 0 1px var(--verde);
     }
 
     .tallas-mini {
@@ -301,11 +351,10 @@
 
     .btn-agregar:disabled { background: #9ca3af; cursor: not-allowed; }
 
-    /* CARRITO FLOTANTE */
     .carrito-flotante {
       position: fixed;
       right: 16px;
-      bottom: 132px;
+      bottom: 78px;
       z-index: 1800;
       background: var(--verde);
       color: #fff;
@@ -336,9 +385,7 @@
       transform: translateY(-2px);
     }
 
-    .carrito-flotante.pulso {
-      transform: scale(1.06);
-    }
+    .carrito-flotante.pulso { transform: scale(1.06); }
 
     .flotante-badge {
       background: #111;
@@ -354,7 +401,6 @@
       padding: 0 6px;
     }
 
-    /* DETALLE */
     .vista-detalle {
       display: none;
       max-width: 1050px;
@@ -386,7 +432,7 @@
 
     @media (min-width: 768px) { .detalle-caja { grid-template-columns: 1fr 1fr; } }
 
-    .detalle-caja img {
+    .detalle-caja img.foto-principal {
       width: 100%;
       height: 320px;
       object-fit: cover;
@@ -407,7 +453,6 @@
       font-size: 0.85rem;
     }
 
-    /* CARRITO LATERAL */
     .fondo-oscuro {
       position: fixed;
       inset: 0;
@@ -422,7 +467,7 @@
       position: fixed;
       top: 0; right: -100%;
       width: 100%;
-      max-width: 400px;
+      max-width: 380px;
       height: 100%;
       background: #fff;
       z-index: 2100;
@@ -448,13 +493,6 @@
       align-items: stretch;
       gap: 8px;
       background: #fafafa;
-      padding-bottom: 68px;
-    }
-
-    @media (min-width: 768px) {
-      .carrito-pie {
-        padding-bottom: 16px;
-      }
     }
 
     .carrito-lista {
@@ -477,47 +515,6 @@
       height: 58px;
       object-fit: cover;
       border-radius: 6px;
-      background: #f3f4f6;
-      flex-shrink: 0;
-    }
-
-    .controles-cant-carrito {
-      display: flex;
-      gap: 5px;
-      align-items: center;
-      flex-shrink: 0;
-    }
-
-    .btn-cant-mini {
-      width: 24px;
-      height: 24px;
-      border: 1px solid #d1d5db;
-      background: #fff;
-      color: #111;
-      border-radius: 6px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .btn-eliminar-item {
-      border: 1px solid #fecaca;
-      background: #fef2f2;
-      color: #dc2626;
-      border-radius: 6px;
-      padding: 4px 7px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .btn-eliminar-item:hover {
-      background: #fee2e2;
     }
 
     .btn-principal {
@@ -533,7 +530,6 @@
 
     .btn-principal:disabled { background: #ccc; cursor: not-allowed; }
 
-    /* MODALES */
     .modal {
       position: fixed;
       inset: 0;
@@ -550,7 +546,7 @@
     .modal-caja {
       background: #fff;
       width: 100%;
-      max-width: 400px;
+      max-width: 390px;
       border-radius: 14px;
       padding: 18px;
       max-height: 90vh;
@@ -579,32 +575,28 @@
     }
 
     .pago-box img {
-      width: 148px;
-      height: 148px;
+      width: 135px;
+      height: 135px;
       object-fit: contain;
       margin: 8px auto;
       display: block;
       background: #fff;
-      border: 1px solid #e5e7eb;
       border-radius: 8px;
-      padding: 6px;
+      padding: 4px;
     }
 
-    /* BARRA INFERIOR MÓVIL */
     .barra-movil {
       position: fixed;
-      bottom: 58px;
-      left: 14px;
-      right: 14px;
+      bottom: 14px;
+      left: 12px; right: 12px;
       background: #fff;
-      border: 1px solid #d1d5db;
-      border-radius: 20px;
+      border: 1px solid var(--borde);
+      border-radius: 16px;
       display: flex;
       justify-content: space-around;
-      align-items: center;
-      padding: 10px 8px;
+      padding: 8px 0;
       z-index: 1500;
-      box-shadow: 0 6px 22px rgba(0,0,0,0.16);
+      box-shadow: 0 4px 18px rgba(0,0,0,0.12);
     }
 
     @media (min-width: 768px) { .barra-movil { display: none; } }
@@ -612,52 +604,40 @@
     .barra-movil button {
       background: none;
       border: none;
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: #374151;
+      font-size: 0.72rem;
+      color: #6b7280;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 4px;
-      padding: 4px 10px;
-      min-width: 58px;
+      gap: 2px;
       position: relative;
-    }
-
-    .barra-movil button i {
-      font-size: 1rem;
     }
 
     .badge-cant {
       position: absolute;
-      top: -2px;
-      right: 6px;
-      background: var(--verde);
+      top: -4px; right: 4px;
+      background: #111;
       color: #fff;
-      font-size: 0.64rem;
-      font-weight: 800;
-      padding: 1px 6px;
-      border-radius: 10px;
+      font-size: 0.62rem;
+      padding: 1px 5px;
+      border-radius: 8px;
     }
 
     .aviso {
       position: fixed;
-      bottom: 196px;
+      bottom: 142px;
       left: 50%;
       transform: translateX(-50%);
       background: #1a1a1a;
       color: #fff;
-      padding: 9px 16px;
+      padding: 8px 16px;
       border-radius: 20px;
       font-size: 0.84rem;
       opacity: 0;
       transition: opacity 0.25s;
       z-index: 3000;
       pointer-events: none;
-      max-width: 90vw;
-      text-align: center;
     }
 
     @media (min-width: 768px) {
@@ -689,7 +669,7 @@
 
       <div class="buscador-wrap" id="buscadorWrap">
         <div class="buscador">
-          <input type="text" id="inputBuscar" placeholder="Buscar prendas o categorías..." autocomplete="off" oninput="buscarProducto()" />
+          <input type="text" id="inputBuscar" placeholder="Buscar prendas, colores o categorías..." autocomplete="off" oninput="buscarProducto()" />
           <button type="button" class="btn-buscar" onclick="buscarProducto()">
             <i class="fa-solid fa-magnifying-glass"></i>
           </button>
@@ -701,7 +681,6 @@
     <nav class="categorias" id="barraCategorias"></nav>
   </header>
 
-  <!-- CATÁLOGO PRINCIPAL -->
   <main id="vistaTienda">
     <section class="filtro-tallas">
       <strong style="font-size:0.84rem; color:var(--suave);">Talla:</strong>
@@ -717,7 +696,6 @@
     </div>
   </main>
 
-  <!-- BOTÓN CARRITO FLOTANTE -->
   <button type="button" class="carrito-flotante" id="btnCarritoFlotante" onclick="abrirCarrito(true)">
     <i class="fa-solid fa-cart-shopping"></i>
     <span>Carrito</span>
@@ -725,22 +703,28 @@
     <span id="totalFlotante">S/ 0.00</span>
   </button>
 
-  <!-- DETALLE DE PRODUCTO -->
   <section class="vista-detalle" id="vistaDetalle">
     <button type="button" class="btn-volver" onclick="irInicio()">
       <i class="fa-solid fa-arrow-left"></i> Volver al catálogo
     </button>
 
     <div class="detalle-caja">
-      <img id="detImg" src="" alt="Producto" />
-      <div style="display:flex; flex-direction:column; gap:10px;">
+      <img id="detImg" class="foto-principal" src="" alt="Producto" />
+      <div style="display:flex; flex-direction:column; gap:12px;">
         <span id="detStock" class="stock-prod"></span>
         <h1 id="detTitulo" style="font-size:1.25rem; text-transform:capitalize;"></h1>
         <div id="detPrecio" class="precio-prod" style="font-size:1.45rem;"></div>
+
+        <div>
+          <strong style="font-size:0.85rem;">Color / Foto: <span id="detColorActual"></span></strong>
+          <div class="variantes-mini" id="detVariantes" style="margin-top:6px;"></div>
+        </div>
+
         <div>
           <strong style="font-size:0.85rem;">Talla: <span id="detTallaActual">M</span></strong>
           <div class="tallas-mini" id="detTallas" style="margin-top:6px;"></div>
         </div>
+
         <button type="button" class="btn-principal" id="detBtnAgregar">
           <i class="fa-solid fa-cart-plus"></i> Agregar al carrito
         </button>
@@ -764,7 +748,6 @@
     </div>
   </section>
 
-  <!-- CARRITO LATERAL -->
   <div class="fondo-oscuro" id="fondoOscuro" onclick="abrirCarrito(false)"></div>
   <aside class="carrito-panel" id="panelCarrito">
     <div class="carrito-cabecera">
@@ -783,7 +766,6 @@
     </div>
   </aside>
 
-  <!-- MODAL CHECKOUT -->
   <div class="modal" id="modalCheckout">
     <div class="modal-caja">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -793,15 +775,15 @@
       <form id="formCheckout">
         <div class="campo">
           <label>Nombre completo</label>
-          <input type="text" id="cliNombre" required placeholder="Ej. Andreo Araujo" />
+          <input type="text" id="cliNombre" required />
         </div>
         <div class="campo">
           <label>Celular / WhatsApp</label>
-          <input type="tel" id="cliCelular" required placeholder="Ej. 920484815" />
+          <input type="tel" id="cliCelular" required />
         </div>
         <div class="campo">
           <label>Dirección</label>
-          <input type="text" id="cliDireccion" required placeholder="Ej. Jr. Ayacucho 123, Huanta" />
+          <input type="text" id="cliDireccion" required />
         </div>
         <div class="campo">
           <label>Método de pago</label>
@@ -814,16 +796,14 @@
 
         <div id="boxPagoYape" class="pago-box">
           <strong id="tituloPagoYape">YAPE — 920 484 815</strong>
-          <img id="qrImgYapeTienda" alt="QR Yape" />
+          <img id="qrImgYapeTienda" src="imagen/qr-yape.png" alt="QR Yape" onerror="this.style.display='none'" />
           <div>Total a transferir: <strong id="montoTransferirYape">S/ 0.00</strong></div>
-          <div style="font-size:0.75rem; color:#6b7280; margin-top:4px;">Escanea el QR o yapea al número indicado</div>
         </div>
 
         <div id="boxPagoPlin" class="pago-box" style="display:none; background:#f0f9ff; border-color:#0284c7;">
           <strong id="tituloPagoPlin">PLIN — 920 484 815</strong>
-          <img id="qrImgPlinTienda" alt="QR Plin" />
+          <img id="qrImgPlinTienda" src="imagen/qr-plin.png" alt="QR Plin" onerror="this.style.display='none'" />
           <div>Total a transferir: <strong id="montoTransferirPlin">S/ 0.00</strong></div>
-          <div style="font-size:0.75rem; color:#6b7280; margin-top:4px;">Escanea el QR o plinea al número indicado</div>
         </div>
 
         <div id="boxPagoTarjeta" class="pago-box" style="display:none; background:#ecfdf5; border-color:#059669; text-align:left;">
@@ -844,13 +824,12 @@
         </div>
 
         <button type="submit" class="btn-principal" style="background:#25d366;">
-          <i class="fa-brands fa-whatsapp"></i> Registrar y enviar por WhatsApp
+          <i class="fa-brands fa-whatsapp"></i> Enviar pedido por WhatsApp
         </button>
       </form>
     </div>
   </div>
 
-  <!-- MODAL PERFIL -->
   <div class="modal" id="modalPerfil">
     <div class="modal-caja">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -861,7 +840,6 @@
     </div>
   </div>
 
-  <!-- MODAL APP -->
   <div class="modal" id="modalApp">
     <div class="modal-caja" style="text-align:center;">
       <strong style="display:block; margin-bottom:8px;">Instalar Andreo At</strong>
@@ -872,7 +850,6 @@
     </div>
   </div>
 
-  <!-- BARRA INFERIOR MÓVIL -->
   <nav class="barra-movil">
     <button type="button" onclick="irInicio()"><i class="fa-solid fa-house"></i><span>Inicio</span></button>
     <button type="button" onclick="document.getElementById('inputBuscar').focus()"><i class="fa-solid fa-magnifying-glass"></i><span>Buscar</span></button>
@@ -890,98 +867,93 @@
     const CLAVE_ADMIN = "61014229";
     const RUTA_ADMIN = "admin.html";
     const TASA_CAMBIO = 3.75;
-    const IMG_FALLBACK = "https://via.placeholder.com/400x450?text=Sin+Foto";
+    const FOTO_FALLBACK = "https://via.placeholder.com/400x450?text=Andreo+At";
 
     const PRODUCTOS_BASE = [
-      { id: "PRD-1001", producto: "Polera Oversize Urban Essential", categoria: "Poleras", stock: 4, precio: 69.90, tallas: ["S", "M", "L", "XL"], imagen: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80", resenas: [] },
-      { id: "PRD-1002", producto: "Casaca Denim Vintage Lavada", categoria: "Casacas", stock: 8, precio: 119.00, tallas: ["M", "L", "XL"], imagen: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=600&q=80", resenas: [] },
-      { id: "PRD-1003", producto: "Polo Boxy Fit Algodón Pima", categoria: "Polos", stock: 12, precio: 45.00, tallas: ["S", "M", "L"], imagen: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80", resenas: [] },
-      { id: "PRD-1004", producto: "Pantalón Cargo Streetwear Negro", categoria: "Pantalones", stock: 3, precio: 89.50, tallas: ["S", "M", "L", "XL"], imagen: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=600&q=80", resenas: [] }
+      {
+        id: "PRD-1001",
+        producto: "Polera Oversize Urban Essential",
+        categoria: "Poleras",
+        stock: 4,
+        precio: 69.90,
+        tallas: ["S", "M", "L", "XL"],
+        imagen: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80",
+        variantes: [
+          { color: "Gris", imagen: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80" },
+          { color: "Negro", imagen: "https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=600&q=80" },
+          { color: "Beige", imagen: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=600&q=80" }
+        ],
+        resenas: []
+      },
+      {
+        id: "PRD-1002",
+        producto: "Casaca Denim Vintage Lavada",
+        categoria: "Casacas",
+        stock: 8,
+        precio: 119.00,
+        tallas: ["M", "L", "XL"],
+        imagen: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=600&q=80",
+        variantes: [
+          { color: "Azul Denim", imagen: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=600&q=80" },
+          { color: "Negro", imagen: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80" }
+        ],
+        resenas: []
+      },
+      {
+        id: "PRD-1003",
+        producto: "Polo Boxy Fit Algodón Pima",
+        categoria: "Polos",
+        stock: 12,
+        precio: 45.00,
+        tallas: ["S", "M", "L"],
+        imagen: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80",
+        variantes: [
+          { color: "Blanco", imagen: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80" },
+          { color: "Negro", imagen: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=600&q=80" }
+        ],
+        resenas: []
+      },
+      {
+        id: "PRD-1004",
+        producto: "Pantalón Cargo Streetwear",
+        categoria: "Pantalones",
+        stock: 3,
+        precio: 89.50,
+        tallas: ["S", "M", "L", "XL"],
+        imagen: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=600&q=80",
+        variantes: [
+          { color: "Negro", imagen: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=600&q=80" },
+          { color: "Verde Oliva", imagen: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=80" }
+        ],
+        resenas: []
+      }
     ];
 
-    function generarQrSvgDataUrl(texto, colorPrincipal) {
-      let hash = 2166136261;
-      for (let i = 0; i < texto.length; i++) {
-        hash ^= texto.charCodeAt(i);
-        hash = Math.imul(hash, 16777619);
+    function normalizarVariantes(item, imgPrincipal) {
+      if (Array.isArray(item.variantes) && item.variantes.length) {
+        return item.variantes.map((v, idx) => ({
+          color: (v && v.color) ? String(v.color) : ("Color " + (idx + 1)),
+          imagen: (v && v.imagen) ? String(v.imagen) : imgPrincipal
+        }));
       }
-      const size = 21;
-      const cell = 6;
-      const pad = 12;
-      const total = size * cell + pad * 2;
-      let rects = `<rect width="${total}" height="${total}" fill="#ffffff"/>`;
-
-      function drawFinder(ox, oy) {
-        rects += `<rect x="${pad + ox * cell}" y="${pad + oy * cell}" width="${7 * cell}" height="${7 * cell}" fill="${colorPrincipal}"/>`;
-        rects += `<rect x="${pad + (ox + 1) * cell}" y="${pad + (oy + 1) * cell}" width="${5 * cell}" height="${5 * cell}" fill="#ffffff"/>`;
-        rects += `<rect x="${pad + (ox + 2) * cell}" y="${pad + (oy + 2) * cell}" width="${3 * cell}" height="${3 * cell}" fill="${colorPrincipal}"/>`;
-      }
-
-      drawFinder(0, 0);
-      drawFinder(size - 7, 0);
-      drawFinder(0, size - 7);
-
-      let seed = hash >>> 0;
-      for (let r = 0; r < size; r++) {
-        for (let c = 0; c < size; c++) {
-          const inTL = r < 8 && c < 8;
-          const inTR = r < 8 && c >= size - 8;
-          const inBL = r >= size - 8 && c < 8;
-          if (inTL || inTR || inBL) continue;
-          seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-          if ((seed & 1) === 1) {
-            rects += `<rect x="${pad + c * cell}" y="${pad + r * cell}" width="${cell}" height="${cell}" fill="#111827"/>`;
-          }
-        }
-      }
-
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${total}" height="${total}" viewBox="0 0 ${total} ${total}">${rects}</svg>`;
-      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      return [{ color: "Clásico", imagen: imgPrincipal }];
     }
 
     function normalizarListaProductos(lista) {
-      if (!Array.isArray(lista)) return [];
       return lista.map((item, i) => {
-        const precioNum = Number(item?.precio ?? item?.price ?? 0);
-        const stockNum = Number(item?.stock ?? 0);
+        const imgPrincipal = (item.imagen || item.image || FOTO_FALLBACK);
         return {
-          id: String(item?.id || ("PRD-" + (1001 + i))),
-          producto: String(item?.producto || item?.name || "Producto"),
-          categoria: String(item?.categoria || item?.category || "General"),
-          stock: Number.isFinite(stockNum) ? Math.max(0, stockNum) : 0,
-          precio: Number.isFinite(precioNum) ? Math.max(0, precioNum) : 0,
-          tallas: Array.isArray(item?.tallas) && item.tallas.length ? item.tallas : (Array.isArray(item?.sizes) && item.sizes.length ? item.sizes : ["S", "M", "L", "XL"]),
-          imagen: String(item?.imagen || item?.image || IMG_FALLBACK),
-          resenas: Array.isArray(item?.resenas) ? item.resenas : (Array.isArray(item?.reviews) ? item.reviews : [])
+          id: item.id || ("PRD-" + (1001 + i)),
+          producto: item.producto || item.name || "Producto",
+          categoria: item.categoria || item.category || "General",
+          stock: Math.max(0, Number(item.stock ?? 0) || 0),
+          precio: Math.max(0, Number(item.precio ?? item.price ?? 0) || 0),
+          tallas: Array.isArray(item.tallas) && item.tallas.length ? item.tallas : (item.sizes || ["S", "M", "L", "XL"]),
+          imagen: imgPrincipal,
+          variantes: normalizarVariantes(item, imgPrincipal),
+          resenas: Array.isArray(item.resenas) ? item.resenas : (item.reviews || [])
         };
       });
-    }
-
-    function normalizarCarrito(lista) {
-      if (!Array.isArray(lista)) return [];
-      const limpios = [];
-      for (const item of lista) {
-        if (!item || typeof item !== "object") continue;
-        const idProd = String(item.id || item.idProducto || "");
-        const prodMatch = productos.find(p => p.id === idProd);
-        const nombreLimpio = String(item.nombre || item.producto || item.name || prodMatch?.producto || "");
-        const precioRaw = Number(item.precio ?? item.price ?? prodMatch?.precio ?? NaN);
-        const cantRaw = Number(item.cantidad ?? item.qty ?? 1);
-
-        if (!nombreLimpio || !Number.isFinite(precioRaw) || precioRaw < 0 || !Number.isFinite(cantRaw) || cantRaw < 1) {
-          continue;
-        }
-
-        limpios.push({
-          id: idProd || (prodMatch?.id || "PRD-1000"),
-          nombre: nombreLimpio,
-          precio: precioRaw,
-          imagen: String(item.imagen || item.image || prodMatch?.imagen || IMG_FALLBACK),
-          talla: String(item.talla || item.size || prodMatch?.tallas?.[0] || "M"),
-          cantidad: Math.floor(cantRaw)
-        });
-      }
-      return limpios;
     }
 
     function cargarInventarioConectado() {
@@ -992,31 +964,42 @@
       }
       try {
         const lista = JSON.parse(guardado);
-        const normalizada = normalizarListaProductos(lista);
-        return normalizada.length ? normalizada : [...PRODUCTOS_BASE];
+        if (!Array.isArray(lista) || !lista.length) return [...PRODUCTOS_BASE];
+        return normalizarListaProductos(lista);
       } catch {
         return [...PRODUCTOS_BASE];
       }
     }
 
-    let productos = cargarInventarioConectado();
-    let carrito = [];
-    try {
-      carrito = normalizarCarrito(JSON.parse(localStorage.getItem("andreoat_cart") || "[]"));
-    } catch {
-      carrito = [];
+    function sanearCarrito(lista) {
+      if (!Array.isArray(lista)) return [];
+      return lista
+        .filter(item => item && item.id && item.nombre)
+        .map(item => ({
+          id: String(item.id),
+          nombre: String(item.nombre),
+          precio: Math.max(0, Number(item.precio) || 0),
+          imagen: String(item.imagen || FOTO_FALLBACK),
+          talla: String(item.talla || "M"),
+          color: String(item.color || "Clásico"),
+          cantidad: Math.max(1, parseInt(item.cantidad, 10) || 1)
+        }));
     }
 
-    let usuario = JSON.parse(localStorage.getItem("andreoat_user")) || null;
-    let pedidos = JSON.parse(localStorage.getItem("andreoat_orders")) || [];
+    let productos = cargarInventarioConectado();
+    let carrito = sanearCarrito(JSON.parse(localStorage.getItem("andreoat_cart") || "[]"));
+    let usuario = JSON.parse(localStorage.getItem("andreoat_user") || "null");
+    let pedidos = JSON.parse(localStorage.getItem("andreoat_orders") || "[]");
 
     let moneda = "PEN";
     let categoriaActiva = "todas";
     let tallaFiltro = "todas";
     let textoBusqueda = "";
     let tallasElegidas = {};
+    let variantesElegidas = {};
     let productoActual = null;
     let tallaDetalle = "M";
+    let idxVarianteDetalle = 0;
 
     function guardarTodo() {
       localStorage.setItem("mi_inventario", JSON.stringify(productos));
@@ -1026,10 +1009,9 @@
     }
 
     function formatoPrecio(montoPen) {
-      const num = Number(montoPen);
-      const seguro = Number.isFinite(num) ? num : 0;
-      if (moneda === "USD") return "$ " + (seguro / TASA_CAMBIO).toFixed(2);
-      return "S/ " + seguro.toFixed(2);
+      const num = Number(montoPen) || 0;
+      if (moneda === "USD") return "$ " + (num / TASA_CAMBIO).toFixed(2);
+      return "S/ " + num.toFixed(2);
     }
 
     function cambiarMoneda(nueva) {
@@ -1069,8 +1051,6 @@
     function irInicio() {
       document.getElementById("vistaDetalle").classList.remove("activa");
       document.getElementById("vistaTienda").style.display = "block";
-      const barraMovil = document.querySelector(".barra-movil");
-      if (barraMovil) barraMovil.style.display = "";
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -1123,7 +1103,11 @@
       const filtrados = productos.filter(p => {
         const okCat = categoriaActiva === "todas" || p.categoria.toLowerCase() === categoriaActiva;
         const okTalla = tallaFiltro === "todas" || p.tallas.includes(tallaFiltro);
-        const okBusq = !textoBusqueda || p.producto.toLowerCase().includes(textoBusqueda) || p.categoria.toLowerCase().includes(textoBusqueda);
+        const coloresTexto = (p.variantes || []).map(v => v.color.toLowerCase()).join(" ");
+        const okBusq = !textoBusqueda ||
+          p.producto.toLowerCase().includes(textoBusqueda) ||
+          p.categoria.toLowerCase().includes(textoBusqueda) ||
+          coloresTexto.includes(textoBusqueda);
         return okCat && okTalla && okBusq;
       });
 
@@ -1135,23 +1119,41 @@
 
       grilla.innerHTML = filtrados.map(p => {
         if (!tallasElegidas[p.id]) tallasElegidas[p.id] = p.tallas[0] || "M";
+        if (variantesElegidas[p.id] === undefined) variantesElegidas[p.id] = 0;
+
         const tallaSel = tallasElegidas[p.id];
+        const idxVar = Math.min(variantesElegidas[p.id], p.variantes.length - 1);
+        const varSel = p.variantes[idxVar] || { color: "Clásico", imagen: p.imagen };
         const sinStock = p.stock <= 0;
         const textoStock = sinStock ? "Agotado" : (p.stock <= 3 ? `¡Últimas ${p.stock} unidades!` : `Stock: ${p.stock}`);
 
         return `
           <article class="tarjeta" onclick="verDetalle('${p.id}')">
-            <img src="${p.imagen}" alt="${p.producto}" onerror="this.src='${IMG_FALLBACK}'" />
+            <div class="tarjeta-img-wrap">
+              <img src="${varSel.imagen}" alt="${p.producto} - ${varSel.color}" onerror="this.src='${FOTO_FALLBACK}'" />
+              <span class="etiqueta-color-activa">${varSel.color}</span>
+            </div>
             <div class="tarjeta-cuerpo">
               <div class="titulo-prod">${p.producto}</div>
               <div class="stock-prod" style="color:${sinStock ? "#dc2626" : "var(--verde)"}">${textoStock}</div>
               <div class="precio-prod">${formatoPrecio(p.precio)}</div>
+
+              <div class="variantes-mini" onclick="event.stopPropagation()">
+                ${p.variantes.map((v, vIdx) => `
+                  <button type="button" class="variante-btn ${idxVar === vIdx ? "activa" : ""}" onclick="setVarianteTarjeta('${p.id}', ${vIdx})" title="${v.color}">
+                    <img src="${v.imagen}" alt="${v.color}" onerror="this.src='${FOTO_FALLBACK}'" />
+                    <span>${v.color}</span>
+                  </button>
+                `).join("")}
+              </div>
+
               <div class="tallas-mini" onclick="event.stopPropagation()">
                 ${p.tallas.map(t => `
                   <button type="button" class="talla-mini ${tallaSel === t ? "activa" : ""}" onclick="setTallaTarjeta('${p.id}','${t}')">${t}</button>
                 `).join("")}
               </div>
-              <button type="button" class="btn-agregar" ${sinStock ? "disabled" : ""} onclick="event.stopPropagation(); agregarCarrito('${p.id}', '${tallaSel}')">
+
+              <button type="button" class="btn-agregar" ${sinStock ? "disabled" : ""} onclick="event.stopPropagation(); agregarCarrito('${p.id}', '${tallaSel}', ${idxVar})">
                 ${sinStock ? "Sin stock" : "Agregar"}
               </button>
             </div>
@@ -1165,28 +1167,45 @@
       renderProductos();
     }
 
+    function setVarianteTarjeta(id, idxVar) {
+      variantesElegidas[id] = idxVar;
+      renderProductos();
+    }
+
     function verDetalle(id) {
       const prod = productos.find(p => p.id === id);
       if (!prod) return;
       productoActual = prod;
       tallaDetalle = prod.tallas[0] || "M";
+      idxVarianteDetalle = variantesElegidas[prod.id] || 0;
 
       document.getElementById("vistaTienda").style.display = "none";
       document.getElementById("vistaDetalle").classList.add("activa");
-      const barraMovil = document.querySelector(".barra-movil");
-      if (barraMovil) barraMovil.style.display = "none";
-      document.getElementById("detImg").src = prod.imagen;
       document.getElementById("detStock").textContent = prod.stock > 0 ? `Stock disponible: ${prod.stock}` : "Agotado";
       document.getElementById("detTitulo").textContent = prod.producto;
       document.getElementById("detPrecio").textContent = formatoPrecio(prod.precio);
 
       const btnAdd = document.getElementById("detBtnAgregar");
       btnAdd.disabled = prod.stock <= 0;
-      btnAdd.onclick = () => agregarCarrito(prod.id, tallaDetalle);
+      btnAdd.onclick = () => agregarCarrito(prod.id, tallaDetalle, idxVarianteDetalle);
 
+      renderVariantesDetalle();
       renderTallasDetalle();
       renderResenas();
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderVariantesDetalle() {
+      const vars = productoActual.variantes || [{ color: "Clásico", imagen: productoActual.imagen }];
+      const actual = vars[idxVarianteDetalle] || vars[0];
+      document.getElementById("detColorActual").textContent = actual.color;
+      document.getElementById("detImg").src = actual.imagen;
+      document.getElementById("detVariantes").innerHTML = vars.map((v, idx) => `
+        <button type="button" class="variante-btn ${idxVarianteDetalle === idx ? "activa" : ""}" onclick="idxVarianteDetalle=${idx}; renderVariantesDetalle();">
+          <img src="${v.imagen}" alt="${v.color}" onerror="this.src='${FOTO_FALLBACK}'" />
+          <span>${v.color}</span>
+        </button>
+      `).join("");
     }
 
     function renderTallasDetalle() {
@@ -1216,11 +1235,12 @@
       mostrarAviso("Reseña publicada");
     });
 
-    function agregarCarrito(id, talla) {
+    function agregarCarrito(id, talla, idxVar) {
       const prod = productos.find(p => p.id === id);
       if (!prod || prod.stock <= 0) return;
 
-      const actual = carrito.find(i => i.id === id && i.talla === talla);
+      const variante = (prod.variantes && prod.variantes[idxVar]) || { color: "Clásico", imagen: prod.imagen };
+      const actual = carrito.find(i => i.id === id && i.talla === talla && i.color === variante.color);
       const cantActual = actual ? actual.cantidad : 0;
 
       if (cantActual + 1 > prod.stock) {
@@ -1228,13 +1248,25 @@
         return;
       }
 
-      if (actual) actual.cantidad += 1;
-      else carrito.push({ id: prod.id, nombre: prod.producto, precio: prod.precio, imagen: prod.imagen, talla, cantidad: 1 });
+      if (actual) {
+        actual.cantidad += 1;
+      } else {
+        carrito.push({
+          id: prod.id,
+          nombre: prod.producto,
+          precio: Number(prod.precio) || 0,
+          imagen: variante.imagen || prod.imagen,
+          talla: talla || "M",
+          color: variante.color || "Clásico",
+          cantidad: 1
+        });
+      }
 
       guardarTodo();
       renderCarrito();
       pulsarFlotante();
-      mostrarAviso(`Agregado al carrito: ${prod.producto} (${talla})`);
+      abrirCarrito(true);
+      mostrarAviso(`Agregado: ${prod.producto} • ${variante.color} (${talla})`);
     }
 
     function cambiarCantCarrito(idx, delta) {
@@ -1250,16 +1282,6 @@
 
       guardarTodo();
       renderCarrito();
-    }
-
-    function eliminarItemCarrito(idx) {
-      const item = carrito[idx];
-      if (!item) return;
-      const nombreItem = item.nombre;
-      carrito.splice(idx, 1);
-      guardarTodo();
-      renderCarrito();
-      mostrarAviso(`Eliminado: ${nombreItem}`);
     }
 
     function actualizarMetodoPagoTienda() {
@@ -1289,25 +1311,13 @@
 
       const imgYape = document.getElementById("qrImgYapeTienda");
       const imgPlin = document.getElementById("qrImgPlinTienda");
-
-      const qrYapeGenerado = generarQrSvgDataUrl(`YAPE|${numYape}|${totalPen.toFixed(2)}`, "#742284");
-      const qrPlinGenerado = generarQrSvgDataUrl(`PLIN|${numPlin}|${totalPen.toFixed(2)}`, "#0284c7");
-
-      if (imgYape) {
-        imgYape.src = pagoGuardado.qrYape || qrYapeGenerado;
+      if (imgYape && pagoGuardado.qrYape) {
+        imgYape.src = pagoGuardado.qrYape;
         imgYape.style.display = "block";
-        imgYape.onerror = function() {
-          this.onerror = null;
-          this.src = qrYapeGenerado;
-        };
       }
-      if (imgPlin) {
-        imgPlin.src = pagoGuardado.qrPlin || qrPlinGenerado;
+      if (imgPlin && pagoGuardado.qrPlin) {
+        imgPlin.src = pagoGuardado.qrPlin;
         imgPlin.style.display = "block";
-        imgPlin.onerror = function() {
-          this.onerror = null;
-          this.src = qrPlinGenerado;
-        };
       }
 
       const titYape = document.getElementById("tituloPagoYape");
@@ -1317,9 +1327,7 @@
     }
 
     function renderCarrito() {
-      carrito = normalizarCarrito(carrito);
-      localStorage.setItem("andreoat_cart", JSON.stringify(carrito));
-
+      carrito = sanearCarrito(carrito);
       const totalUnidades = carrito.reduce((s, i) => s + i.cantidad, 0);
       const totalPen = carrito.reduce((s, i) => s + i.precio * i.cantidad, 0);
       const totalFormateado = formatoPrecio(totalPen);
@@ -1333,18 +1341,15 @@
       document.getElementById("listaCarrito").innerHTML = carrito.length
         ? carrito.map((i, idx) => `
             <div class="carrito-item">
-              <img src="${i.imagen}" alt="${i.nombre}" onerror="this.src='${IMG_FALLBACK}'" />
-              <div style="flex:1; min-width:0;">
-                <div style="font-size:0.85rem; font-weight:700; overflow-wrap:anywhere;">${i.nombre}</div>
-                <div style="font-size:0.75rem; color:#666;">Talla ${i.talla} • ${formatoPrecio(i.precio * i.cantidad)}</div>
+              <img src="${i.imagen}" alt="${i.nombre}" onerror="this.src='${FOTO_FALLBACK}'" />
+              <div style="flex:1;">
+                <div style="font-size:0.85rem; font-weight:700;">${i.nombre}</div>
+                <div style="font-size:0.75rem; color:#666;">Color ${i.color} • Talla ${i.talla} • ${formatoPrecio(i.precio * i.cantidad)}</div>
               </div>
-              <div class="controles-cant-carrito">
-                <button type="button" class="btn-cant-mini" onclick="cambiarCantCarrito(${idx}, -1)" title="Restar">-</button>
-                <span style="min-width:18px; text-align:center; font-size:0.84rem; font-weight:700;">${i.cantidad}</span>
-                <button type="button" class="btn-cant-mini" onclick="cambiarCantCarrito(${idx}, 1)" title="Sumar">+</button>
-                <button type="button" class="btn-eliminar-item" onclick="eliminarItemCarrito(${idx})" title="Eliminar producto">
-                  <i class="fa-solid fa-trash"></i>
-                </button>
+              <div style="display:flex; gap:5px; align-items:center;">
+                <button type="button" onclick="cambiarCantCarrito(${idx}, -1)">-</button>
+                <span>${i.cantidad}</span>
+                <button type="button" onclick="cambiarCantCarrito(${idx}, 1)">+</button>
               </div>
             </div>
           `).join("")
@@ -1364,75 +1369,8 @@
       abrirModal("modalCheckout");
     }
 
-    function registrarPedidoEnHistorialYPanel(datosPedido) {
-      const ahora = new Date();
-      const fechaStr = ahora.toLocaleDateString("es-PE");
-      const fechaHora = fechaStr + " " + ahora.toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit" });
-
-      pedidos.unshift({
-        id: datosPedido.id,
-        cliente: datosPedido.nombre,
-        celular: datosPedido.celular,
-        direccion: datosPedido.direccion,
-        metodoPago: datosPedido.pagoTexto,
-        items: datosPedido.itemsResumen,
-        total: datosPedido.totalPen,
-        fecha: fechaStr,
-        estado: "Registrado"
-      });
-
-      if (!usuario) {
-        usuario = { nombre: datosPedido.nombre, celular: datosPedido.celular, direccion: datosPedido.direccion };
-      }
-
-      let historialActual = [];
-      try {
-        historialActual = JSON.parse(localStorage.getItem("mi_historial") || "[]");
-        if (!Array.isArray(historialActual)) historialActual = [];
-      } catch {
-        historialActual = [];
-      }
-
-      historialActual.unshift({
-        tipo: "Venta",
-        detalle: `PED-${datosPedido.id} — ${datosPedido.nombre} (${datosPedido.celular}) — Dir: ${datosPedido.direccion} — [${datosPedido.itemsResumen}] — Total: S/ ${datosPedido.totalPen.toFixed(2)} | Pago: ${datosPedido.pagoTexto}`,
-        fecha: fechaHora,
-        fechaDia: fechaStr,
-        totalMonto: datosPedido.totalPen,
-        metodoPago: datosPedido.metodoPago
-      });
-
-      if (historialActual.length > 100) historialActual.pop();
-      localStorage.setItem("mi_historial", JSON.stringify(historialActual));
-    }
-
-    async function subirEstadoNubeTienda() {
-      const cfg = JSON.parse(localStorage.getItem("mi_config_nube") || '{"url":"","key":""}');
-      if (!cfg.url || !cfg.key) return;
-      try {
-        await fetch(cfg.url + "/rest/v1/catalogo_tienda", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "apikey": cfg.key,
-            "Authorization": "Bearer " + cfg.key,
-            "Prefer": "resolution=merge-duplicates"
-          },
-          body: JSON.stringify([{
-            id: "andreoat",
-            datos: {
-              inventario: productos,
-              actualizado: new Date().toISOString()
-            }
-          }])
-        });
-      } catch (e) {}
-    }
-
     document.getElementById("formCheckout").addEventListener("submit", e => {
       e.preventDefault();
-      if (!carrito.length) return;
-
       const nombre = document.getElementById("cliNombre").value.trim();
       const celular = document.getElementById("cliCelular").value.trim();
       const direccion = document.getElementById("cliDireccion").value.trim();
@@ -1440,11 +1378,17 @@
       const tipoTarjeta = document.getElementById("cliTipoTarjeta")?.value || "Visa";
       const refTarjeta = document.getElementById("cliRefTarjeta")?.value.trim() || "";
       const totalPen = carrito.reduce((s, i) => s + i.precio * i.cantidad, 0);
-      const idPedido = Math.floor(1000 + Math.random() * 9000);
 
       carrito.forEach(item => {
         const prod = productos.find(p => p.id === item.id);
         if (prod) prod.stock = Math.max(0, prod.stock - item.cantidad);
+      });
+
+      pedidos.unshift({
+        id: Math.floor(1000 + Math.random() * 9000),
+        total: totalPen,
+        fecha: new Date().toLocaleDateString("es-PE"),
+        estado: "En camino"
       });
 
       let pagoTexto = metodoPago;
@@ -1452,64 +1396,34 @@
         pagoTexto += ` (${tipoTarjeta}${refTarjeta ? " - Ref: " + refTarjeta : ""})`;
       }
 
-      const itemsResumen = carrito.map(i => `${i.cantidad}x ${i.nombre} (${i.talla})`).join(", ");
-
-      registrarPedidoEnHistorialYPanel({
-        id: idPedido,
-        nombre,
-        celular,
-        direccion,
-        metodoPago,
-        pagoTexto,
-        itemsResumen,
-        totalPen
-      });
-
-      const detalleWa = carrito.map(i => `• ${i.cantidad}x ${i.nombre} (${i.talla})`).join("%0A");
-      const msg =
-        `Hola *Andreo At*, mi pedido *%23${idPedido}*:%0A` +
-        `*Cliente:* ${nombre}%0A` +
-        `*Celular:* ${celular}%0A` +
-        `*Dirección:* ${direccion}%0A` +
-        `*Método de pago:* ${pagoTexto}%0A` +
-        `*Productos:*%0A${detalleWa}%0A` +
-        `*Total:* ${formatoPrecio(totalPen)}`;
-
+      const detalle = carrito.map(i => `• ${i.cantidad}x ${i.nombre} [${i.color}, Talla ${i.talla}]`).join("%0A");
+      const msg = `Hola *Andreo At*, mi pedido:%0A*Cliente:* ${nombre}%0A*Cel:* ${celular}%0A*Dir:* ${direccion}%0A*Pago:* ${pagoTexto}%0A${detalle}%0A*Total:* ${formatoPrecio(totalPen)}`;
       window.open(`https://wa.me/51920484815?text=${msg}`, "_blank");
 
       carrito = [];
       if (document.getElementById("cliRefTarjeta")) document.getElementById("cliRefTarjeta").value = "";
       guardarTodo();
-      subirEstadoNubeTienda();
       renderProductos();
       renderCarrito();
       cerrarModal("modalCheckout");
       e.target.reset();
-      mostrarAviso(`Pedido #${idPedido} registrado y enviado por WhatsApp`);
+      mostrarAviso("Pedido enviado por WhatsApp");
     });
 
     function abrirPerfil() {
       const caja = document.getElementById("contenidoPerfil");
-      if (!usuario && !pedidos.length) {
+      if (!usuario) {
         caja.innerHTML = `
           <p style="font-size:0.85rem; color:#555; margin-bottom:12px;">Inicia sesión para ver tus pedidos:</p>
           <button type="button" class="btn-principal" onclick="loginDemo()">Ingresar como Cliente</button>
         `;
       } else {
-        const nombreMostrado = usuario?.nombre || "Cliente Andreo At";
         const listaPedidos = pedidos.length
-          ? pedidos.map(p => `
-              <div style="border-bottom:1px solid #eee; padding:8px 0; font-size:0.82rem; line-height:1.45;">
-                <div><strong>Pedido #${p.id}</strong> — ${formatoPrecio(p.total)} (${p.estado || "En camino"})</div>
-                ${p.metodoPago ? `<div style="color:#4b5563;">Pago: <b>${p.metodoPago}</b></div>` : ""}
-                ${p.direccion ? `<div style="color:#4b5563;">Dirección: ${p.direccion}</div>` : ""}
-                ${p.items ? `<div style="color:#6b7280;">${p.items}</div>` : ""}
-              </div>
-            `).join("")
+          ? pedidos.map(p => `<div style="border-bottom:1px solid #eee; padding:8px 0; font-size:0.82rem;"><strong>Pedido #${p.id}</strong> — ${formatoPrecio(p.total)} (${p.estado})</div>`).join("")
           : `<p style="font-size:0.82rem; color:#777;">Sin pedidos aún.</p>`;
 
         caja.innerHTML = `
-          <div style="margin-bottom:10px;"><strong>${nombreMostrado}</strong></div>
+          <div style="margin-bottom:10px;"><strong>${usuario.nombre}</strong></div>
           ${listaPedidos}
           <button type="button" class="btn-principal" style="background:#dc2626; margin-top:12px;" onclick="logoutDemo()">Cerrar sesión</button>
         `;
@@ -1528,72 +1442,6 @@
       guardarTodo();
       abrirPerfil();
     }
-
-    let ultimoToqueRegresar = 0;
-    let bloqueandoSalida = false;
-
-    function hayVistaAbiertaParaRetroceder() {
-      const modalActivo = document.querySelector(".modal.activo");
-      if (modalActivo) return { tipo: "modal", el: modalActivo };
-
-      const carritoAbierto = document.getElementById("panelCarrito")?.classList.contains("abierto");
-      if (carritoAbierto) return { tipo: "carrito" };
-
-      const detalleActivo = document.getElementById("vistaDetalle")?.classList.contains("activa");
-      if (detalleActivo) return { tipo: "detalle" };
-
-      return null;
-    }
-
-    function asegurarEntradaHistorial() {
-      try {
-        window.history.pushState({ andreoAtGuard: Date.now() }, "", window.location.href);
-      } catch (e) {}
-    }
-
-    window.addEventListener("popstate", () => {
-      if (bloqueandoSalida) {
-        bloqueandoSalida = false;
-        return;
-      }
-
-      const ahora = Date.now();
-      const esDobleToque = (ahora - ultimoToqueRegresar) <= 2000;
-      ultimoToqueRegresar = ahora;
-
-      const vistaAbierta = hayVistaAbiertaParaRetroceder();
-
-      if (esDobleToque) {
-        bloqueandoSalida = true;
-        mostrarAviso("Saliendo de la aplicación...");
-        setTimeout(() => {
-          try {
-            window.close();
-          } catch (e) {}
-          if (window.history.length > 2) {
-            window.history.go(-2);
-          }
-        }, 60);
-        return;
-      }
-
-      asegurarEntradaHistorial();
-
-      if (vistaAbierta) {
-        if (vistaAbierta.tipo === "modal") {
-          vistaAbierta.el.classList.remove("activo");
-          mostrarAviso("Ventana cerrada. Toca regresar 2 veces rápido para salir");
-        } else if (vistaAbierta.tipo === "carrito") {
-          abrirCarrito(false);
-          mostrarAviso("Carrito cerrado. Toca regresar 2 veces rápido para salir");
-        } else if (vistaAbierta.tipo === "detalle") {
-          irInicio();
-          mostrarAviso("Regresaste al inicio. Toca regresar 2 veces rápido para salir");
-        }
-      } else {
-        mostrarAviso("Toca regresar 2 veces seguidas para salir");
-      }
-    });
 
     async function sincronizarTiendaDesdeNube() {
       const cfg = JSON.parse(localStorage.getItem("mi_config_nube") || '{"url":"","key":""}');
@@ -1620,7 +1468,6 @@
       } catch (e) {}
     }
 
-    asegurarEntradaHistorial();
     renderCategorias();
     renderProductos();
     renderCarrito();
