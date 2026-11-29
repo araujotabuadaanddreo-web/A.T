@@ -1069,6 +1069,8 @@
     function irInicio() {
       document.getElementById("vistaDetalle").classList.remove("activa");
       document.getElementById("vistaTienda").style.display = "block";
+      const barraMovil = document.querySelector(".barra-movil");
+      if (barraMovil) barraMovil.style.display = "";
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -1171,6 +1173,8 @@
 
       document.getElementById("vistaTienda").style.display = "none";
       document.getElementById("vistaDetalle").classList.add("activa");
+      const barraMovil = document.querySelector(".barra-movil");
+      if (barraMovil) barraMovil.style.display = "none";
       document.getElementById("detImg").src = prod.imagen;
       document.getElementById("detStock").textContent = prod.stock > 0 ? `Stock disponible: ${prod.stock}` : "Agotado";
       document.getElementById("detTitulo").textContent = prod.producto;
