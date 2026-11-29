@@ -1175,6 +1175,15 @@
                 let minVal = (item.minimo !== undefined && item.minimo !== null && !isNaN(Number(item.minimo)))
                     ? Number(item.minimo)
                     : STOCK_MINIMO_DEFECTO;
+                let imgPrincipal = item.imagen || item.image || "";
+                let variantes = Array.isArray(item.variantes) && item.variantes.length
+                    ? item.variantes.map(function(v, vIdx) {
+                        return {
+                            color: (v && v.color) ? String(v.color) : ("Color " + (vIdx + 1)),
+                            imagen: (v && v.imagen) ? String(v.imagen) : imgPrincipal
+                        };
+                    })
+                    : (imgPrincipal ? [{ color: "Clásico", imagen: imgPrincipal }] : []);
 
                 return {
                     id: item.id || ("PRD-" + (1001 + idx)),
@@ -1184,7 +1193,8 @@
                     minimo: minVal < 0 ? 0 : minVal,
                     precio: Number(item.precio ?? item.price) || 0,
                     tallas: Array.isArray(item.tallas) && item.tallas.length ? item.tallas : (item.sizes || ["S", "M", "L", "XL"]),
-                    imagen: item.imagen || item.image || "",
+                    imagen: imgPrincipal,
+                    variantes: variantes,
                     resenas: Array.isArray(item.resenas) ? item.resenas : (item.reviews || [])
                 };
             });
@@ -1194,9 +1204,49 @@
         let inventarioCrudo = inventarioGuardado
             ? JSON.parse(inventarioGuardado)
             : [
-                { id: "PRD-1001", producto: "Polera Oversize Urban Essential", categoria: "Poleras", stock: 2, minimo: 3, precio: 69.90, tallas: ["S", "M", "L", "XL"], imagen: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80" },
-                { id: "PRD-1002", producto: "Casaca Denim Vintage Lavada", categoria: "Casacas", stock: 8, minimo: 3, precio: 119.00, tallas: ["M", "L", "XL"], imagen: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=600&q=80" },
-                { id: "PRD-1003", producto: "Polo Boxy Fit Algodón Pima", categoria: "Polos", stock: 12, minimo: 3, precio: 45.00, tallas: ["S", "M", "L"], imagen: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80" }
+                {
+                    id: "PRD-1001",
+                    producto: "Polera Oversize Urban Essential",
+                    categoria: "Poleras",
+                    stock: 2,
+                    minimo: 3,
+                    precio: 69.90,
+                    tallas: ["S", "M", "L", "XL"],
+                    imagen: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80",
+                    variantes: [
+                        { color: "Gris", imagen: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80" },
+                        { color: "Negro", imagen: "https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=600&q=80" },
+                        { color: "Beige", imagen: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=600&q=80" }
+                    ]
+                },
+                {
+                    id: "PRD-1002",
+                    producto: "Casaca Denim Vintage Lavada",
+                    categoria: "Casacas",
+                    stock: 8,
+                    minimo: 3,
+                    precio: 119.00,
+                    tallas: ["M", "L", "XL"],
+                    imagen: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=600&q=80",
+                    variantes: [
+                        { color: "Azul Denim", imagen: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=600&q=80" },
+                        { color: "Negro", imagen: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80" }
+                    ]
+                },
+                {
+                    id: "PRD-1003",
+                    producto: "Polo Boxy Fit Algodón Pima",
+                    categoria: "Polos",
+                    stock: 12,
+                    minimo: 3,
+                    precio: 45.00,
+                    tallas: ["S", "M", "L"],
+                    imagen: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80",
+                    variantes: [
+                        { color: "Blanco", imagen: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80" },
+                        { color: "Negro", imagen: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=600&q=80" }
+                    ]
+                }
               ];
 
         let inventario = normalizarInventario(inventarioCrudo);
@@ -1376,6 +1426,9 @@
             let lector = new FileReader();
             lector.onload = function(e) {
                 item.imagen = e.target.result;
+                if (Array.isArray(item.variantes) && item.variantes.length > 0) {
+                    item.variantes[0].imagen = e.target.result;
+                }
                 registrarMovimiento("Edición", "[" + item.id + "] Imagen actualizada para " + item.producto);
                 guardarInventario();
                 renderizarInventario();
@@ -1383,6 +1436,34 @@
                 indiceProductoImagen = null;
             };
             lector.readAsDataURL(archivo);
+        }
+
+        function agregarVarianteColor(indice) {
+            let item = inventario[indice];
+            if (!item) return;
+
+            let color = prompt("Nombre del color (ej. Negro, Beige, Rojo):");
+            if (color === null || color.trim() === "") return;
+
+            let urlFoto = prompt("Pega la URL de la foto para el color " + color.trim() + " (o deja vacío para usar la foto actual):");
+            if (urlFoto === null) return;
+
+            if (!Array.isArray(item.variantes) || item.variantes.length === 0) {
+                item.variantes = [{ color: "Clásico", imagen: item.imagen || "" }];
+            }
+
+            item.variantes.push({
+                color: color.trim(),
+                imagen: urlFoto.trim() || item.imagen || ""
+            });
+
+            if (!item.imagen && urlFoto.trim()) {
+                item.imagen = urlFoto.trim();
+            }
+
+            registrarMovimiento("Edición", "[" + item.id + "] Color agregado: " + color.trim() + " (" + item.variantes.length + " fotos/colores)");
+            guardarInventario();
+            renderizarInventario();
         }
 
         function venderProducto(indice, cantidad) {
@@ -1912,6 +1993,7 @@
                 precio: precio,
                 tallas: ["S", "M", "L", "XL"],
                 imagen: "",
+                variantes: [],
                 resenas: []
             });
 
@@ -1989,6 +2071,7 @@
                 let minStock = prodObj.minimo !== undefined ? prodObj.minimo : STOCK_MINIMO_DEFECTO;
                 let agotado = prodObj.stock === 0;
                 let stockBajo = !agotado && prodObj.stock <= minStock;
+                let cantColores = Array.isArray(prodObj.variantes) ? prodObj.variantes.length : 0;
 
                 let clasesFila = ["fila-producto"];
                 if (agotado) clasesFila.push("item-agotado");
@@ -2011,6 +2094,7 @@
                                 "<span class='codigo-producto'>" + prodObj.id + "</span> " +
                                 "<strong>" + prodObj.producto + "</strong> " +
                                 "<span class='codigo-producto'>" + (prodObj.categoria || "General") + "</span>" +
+                                (cantColores > 0 ? "<span class='codigo-producto'>" + cantColores + " colores</span>" : "") +
                                 etiquetaEstado +
                             "</span>" +
                             "<span class='linea-meta'>Stock: <strong>" + prodObj.stock + "</strong> (Mín: " + minStock + ") | Precio: <strong>S/ " + precioUnitario.toFixed(2) + "</strong></span>" +
@@ -2028,6 +2112,7 @@
                             "<button type='button' class='btn-vender' onclick='venderProducto(" + i + ", obtenerCantidadFila(" + i + "))'>Vender</button>" +
                             "<button type='button' class='btn-reponer' onclick='reponerProducto(" + i + ", obtenerCantidadFila(" + i + "))'>Reponer</button>" +
                             "<button type='button' class='btn-imagen' onclick='abrirSelectorImagen(" + i + ")'>Imagen</button>" +
+                            "<button type='button' class='btn-imagen' onclick='agregarVarianteColor(" + i + ")'>+ Color / Foto</button>" +
                             "<button type='button' class='btn-editar' onclick='editarNombre(" + i + ")'>Nombre</button>" +
                             "<button type='button' class='btn-editar' onclick='editarPrecio(" + i + ")'>Precio</button>" +
                             "<button type='button' class='btn-eliminar' onclick='eliminarProducto(" + i + ")'>Eliminar</button>" +
@@ -2055,4 +2140,4 @@
         }
     </script>
 </body>
-</html>
+</html>s
