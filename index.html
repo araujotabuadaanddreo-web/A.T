@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Andreo At | Tienda</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet" />
@@ -33,7 +33,7 @@
       background: var(--fondo);
       color: var(--texto);
       padding-top: 132px;
-      padding-bottom: 130px;
+      padding-bottom: calc(148px + env(safe-area-inset-bottom));
     }
 
     /* ENCABEZADO */
@@ -316,11 +316,11 @@
 
     .btn-agregar:disabled { background: #9ca3af; cursor: not-allowed; }
 
-    /* CARRITO FLOTANTE */
+    /* CARRITO FLOTANTE (BIEN ARRIBA DE LA BARRA INFERIOR) */
     .carrito-flotante {
       position: fixed;
       right: 14px;
-      bottom: 78px;
+      bottom: calc(96px + env(safe-area-inset-bottom));
       z-index: 1800;
       background: var(--verde);
       color: #fff;
@@ -420,124 +420,6 @@
       .detalle-caja img.foto-principal-det { height: 340px; }
     }
 
-    /* COLORES / IMÁGENES EXTRA SOLO DENTRO DEL PRODUCTO */
-    .bloque-colores-det {
-      background: #f9fafb;
-      border: 1px solid var(--borde);
-      border-radius: 10px;
-      padding: 10px;
-    }
-
-    .cabecera-colores-det {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-
-    .btn-add-color {
-      background: #111827;
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 6px 11px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .btn-add-color:hover {
-      background: var(--verde);
-    }
-
-    .form-nuevo-color {
-      display: none;
-      background: #ffffff;
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
-      padding: 10px;
-      margin-bottom: 10px;
-      gap: 8px;
-      flex-direction: column;
-    }
-
-    .form-nuevo-color.abierto {
-      display: flex;
-    }
-
-    .fila-form-color {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .fila-form-color input[type="text"] {
-      flex: 1 1 130px;
-      padding: 7px 10px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.84rem;
-    }
-
-    .fila-form-color input[type="file"] {
-      flex: 1 1 180px;
-      font-size: 0.78rem;
-    }
-
-    .grilla-colores-det {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      align-items: stretch;
-    }
-
-    .opcion-color {
-      border: 2px solid #e5e7eb;
-      background: #fff;
-      border-radius: 8px;
-      padding: 5px;
-      min-width: 68px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-
-    .opcion-color.activa {
-      border-color: var(--verde);
-      background: #ecfdf5;
-      transform: translateY(-1px);
-    }
-
-    .opcion-color img {
-      width: 52px;
-      height: 52px;
-      object-fit: cover;
-      border-radius: 6px;
-      display: block;
-      background: #eee;
-    }
-
-    .nombre-color-mini {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #1f2937;
-      max-width: 66px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
     .resenas-caja {
       background: #fff;
       border-radius: 12px;
@@ -593,6 +475,13 @@
       align-items: stretch;
       gap: 8px;
       background: #fafafa;
+      padding-bottom: calc(24px + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 768px) {
+      .carrito-pie {
+        padding-bottom: 16px;
+      }
     }
 
     .carrito-lista {
@@ -656,7 +545,7 @@
       background: var(--verde);
       color: #fff;
       border: none;
-      padding: 10px 14px;
+      padding: 11px 14px;
       border-radius: 20px;
       font-weight: 700;
       cursor: pointer;
@@ -721,19 +610,19 @@
       padding: 4px;
     }
 
-    /* BARRA INFERIOR MÓVIL */
+    /* BARRA INFERIOR MÓVIL (BIEN SEPARADA DE LOS BOTONES DEL CELULAR) */
     .barra-movil {
       position: fixed;
-      bottom: 14px;
+      bottom: calc(24px + env(safe-area-inset-bottom));
       left: 12px; right: 12px;
       background: #fff;
       border: 1px solid var(--borde);
       border-radius: 16px;
       display: flex;
       justify-content: space-around;
-      padding: 8px 0;
+      padding: 9px 0;
       z-index: 1500;
-      box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+      box-shadow: 0 4px 18px rgba(0,0,0,0.14);
     }
 
     @media (min-width: 768px) { .barra-movil { display: none; } }
@@ -763,7 +652,7 @@
 
     .aviso {
       position: fixed;
-      bottom: 142px;
+      bottom: calc(156px + env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
       background: #1a1a1a;
@@ -856,29 +745,6 @@
         <span id="detStock" class="stock-prod"></span>
         <h1 id="detTitulo" style="font-size:1.25rem; text-transform:capitalize; overflow-wrap:break-word;"></h1>
         <div id="detPrecio" class="precio-prod" style="font-size:1.45rem;"></div>
-
-        <!-- COLORES / IMÁGENES EXTRA SOLO DENTRO DEL PRODUCTO -->
-        <div class="bloque-colores-det">
-          <div class="cabecera-colores-det">
-            <strong style="font-size:0.84rem;">Color: <span id="detColorActual">Clásico</span></strong>
-            <button type="button" class="btn-add-color" onclick="alternarFormNuevoColor()">
-              <i class="fa-solid fa-plus"></i> Agregar imagen y color
-            </button>
-          </div>
-
-          <div class="form-nuevo-color" id="formNuevoColor">
-            <div class="fila-form-color">
-              <input type="text" id="inputNombreColor" placeholder="Color (ej. Negro, Verde, Beige)" />
-              <input type="file" id="inputArchivoColor" accept="image/*" />
-            </div>
-            <div style="display:flex; gap:8px; justify-content:flex-end;">
-              <button type="button" onclick="alternarFormNuevoColor()" style="background:#e5e7eb; color:#111; border:none; border-radius:7px; padding:6px 10px; font-size:0.78rem; font-weight:700; cursor:pointer;">Cancelar</button>
-              <button type="button" onclick="guardarNuevoColorEnProducto()" style="background:var(--verde); color:#fff; border:none; border-radius:7px; padding:6px 12px; font-size:0.78rem; font-weight:700; cursor:pointer;">Guardar color</button>
-            </div>
-          </div>
-
-          <div class="grilla-colores-det" id="detColores"></div>
-        </div>
 
         <div>
           <strong style="font-size:0.85rem;">Talla: <span id="detTallaActual">M</span></strong>
@@ -1046,10 +912,6 @@
         precio: 69.90,
         tallas: ["S", "M", "L", "XL"],
         imagen: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80",
-        variantesColor: [
-          { color: "Gris Melange", imagen: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80" },
-          { color: "Negro", imagen: "https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=600&q=80" }
-        ],
         resenas: []
       },
       {
@@ -1060,9 +922,6 @@
         precio: 119.00,
         tallas: ["M", "L", "XL"],
         imagen: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=600&q=80",
-        variantesColor: [
-          { color: "Azul Lavado", imagen: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=600&q=80" }
-        ],
         resenas: []
       },
       {
@@ -1073,9 +932,6 @@
         precio: 45.00,
         tallas: ["S", "M", "L"],
         imagen: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80",
-        variantesColor: [
-          { color: "Blanco", imagen: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80" }
-        ],
         resenas: []
       },
       {
@@ -1086,30 +942,9 @@
         precio: 89.50,
         tallas: ["S", "M", "L", "XL"],
         imagen: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=600&q=80",
-        variantesColor: [
-          { color: "Negro", imagen: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=600&q=80" }
-        ],
         resenas: []
       }
     ];
-
-    function normalizarVariantes(item, fotoPrincipal) {
-      let lista = Array.isArray(item.variantesColor)
-        ? item.variantesColor
-        : (Array.isArray(item.colores) ? item.colores : []);
-
-      let limpias = lista
-        .filter(v => v && (v.imagen || v.image || v.src))
-        .map((v, idx) => ({
-          color: String(v.color || v.nombre || v.name || ("Color " + (idx + 1))).trim(),
-          imagen: v.imagen || v.image || v.src || fotoPrincipal
-        }));
-
-      if (!limpias.length) {
-        limpias = [{ color: "Clásico", imagen: fotoPrincipal }];
-      }
-      return limpias;
-    }
 
     function normalizarListaProductos(lista) {
       return lista.map((item, i) => {
@@ -1123,7 +958,6 @@
           precio: isNaN(precioNum) ? 0 : Math.max(0, precioNum),
           tallas: Array.isArray(item.tallas) && item.tallas.length ? item.tallas : (item.sizes || ["S", "M", "L", "XL"]),
           imagen: fotoMain,
-          variantesColor: normalizarVariantes(item, fotoMain),
           resenas: Array.isArray(item.resenas) ? item.resenas : (item.reviews || [])
         };
       });
@@ -1144,7 +978,6 @@
             precio: Math.max(0, prec),
             imagen: i.imagen || FOTO_DEFECTO,
             talla: String(i.talla || "M"),
-            color: String(i.color || "Clásico"),
             cantidad: cant
           };
         })
@@ -1177,42 +1010,12 @@
     let tallasElegidas = {};
     let productoActual = null;
     let tallaDetalle = "M";
-    let colorDetalle = "Clásico";
-    let imagenDetalleActiva = "";
 
     function guardarTodo() {
-      try {
-        localStorage.setItem("mi_inventario", JSON.stringify(productos));
-      } catch (e) {
-        mostrarAviso("Espacio lleno en navegador: usa una imagen más ligera");
-      }
-      try {
-        localStorage.setItem("andreoat_cart", JSON.stringify(carrito));
-        localStorage.setItem("andreoat_user", JSON.stringify(usuario));
-        localStorage.setItem("andreoat_orders", JSON.stringify(pedidos));
-      } catch (e) {}
-    }
-
-    function comprimirDataUrl(dataUrl, maxAncho = 700, calidad = 0.78) {
-      return new Promise(resolve => {
-        const img = new Image();
-        img.onload = () => {
-          let w = img.width;
-          let h = img.height;
-          if (w > maxAncho) {
-            h = Math.round((h * maxAncho) / w);
-            w = maxAncho;
-          }
-          const canvas = document.createElement("canvas");
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, w, h);
-          resolve(canvas.toDataURL("image/jpeg", calidad));
-        };
-        img.onerror = () => resolve(dataUrl);
-        img.src = dataUrl;
-      });
+      localStorage.setItem("mi_inventario", JSON.stringify(productos));
+      localStorage.setItem("andreoat_cart", JSON.stringify(carrito));
+      localStorage.setItem("andreoat_user", JSON.stringify(usuario));
+      localStorage.setItem("andreoat_orders", JSON.stringify(pedidos));
     }
 
     function vaciarCarritoTienda() {
@@ -1314,7 +1117,6 @@
       renderProductos();
     }
 
-    /* En la pantalla principal solo se muestra la foto principal del producto */
     function renderProductos() {
       const filtrados = productos.filter(p => {
         const okCat = categoriaActiva === "todas" || p.categoria.toLowerCase() === categoriaActiva;
@@ -1334,7 +1136,6 @@
         const tallaSel = tallasElegidas[p.id];
         const sinStock = p.stock <= 0;
         const textoStock = sinStock ? "Agotado" : (p.stock <= 3 ? `¡Últimas ${p.stock} unidades!` : `Stock: ${p.stock}`);
-        const colorInicial = (p.variantesColor && p.variantesColor[0]) ? p.variantesColor[0].color : "Clásico";
 
         return `
           <article class="tarjeta" onclick="verDetalle('${p.id}')">
@@ -1348,7 +1149,7 @@
                   <button type="button" class="talla-mini ${tallaSel === t ? "activa" : ""}" onclick="setTallaTarjeta('${p.id}','${t}')">${t}</button>
                 `).join("")}
               </div>
-              <button type="button" class="btn-agregar" ${sinStock ? "disabled" : ""} onclick="event.stopPropagation(); agregarCarrito('${p.id}', '${tallaSel}', '${colorInicial.replace(/'/g, "\\'")}', '${(p.imagen || FOTO_DEFECTO).replace(/'/g, "\\'")}')">
+              <button type="button" class="btn-agregar" ${sinStock ? "disabled" : ""} onclick="event.stopPropagation(); agregarCarrito('${p.id}', '${tallaSel}')">
                 ${sinStock ? "Sin stock" : "Agregar"}
               </button>
             </div>
@@ -1366,102 +1167,22 @@
       const prod = productos.find(p => p.id === id);
       if (!prod) return;
       productoActual = prod;
-      if (!Array.isArray(productoActual.variantesColor) || !productoActual.variantesColor.length) {
-        productoActual.variantesColor = [{ color: "Clásico", imagen: prod.imagen || FOTO_DEFECTO }];
-      }
-
-      document.getElementById("formNuevoColor").classList.remove("abierto");
-      document.getElementById("inputNombreColor").value = "";
-      document.getElementById("inputArchivoColor").value = "";
-
       tallaDetalle = prod.tallas[0] || "M";
-      const primeraVar = productoActual.variantesColor[0];
-      colorDetalle = primeraVar.color;
-      imagenDetalleActiva = primeraVar.imagen || prod.imagen || FOTO_DEFECTO;
 
       document.getElementById("vistaTienda").style.display = "none";
       document.getElementById("vistaDetalle").classList.add("activa");
-      document.getElementById("detImg").src = imagenDetalleActiva;
+      document.getElementById("detImg").src = prod.imagen || FOTO_DEFECTO;
       document.getElementById("detStock").textContent = prod.stock > 0 ? `Stock disponible: ${prod.stock}` : "Agotado";
       document.getElementById("detTitulo").textContent = prod.producto;
       document.getElementById("detPrecio").textContent = formatoPrecio(prod.precio);
 
       const btnAdd = document.getElementById("detBtnAgregar");
       btnAdd.disabled = prod.stock <= 0;
-      btnAdd.onclick = () => agregarCarrito(prod.id, tallaDetalle, colorDetalle, imagenDetalleActiva);
+      btnAdd.onclick = () => agregarCarrito(prod.id, tallaDetalle);
 
-      renderColoresDetalle();
       renderTallasDetalle();
       renderResenas();
       window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function seleccionarColorDetalle(idx) {
-      if (!productoActual || !productoActual.variantesColor[idx]) return;
-      const variante = productoActual.variantesColor[idx];
-      colorDetalle = variante.color;
-      imagenDetalleActiva = variante.imagen || productoActual.imagen || FOTO_DEFECTO;
-      document.getElementById("detImg").src = imagenDetalleActiva;
-      renderColoresDetalle();
-    }
-
-    function renderColoresDetalle() {
-      if (!productoActual) return;
-      document.getElementById("detColorActual").textContent = colorDetalle;
-      const contenedor = document.getElementById("detColores");
-      contenedor.innerHTML = productoActual.variantesColor.map((v, idx) => `
-        <button type="button" class="opcion-color ${v.color === colorDetalle && v.imagen === imagenDetalleActiva ? "activa" : ""}" onclick="seleccionarColorDetalle(${idx})">
-          <img src="${v.imagen}" alt="${v.color}" onerror="this.src='${FOTO_DEFECTO}'" />
-          <span class="nombre-color-mini">${v.color}</span>
-        </button>
-      `).join("");
-    }
-
-    function alternarFormNuevoColor() {
-      const form = document.getElementById("formNuevoColor");
-      form.classList.toggle("abierto");
-      if (form.classList.contains("abierto")) {
-        document.getElementById("inputNombreColor").focus();
-      }
-    }
-
-    function guardarNuevoColorEnProducto() {
-      if (!productoActual) return;
-      const inpColor = document.getElementById("inputNombreColor");
-      const inpArchivo = document.getElementById("inputArchivoColor");
-
-      const nombreColor = inpColor.value.trim();
-      const archivo = inpArchivo.files && inpArchivo.files[0];
-
-      if (!nombreColor) {
-        mostrarAviso("Escribe el nombre del color");
-        inpColor.focus();
-        return;
-      }
-      if (!archivo) {
-        mostrarAviso("Selecciona una imagen para ese color");
-        inpArchivo.focus();
-        return;
-      }
-
-      const lector = new FileReader();
-      lector.onload = async function(e) {
-        const comprimida = await comprimirDataUrl(e.target.result);
-        productoActual.variantesColor.push({
-          color: nombreColor,
-          imagen: comprimida
-        });
-        colorDetalle = nombreColor;
-        imagenDetalleActiva = comprimida;
-        document.getElementById("detImg").src = imagenDetalleActiva;
-        inpColor.value = "";
-        inpArchivo.value = "";
-        document.getElementById("formNuevoColor").classList.remove("abierto");
-        guardarTodo();
-        renderColoresDetalle();
-        mostrarAviso(`Color "${nombreColor}" agregado dentro del producto`);
-      };
-      lector.readAsDataURL(archivo);
     }
 
     function renderTallasDetalle() {
@@ -1491,11 +1212,12 @@
       mostrarAviso("Reseña publicada");
     });
 
-    function agregarCarrito(id, talla, color = "Clásico", fotoElegida = "") {
+    /* Solo agrega al carrito y muestra aviso; NO abre el panel automáticamente */
+    function agregarCarrito(id, talla) {
       const prod = productos.find(p => p.id === id);
       if (!prod || prod.stock <= 0) return;
 
-      const actual = carrito.find(i => i.id === id && i.talla === talla && i.color === color);
+      const actual = carrito.find(i => i.id === id && i.talla === talla);
       const cantActual = actual ? actual.cantidad : 0;
 
       if (cantActual + 1 > prod.stock) {
@@ -1503,24 +1225,20 @@
         return;
       }
 
-      const fotoItem = fotoElegida || prod.imagen || FOTO_DEFECTO;
-
       if (actual) actual.cantidad += 1;
       else carrito.push({
         id: prod.id,
         nombre: prod.producto,
         precio: Number(prod.precio) || 0,
-        imagen: fotoItem,
+        imagen: prod.imagen || FOTO_DEFECTO,
         talla,
-        color,
         cantidad: 1
       });
 
       guardarTodo();
       renderCarrito();
       pulsarFlotante();
-      abrirCarrito(true);
-      mostrarAviso(`Agregado: ${prod.producto} (${color} • ${talla})`);
+      mostrarAviso(`Agregado: ${prod.producto} (Talla ${talla})`);
     }
 
     function cambiarCantCarrito(idx, delta) {
@@ -1604,7 +1322,7 @@
               <img src="${i.imagen || FOTO_DEFECTO}" alt="${i.nombre}" onerror="this.src='${FOTO_DEFECTO}'" />
               <div style="flex:1; min-width:0;">
                 <div style="font-size:0.85rem; font-weight:700; overflow-wrap:break-word;">${i.nombre}</div>
-                <div style="font-size:0.74rem; color:#666;">${i.color || "Clásico"} • Talla ${i.talla} • ${formatoPrecio(i.precio * i.cantidad)}</div>
+                <div style="font-size:0.74rem; color:#666;">Talla ${i.talla} • ${formatoPrecio(i.precio * i.cantidad)}</div>
               </div>
               <div class="controles-item">
                 <button type="button" class="btn-cant" onclick="cambiarCantCarrito(${idx}, -1)">-</button>
@@ -1657,7 +1375,7 @@
         pagoTexto += ` (${tipoTarjeta}${refTarjeta ? " - Ref: " + refTarjeta : ""})`;
       }
 
-      const detalle = carrito.map(i => `• ${i.cantidad}x ${i.nombre} (${i.color || "Clásico"} • Talla ${i.talla})`).join("%0A");
+      const detalle = carrito.map(i => `• ${i.cantidad}x ${i.nombre} (Talla ${i.talla})`).join("%0A");
       const msg = `Hola *Andreo At*, mi pedido:%0A*Cliente:* ${nombre}%0A*Cel:* ${celular}%0A*Dir:* ${direccion}%0A*Pago:* ${pagoTexto}%0A${detalle}%0A*Total:* ${formatoPrecio(totalPen)}`;
       window.open(`https://wa.me/51920484815?text=${msg}`, "_blank");
 
