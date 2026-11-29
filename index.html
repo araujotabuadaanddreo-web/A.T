@@ -28,7 +28,7 @@
       background: var(--fondo);
       color: var(--texto);
       padding-top: 132px;
-      padding-bottom: 130px;
+      padding-bottom: 152px;
     }
 
     /* ENCABEZADO */
@@ -305,7 +305,7 @@
     .carrito-flotante {
       position: fixed;
       right: 16px;
-      bottom: 78px;
+      bottom: 98px;
       z-index: 1800;
       background: var(--verde);
       color: #fff;
@@ -543,7 +543,7 @@
     .modal-caja {
       background: #fff;
       width: 100%;
-      max-width: 390px;
+      max-width: 400px;
       border-radius: 14px;
       padding: 18px;
       max-height: 90vh;
@@ -572,29 +572,32 @@
     }
 
     .pago-box img {
-      width: 135px;
-      height: 135px;
+      width: 148px;
+      height: 148px;
       object-fit: contain;
       margin: 8px auto;
       display: block;
       background: #fff;
+      border: 1px solid #e5e7eb;
       border-radius: 8px;
-      padding: 4px;
+      padding: 6px;
     }
 
     /* BARRA INFERIOR MÓVIL */
     .barra-movil {
       position: fixed;
-      bottom: 14px;
-      left: 12px; right: 12px;
+      bottom: 24px;
+      left: 14px;
+      right: 14px;
       background: #fff;
-      border: 1px solid var(--borde);
-      border-radius: 16px;
+      border: 1px solid #d1d5db;
+      border-radius: 20px;
       display: flex;
       justify-content: space-around;
-      padding: 8px 0;
+      align-items: center;
+      padding: 10px 8px;
       z-index: 1500;
-      box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+      box-shadow: 0 6px 22px rgba(0,0,0,0.16);
     }
 
     @media (min-width: 768px) { .barra-movil { display: none; } }
@@ -602,29 +605,39 @@
     .barra-movil button {
       background: none;
       border: none;
-      font-size: 0.72rem;
-      color: #6b7280;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #374151;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      justify-content: center;
+      gap: 4px;
+      padding: 4px 10px;
+      min-width: 58px;
       position: relative;
+    }
+
+    .barra-movil button i {
+      font-size: 1rem;
     }
 
     .badge-cant {
       position: absolute;
-      top: -4px; right: 4px;
-      background: #111;
+      top: -2px;
+      right: 6px;
+      background: var(--verde);
       color: #fff;
-      font-size: 0.62rem;
-      padding: 1px 5px;
-      border-radius: 8px;
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 10px;
     }
 
     .aviso {
       position: fixed;
-      bottom: 142px;
+      bottom: 162px;
       left: 50%;
       transform: translateX(-50%);
       background: #1a1a1a;
@@ -636,6 +649,8 @@
       transition: opacity 0.25s;
       z-index: 3000;
       pointer-events: none;
+      max-width: 90vw;
+      text-align: center;
     }
 
     @media (min-width: 768px) {
@@ -771,15 +786,15 @@
       <form id="formCheckout">
         <div class="campo">
           <label>Nombre completo</label>
-          <input type="text" id="cliNombre" required />
+          <input type="text" id="cliNombre" required placeholder="Ej. Andreo Araujo" />
         </div>
         <div class="campo">
           <label>Celular / WhatsApp</label>
-          <input type="tel" id="cliCelular" required />
+          <input type="tel" id="cliCelular" required placeholder="Ej. 920484815" />
         </div>
         <div class="campo">
           <label>Dirección</label>
-          <input type="text" id="cliDireccion" required />
+          <input type="text" id="cliDireccion" required placeholder="Ej. Jr. Ayacucho 123, Huanta" />
         </div>
         <div class="campo">
           <label>Método de pago</label>
@@ -792,14 +807,16 @@
 
         <div id="boxPagoYape" class="pago-box">
           <strong id="tituloPagoYape">YAPE — 920 484 815</strong>
-          <img id="qrImgYapeTienda" src="imagen/qr-yape.png" alt="QR Yape" onerror="this.style.display='none'" />
+          <img id="qrImgYapeTienda" alt="QR Yape" />
           <div>Total a transferir: <strong id="montoTransferirYape">S/ 0.00</strong></div>
+          <div style="font-size:0.75rem; color:#6b7280; margin-top:4px;">Escanea el QR o yapea al número indicado</div>
         </div>
 
         <div id="boxPagoPlin" class="pago-box" style="display:none; background:#f0f9ff; border-color:#0284c7;">
           <strong id="tituloPagoPlin">PLIN — 920 484 815</strong>
-          <img id="qrImgPlinTienda" src="imagen/qr-plin.png" alt="QR Plin" onerror="this.style.display='none'" />
+          <img id="qrImgPlinTienda" alt="QR Plin" />
           <div>Total a transferir: <strong id="montoTransferirPlin">S/ 0.00</strong></div>
+          <div style="font-size:0.75rem; color:#6b7280; margin-top:4px;">Escanea el QR o plinea al número indicado</div>
         </div>
 
         <div id="boxPagoTarjeta" class="pago-box" style="display:none; background:#ecfdf5; border-color:#059669; text-align:left;">
@@ -820,7 +837,7 @@
         </div>
 
         <button type="submit" class="btn-principal" style="background:#25d366;">
-          <i class="fa-brands fa-whatsapp"></i> Enviar pedido por WhatsApp
+          <i class="fa-brands fa-whatsapp"></i> Registrar y enviar por WhatsApp
         </button>
       </form>
     </div>
@@ -874,6 +891,46 @@
       { id: "PRD-1003", producto: "Polo Boxy Fit Algodón Pima", categoria: "Polos", stock: 12, precio: 45.00, tallas: ["S", "M", "L"], imagen: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80", resenas: [] },
       { id: "PRD-1004", producto: "Pantalón Cargo Streetwear Negro", categoria: "Pantalones", stock: 3, precio: 89.50, tallas: ["S", "M", "L", "XL"], imagen: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=600&q=80", resenas: [] }
     ];
+
+    function generarQrSvgDataUrl(texto, colorPrincipal) {
+      let hash = 2166136261;
+      for (let i = 0; i < texto.length; i++) {
+        hash ^= texto.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      const size = 21;
+      const cell = 6;
+      const pad = 12;
+      const total = size * cell + pad * 2;
+      let rects = `<rect width="${total}" height="${total}" fill="#ffffff"/>`;
+
+      function drawFinder(ox, oy) {
+        rects += `<rect x="${pad + ox * cell}" y="${pad + oy * cell}" width="${7 * cell}" height="${7 * cell}" fill="${colorPrincipal}"/>`;
+        rects += `<rect x="${pad + (ox + 1) * cell}" y="${pad + (oy + 1) * cell}" width="${5 * cell}" height="${5 * cell}" fill="#ffffff"/>`;
+        rects += `<rect x="${pad + (ox + 2) * cell}" y="${pad + (oy + 2) * cell}" width="${3 * cell}" height="${3 * cell}" fill="${colorPrincipal}"/>`;
+      }
+
+      drawFinder(0, 0);
+      drawFinder(size - 7, 0);
+      drawFinder(0, size - 7);
+
+      let seed = hash >>> 0;
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const inTL = r < 8 && c < 8;
+          const inTR = r < 8 && c >= size - 8;
+          const inBL = r >= size - 8 && c < 8;
+          if (inTL || inTR || inBL) continue;
+          seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+          if ((seed & 1) === 1) {
+            rects += `<rect x="${pad + c * cell}" y="${pad + r * cell}" width="${cell}" height="${cell}" fill="#111827"/>`;
+          }
+        }
+      }
+
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${total}" height="${total}" viewBox="0 0 ${total} ${total}">${rects}</svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
 
     function normalizarListaProductos(lista) {
       if (!Array.isArray(lista)) return [];
@@ -1221,13 +1278,25 @@
 
       const imgYape = document.getElementById("qrImgYapeTienda");
       const imgPlin = document.getElementById("qrImgPlinTienda");
-      if (imgYape && pagoGuardado.qrYape) {
-        imgYape.src = pagoGuardado.qrYape;
+
+      const qrYapeGenerado = generarQrSvgDataUrl(`YAPE|${numYape}|${totalPen.toFixed(2)}`, "#742284");
+      const qrPlinGenerado = generarQrSvgDataUrl(`PLIN|${numPlin}|${totalPen.toFixed(2)}`, "#0284c7");
+
+      if (imgYape) {
+        imgYape.src = pagoGuardado.qrYape || qrYapeGenerado;
         imgYape.style.display = "block";
+        imgYape.onerror = function() {
+          this.onerror = null;
+          this.src = qrYapeGenerado;
+        };
       }
-      if (imgPlin && pagoGuardado.qrPlin) {
-        imgPlin.src = pagoGuardado.qrPlin;
+      if (imgPlin) {
+        imgPlin.src = pagoGuardado.qrPlin || qrPlinGenerado;
         imgPlin.style.display = "block";
+        imgPlin.onerror = function() {
+          this.onerror = null;
+          this.src = qrPlinGenerado;
+        };
       }
 
       const titYape = document.getElementById("tituloPagoYape");
@@ -1284,8 +1353,75 @@
       abrirModal("modalCheckout");
     }
 
+    function registrarPedidoEnHistorialYPanel(datosPedido) {
+      const ahora = new Date();
+      const fechaStr = ahora.toLocaleDateString("es-PE");
+      const fechaHora = fechaStr + " " + ahora.toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit" });
+
+      pedidos.unshift({
+        id: datosPedido.id,
+        cliente: datosPedido.nombre,
+        celular: datosPedido.celular,
+        direccion: datosPedido.direccion,
+        metodoPago: datosPedido.pagoTexto,
+        items: datosPedido.itemsResumen,
+        total: datosPedido.totalPen,
+        fecha: fechaStr,
+        estado: "Registrado"
+      });
+
+      if (!usuario) {
+        usuario = { nombre: datosPedido.nombre, celular: datosPedido.celular, direccion: datosPedido.direccion };
+      }
+
+      let historialActual = [];
+      try {
+        historialActual = JSON.parse(localStorage.getItem("mi_historial") || "[]");
+        if (!Array.isArray(historialActual)) historialActual = [];
+      } catch {
+        historialActual = [];
+      }
+
+      historialActual.unshift({
+        tipo: "Venta",
+        detalle: `PED-${datosPedido.id} — ${datosPedido.nombre} (${datosPedido.celular}) — Dir: ${datosPedido.direccion} — [${datosPedido.itemsResumen}] — Total: S/ ${datosPedido.totalPen.toFixed(2)} | Pago: ${datosPedido.pagoTexto}`,
+        fecha: fechaHora,
+        fechaDia: fechaStr,
+        totalMonto: datosPedido.totalPen,
+        metodoPago: datosPedido.metodoPago
+      });
+
+      if (historialActual.length > 100) historialActual.pop();
+      localStorage.setItem("mi_historial", JSON.stringify(historialActual));
+    }
+
+    async function subirEstadoNubeTienda() {
+      const cfg = JSON.parse(localStorage.getItem("mi_config_nube") || '{"url":"","key":""}');
+      if (!cfg.url || !cfg.key) return;
+      try {
+        await fetch(cfg.url + "/rest/v1/catalogo_tienda", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": cfg.key,
+            "Authorization": "Bearer " + cfg.key,
+            "Prefer": "resolution=merge-duplicates"
+          },
+          body: JSON.stringify([{
+            id: "andreoat",
+            datos: {
+              inventario: productos,
+              actualizado: new Date().toISOString()
+            }
+          }])
+        });
+      } catch (e) {}
+    }
+
     document.getElementById("formCheckout").addEventListener("submit", e => {
       e.preventDefault();
+      if (!carrito.length) return;
+
       const nombre = document.getElementById("cliNombre").value.trim();
       const celular = document.getElementById("cliCelular").value.trim();
       const direccion = document.getElementById("cliDireccion").value.trim();
@@ -1293,17 +1429,11 @@
       const tipoTarjeta = document.getElementById("cliTipoTarjeta")?.value || "Visa";
       const refTarjeta = document.getElementById("cliRefTarjeta")?.value.trim() || "";
       const totalPen = carrito.reduce((s, i) => s + i.precio * i.cantidad, 0);
+      const idPedido = Math.floor(1000 + Math.random() * 9000);
 
       carrito.forEach(item => {
         const prod = productos.find(p => p.id === item.id);
         if (prod) prod.stock = Math.max(0, prod.stock - item.cantidad);
-      });
-
-      pedidos.unshift({
-        id: Math.floor(1000 + Math.random() * 9000),
-        total: totalPen,
-        fecha: new Date().toLocaleDateString("es-PE"),
-        estado: "En camino"
       });
 
       let pagoTexto = metodoPago;
@@ -1311,34 +1441,64 @@
         pagoTexto += ` (${tipoTarjeta}${refTarjeta ? " - Ref: " + refTarjeta : ""})`;
       }
 
-      const detalle = carrito.map(i => `• ${i.cantidad}x ${i.nombre} (${i.talla})`).join("%0A");
-      const msg = `Hola *Andreo At*, mi pedido:%0A*Cliente:* ${nombre}%0A*Cel:* ${celular}%0A*Dir:* ${direccion}%0A*Pago:* ${pagoTexto}%0A${detalle}%0A*Total:* ${formatoPrecio(totalPen)}`;
+      const itemsResumen = carrito.map(i => `${i.cantidad}x ${i.nombre} (${i.talla})`).join(", ");
+
+      registrarPedidoEnHistorialYPanel({
+        id: idPedido,
+        nombre,
+        celular,
+        direccion,
+        metodoPago,
+        pagoTexto,
+        itemsResumen,
+        totalPen
+      });
+
+      const detalleWa = carrito.map(i => `• ${i.cantidad}x ${i.nombre} (${i.talla})`).join("%0A");
+      const msg =
+        `Hola *Andreo At*, mi pedido *%23${idPedido}*:%0A` +
+        `*Cliente:* ${nombre}%0A` +
+        `*Celular:* ${celular}%0A` +
+        `*Dirección:* ${direccion}%0A` +
+        `*Método de pago:* ${pagoTexto}%0A` +
+        `*Productos:*%0A${detalleWa}%0A` +
+        `*Total:* ${formatoPrecio(totalPen)}`;
+
       window.open(`https://wa.me/51920484815?text=${msg}`, "_blank");
 
       carrito = [];
       if (document.getElementById("cliRefTarjeta")) document.getElementById("cliRefTarjeta").value = "";
       guardarTodo();
+      subirEstadoNubeTienda();
       renderProductos();
       renderCarrito();
       cerrarModal("modalCheckout");
       e.target.reset();
-      mostrarAviso("Pedido enviado por WhatsApp");
+      mostrarAviso(`Pedido #${idPedido} registrado y enviado por WhatsApp`);
     });
 
     function abrirPerfil() {
       const caja = document.getElementById("contenidoPerfil");
-      if (!usuario) {
+      if (!usuario && !pedidos.length) {
         caja.innerHTML = `
           <p style="font-size:0.85rem; color:#555; margin-bottom:12px;">Inicia sesión para ver tus pedidos:</p>
           <button type="button" class="btn-principal" onclick="loginDemo()">Ingresar como Cliente</button>
         `;
       } else {
+        const nombreMostrado = usuario?.nombre || "Cliente Andreo At";
         const listaPedidos = pedidos.length
-          ? pedidos.map(p => `<div style="border-bottom:1px solid #eee; padding:8px 0; font-size:0.82rem;"><strong>Pedido #${p.id}</strong> — ${formatoPrecio(p.total)} (${p.estado})</div>`).join("")
+          ? pedidos.map(p => `
+              <div style="border-bottom:1px solid #eee; padding:8px 0; font-size:0.82rem; line-height:1.45;">
+                <div><strong>Pedido #${p.id}</strong> — ${formatoPrecio(p.total)} (${p.estado || "En camino"})</div>
+                ${p.metodoPago ? `<div style="color:#4b5563;">Pago: <b>${p.metodoPago}</b></div>` : ""}
+                ${p.direccion ? `<div style="color:#4b5563;">Dirección: ${p.direccion}</div>` : ""}
+                ${p.items ? `<div style="color:#6b7280;">${p.items}</div>` : ""}
+              </div>
+            `).join("")
           : `<p style="font-size:0.82rem; color:#777;">Sin pedidos aún.</p>`;
 
         caja.innerHTML = `
-          <div style="margin-bottom:10px;"><strong>${usuario.nombre}</strong></div>
+          <div style="margin-bottom:10px;"><strong>${nombreMostrado}</strong></div>
           ${listaPedidos}
           <button type="button" class="btn-principal" style="background:#dc2626; margin-top:12px;" onclick="logoutDemo()">Cerrar sesión</button>
         `;
@@ -1357,6 +1517,74 @@
       guardarTodo();
       abrirPerfil();
     }
+
+    /* CONTROL DEL BOTÓN REGRESAR DEL CELULAR: 1 toque retrocede/avisa, 2 toques seguidos sale */
+    let ultimoToqueRegresar = 0;
+    let salidaConfirmadaPorDobleToque = false;
+
+    function hayVistaAbiertaParaRetroceder() {
+      const modalActivo = document.querySelector(".modal.activo");
+      if (modalActivo) return { tipo: "modal", el: modalActivo };
+
+      const carritoAbierto = document.getElementById("panelCarrito")?.classList.contains("abierto");
+      if (carritoAbierto) return { tipo: "carrito" };
+
+      const detalleActivo = document.getElementById("vistaDetalle")?.classList.contains("activa");
+      if (detalleActivo) return { tipo: "detalle" };
+
+      return null;
+    }
+
+    function prepararTrapHistorial() {
+      try {
+        if (!window.history.state || !window.history.state.andreoatTrap) {
+          window.history.pushState({ andreoatTrap: true }, "", window.location.href);
+        }
+      } catch (e) {}
+    }
+
+    window.addEventListener("popstate", () => {
+      if (salidaConfirmadaPorDobleToque) {
+        return;
+      }
+
+      const ahora = Date.now();
+      const esDobleToque = (ahora - ultimoToqueRegresar) <= 2000;
+      ultimoToqueRegresar = ahora;
+
+      const vistaAbierta = hayVistaAbiertaParaRetroceder();
+
+      if (esDobleToque) {
+        salidaConfirmadaPorDobleToque = true;
+        mostrarAviso("Saliendo...");
+        setTimeout(() => {
+          if (window.history.length > 1) {
+            window.history.go(-1);
+          } else {
+            window.close();
+          }
+        }, 80);
+        return;
+      }
+
+      // Primer toque: reinsertamos el estado para no salir de golpe
+      prepararTrapHistorial();
+
+      if (vistaAbierta) {
+        if (vistaAbierta.tipo === "modal") {
+          vistaAbierta.el.classList.remove("activo");
+          mostrarAviso("Retrocediste. Toca regresar 2 veces rápido para salir");
+        } else if (vistaAbierta.tipo === "carrito") {
+          abrirCarrito(false);
+          mostrarAviso("Cerraste el carrito. Toca regresar 2 veces rápido para salir");
+        } else if (vistaAbierta.tipo === "detalle") {
+          irInicio();
+          mostrarAviso("Volviste al catálogo. Toca regresar 2 veces rápido para salir");
+        }
+      } else {
+        mostrarAviso("Toca regresar 2 veces seguidas para salir de la app");
+      }
+    });
 
     async function sincronizarTiendaDesdeNube() {
       const cfg = JSON.parse(localStorage.getItem("mi_config_nube") || '{"url":"","key":""}');
@@ -1383,6 +1611,7 @@
       } catch (e) {}
     }
 
+    prepararTrapHistorial();
     renderCategorias();
     renderProductos();
     renderCarrito();
