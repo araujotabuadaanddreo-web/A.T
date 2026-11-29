@@ -420,7 +420,7 @@
       .detalle-caja img.foto-principal-det { height: 340px; }
     }
 
-    /* COLORES / VARIANTES DENTRO DEL PRODUCTO */
+    /* COLORES / IMÁGENES EXTRA SOLO DENTRO DEL PRODUCTO */
     .bloque-colores-det {
       background: #f9fafb;
       border: 1px solid var(--borde);
@@ -442,8 +442,8 @@
       color: #fff;
       border: none;
       border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 0.76rem;
+      padding: 6px 11px;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -453,6 +453,41 @@
 
     .btn-add-color:hover {
       background: var(--verde);
+    }
+
+    .form-nuevo-color {
+      display: none;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-direction: column;
+    }
+
+    .form-nuevo-color.abierto {
+      display: flex;
+    }
+
+    .fila-form-color {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .fila-form-color input[type="text"] {
+      flex: 1 1 130px;
+      padding: 7px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.84rem;
+    }
+
+    .fila-form-color input[type="file"] {
+      flex: 1 1 180px;
+      font-size: 0.78rem;
     }
 
     .grilla-colores-det {
@@ -826,13 +861,24 @@
         <div class="bloque-colores-det">
           <div class="cabecera-colores-det">
             <strong style="font-size:0.84rem;">Color: <span id="detColorActual">Clásico</span></strong>
-            <button type="button" class="btn-add-color" onclick="iniciarAgregarColorProducto()">
+            <button type="button" class="btn-add-color" onclick="alternarFormNuevoColor()">
               <i class="fa-solid fa-plus"></i> Agregar imagen y color
             </button>
           </div>
+
+          <div class="form-nuevo-color" id="formNuevoColor">
+            <div class="fila-form-color">
+              <input type="text" id="inputNombreColor" placeholder="Color (ej. Negro, Verde, Beige)" />
+              <input type="file" id="inputArchivoColor" accept="image/*" />
+            </div>
+            <div style="display:flex; gap:8px; justify-content:flex-end;">
+              <button type="button" onclick="alternarFormNuevoColor()" style="background:#e5e7eb; color:#111; border:none; border-radius:7px; padding:6px 10px; font-size:0.78rem; font-weight:700; cursor:pointer;">Cancelar</button>
+              <button type="button" onclick="guardarNuevoColorEnProducto()" style="background:var(--verde); color:#fff; border:none; border-radius:7px; padding:6px 12px; font-size:0.78rem; font-weight:700; cursor:pointer;">Guardar color</button>
+            </div>
+          </div>
+
           <div class="grilla-colores-det" id="detColores"></div>
         </div>
-        <input type="file" id="inputNuevaImagenColor" accept="image/*" style="display:none;" onchange="procesarNuevaImagenColor(event)" />
 
         <div>
           <strong style="font-size:0.85rem;">Talla: <span id="detTallaActual">M</span></strong>
@@ -1133,13 +1179,40 @@
     let tallaDetalle = "M";
     let colorDetalle = "Clásico";
     let imagenDetalleActiva = "";
-    let nombreNuevoColorPendiente = "";
 
     function guardarTodo() {
-      localStorage.setItem("mi_inventario", JSON.stringify(productos));
-      localStorage.setItem("andreoat_cart", JSON.stringify(carrito));
-      localStorage.setItem("andreoat_user", JSON.stringify(usuario));
-      localStorage.setItem("andreoat_orders", JSON.stringify(pedidos));
+      try {
+        localStorage.setItem("mi_inventario", JSON.stringify(productos));
+      } catch (e) {
+        mostrarAviso("Espacio lleno en navegador: usa una imagen más ligera");
+      }
+      try {
+        localStorage.setItem("andreoat_cart", JSON.stringify(carrito));
+        localStorage.setItem("andreoat_user", JSON.stringify(usuario));
+        localStorage.setItem("andreoat_orders", JSON.stringify(pedidos));
+      } catch (e) {}
+    }
+
+    function comprimirDataUrl(dataUrl, maxAncho = 700, calidad = 0.78) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxAncho) {
+            h = Math.round((h * maxAncho) / w);
+            w = maxAncho;
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL("image/jpeg", calidad));
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
     }
 
     function vaciarCarritoTienda() {
@@ -1289,7 +1362,6 @@
       renderProductos();
     }
 
-    /* Dentro del producto: muestra colores/imágenes y permite agregar más */
     function verDetalle(id) {
       const prod = productos.find(p => p.id === id);
       if (!prod) return;
@@ -1297,6 +1369,10 @@
       if (!Array.isArray(productoActual.variantesColor) || !productoActual.variantesColor.length) {
         productoActual.variantesColor = [{ color: "Clásico", imagen: prod.imagen || FOTO_DEFECTO }];
       }
+
+      document.getElementById("formNuevoColor").classList.remove("abierto");
+      document.getElementById("inputNombreColor").value = "";
+      document.getElementById("inputArchivoColor").value = "";
 
       tallaDetalle = prod.tallas[0] || "M";
       const primeraVar = productoActual.variantesColor[0];
@@ -1341,42 +1417,49 @@
       `).join("");
     }
 
-    function iniciarAgregarColorProducto() {
-      if (!productoActual) return;
-      const nombre = prompt("Escribe el nombre del color (ej. Negro, Verde, Beige, Azul):");
-      if (nombre === null) return;
-      const limpio = nombre.trim();
-      if (!limpio) {
-        alert("Escribe un nombre de color válido.");
-        return;
+    function alternarFormNuevoColor() {
+      const form = document.getElementById("formNuevoColor");
+      form.classList.toggle("abierto");
+      if (form.classList.contains("abierto")) {
+        document.getElementById("inputNombreColor").focus();
       }
-      nombreNuevoColorPendiente = limpio;
-      const inputFile = document.getElementById("inputNuevaImagenColor");
-      inputFile.value = "";
-      inputFile.click();
     }
 
-    function procesarNuevaImagenColor(evento) {
-      const archivo = evento.target.files[0];
-      if (!archivo || !productoActual || !nombreNuevoColorPendiente) return;
-      if (archivo.size > 1.5 * 1024 * 1024) {
-        alert("Elige una imagen de menos de 1.5 MB.");
+    function guardarNuevoColorEnProducto() {
+      if (!productoActual) return;
+      const inpColor = document.getElementById("inputNombreColor");
+      const inpArchivo = document.getElementById("inputArchivoColor");
+
+      const nombreColor = inpColor.value.trim();
+      const archivo = inpArchivo.files && inpArchivo.files[0];
+
+      if (!nombreColor) {
+        mostrarAviso("Escribe el nombre del color");
+        inpColor.focus();
         return;
       }
+      if (!archivo) {
+        mostrarAviso("Selecciona una imagen para ese color");
+        inpArchivo.focus();
+        return;
+      }
+
       const lector = new FileReader();
-      lector.onload = function(e) {
-        const nuevaImg = e.target.result;
+      lector.onload = async function(e) {
+        const comprimida = await comprimirDataUrl(e.target.result);
         productoActual.variantesColor.push({
-          color: nombreNuevoColorPendiente,
-          imagen: nuevaImg
+          color: nombreColor,
+          imagen: comprimida
         });
-        colorDetalle = nombreNuevoColorPendiente;
-        imagenDetalleActiva = nuevaImg;
+        colorDetalle = nombreColor;
+        imagenDetalleActiva = comprimida;
         document.getElementById("detImg").src = imagenDetalleActiva;
-        nombreNuevoColorPendiente = "";
+        inpColor.value = "";
+        inpArchivo.value = "";
+        document.getElementById("formNuevoColor").classList.remove("abierto");
         guardarTodo();
         renderColoresDetalle();
-        mostrarAviso("Color e imagen agregados dentro del producto");
+        mostrarAviso(`Color "${nombreColor}" agregado dentro del producto`);
       };
       lector.readAsDataURL(archivo);
     }
