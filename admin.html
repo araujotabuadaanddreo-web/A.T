@@ -591,29 +591,9 @@
 
         .config-pago-box.abierto { display: flex; }
 
-        .panel-editor-qr-numero {
-            width: 100%;
-            margin-top: 10px;
-            padding: 10px 12px;
-            background-color: #131b17;
-            border: 1px solid #253b2e;
-            border-radius: 8px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            font-size: 12px;
-        }
-
-        .fila-editor-pago {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            align-items: center;
-        }
-
         .caja-pago-digital {
             width: 100%;
-            margin-top: 10px;
+            margin-top: 12px;
             display: grid;
             grid-template-columns: minmax(0, 1fr);
             gap: 10px;
@@ -652,8 +632,8 @@
         }
 
         .qr-pago-img {
-            width: 78px;
-            height: 78px;
+            width: 72px;
+            height: 72px;
             object-fit: contain;
             background-color: #fff;
             padding: 4px;
@@ -897,14 +877,14 @@
                         </label>
 
                         <div class="config-pago-box" id="config-pago-box">
-                            <span><strong>Ajustes extra Yape / Plin:</strong></span>
-                            <button type="button" class="btn-eliminar" onclick="quitarQrPago('yape')">Quitar QR Yape</button>
-                            <button type="button" class="btn-eliminar" onclick="quitarQrPago('plin')">Quitar QR Plin</button>
+                            <span><strong>Yape / Plin:</strong></span>
+                            <input type="text" id="config-numero-yape" class="input-pago-corto" placeholder="Número Yape" oninput="guardarDatosPagoDigital()">
+                            <input type="text" id="config-numero-plin" class="input-pago-corto" placeholder="Número Plin" oninput="guardarDatosPagoDigital()">
+                            <button type="button" class="btn-respaldo" onclick="abrirSelectorQr('yape')">QR Yape</button>
+                            <button type="button" class="btn-respaldo" onclick="abrirSelectorQr('plin')">QR Plin</button>
+                            <input type="file" id="input-qr-pago" accept="image/*" style="display: none;" onchange="procesarQrPago(event)">
                         </div>
                     </div>
-
-                    <div id="panel-editor-qr-numero" class="panel-editor-qr-numero" style="display:none;"></div>
-                    <input type="file" id="input-qr-pago" accept="image/*" style="display: none;" onchange="procesarQrPago(event)">
 
                     <div id="total-carrito" class="total-carrito"></div>
                     <div id="caja-pago-digital" class="caja-pago-digital"></div>
@@ -939,8 +919,6 @@
     </div>
 
     <script>
-        const NUMERO_PAGO_DEFECTO = "920 484 815";
-
         let configNube = JSON.parse(localStorage.getItem("mi_config_nube") || '{"url":"","key":""}');
 
         function alternarConfigNube() {
@@ -1027,6 +1005,7 @@
                     if (filas[0].datos.datosPago) {
                         datosPago = filas[0].datos.datosPago;
                         localStorage.setItem("mi_datos_pago", JSON.stringify(datosPago));
+                        inicializarInputsPagoDigital();
                     }
                     localStorage.setItem("mi_inventario", JSON.stringify(inventario));
                     renderizarInventario();
@@ -1227,7 +1206,7 @@
         let datosPagoGuardados = localStorage.getItem("mi_datos_pago");
         let datosPago = datosPagoGuardados
             ? JSON.parse(datosPagoGuardados)
-            : { numeroYape: NUMERO_PAGO_DEFECTO, numeroPlin: NUMERO_PAGO_DEFECTO, qrYape: "", qrPlin: "" };
+            : { numeroYape: "", numeroPlin: "", qrYape: "", qrPlin: "" };
 
         let tipoQrActual = null;
 
@@ -1243,10 +1222,18 @@
             if (box) box.classList.toggle("abierto");
         }
 
-        function actualizarNumeroMetodo(tipo, nuevoValor) {
-            const limpio = String(nuevoValor || "").trim();
-            if (tipo === "yape") datosPago.numeroYape = limpio;
-            else if (tipo === "plin") datosPago.numeroPlin = limpio;
+        function inicializarInputsPagoDigital() {
+            let inpYape = document.getElementById("config-numero-yape");
+            let inpPlin = document.getElementById("config-numero-plin");
+            if (inpYape) inpYape.value = datosPago.numeroYape || "";
+            if (inpPlin) inpPlin.value = datosPago.numeroPlin || "";
+        }
+
+        function guardarDatosPagoDigital() {
+            let inpYape = document.getElementById("config-numero-yape");
+            let inpPlin = document.getElementById("config-numero-plin");
+            datosPago.numeroYape = inpYape ? inpYape.value.trim() : "";
+            datosPago.numeroPlin = inpPlin ? inpPlin.value.trim() : "";
             localStorage.setItem("mi_datos_pago", JSON.stringify(datosPago));
             if (tieneNubeConfigurada()) subirInventarioNube();
             renderizarCarrito();
@@ -1261,63 +1248,24 @@
             }
         }
 
-        function quitarQrPago(tipo) {
-            if (tipo === "yape") datosPago.qrYape = "";
-            else if (tipo === "plin") datosPago.qrPlin = "";
-            localStorage.setItem("mi_datos_pago", JSON.stringify(datosPago));
-            if (tieneNubeConfigurada()) subirInventarioNube();
-            renderizarCarrito();
-        }
-
         function procesarQrPago(evento) {
             let archivo = evento.target.files[0];
             if (!archivo || !tipoQrActual) return;
-            if (archivo.size > 2.5 * 1024 * 1024) {
-                alert("Elige una imagen QR de menos de 2.5 MB.");
+            if (archivo.size > 1.5 * 1024 * 1024) {
+                alert("Elige una imagen QR de menos de 1.5 MB.");
                 return;
             }
-            const metodoSubido = tipoQrActual;
             let lector = new FileReader();
             lector.onload = function(e) {
-                if (metodoSubido === "yape") datosPago.qrYape = e.target.result;
-                else if (metodoSubido === "plin") datosPago.qrPlin = e.target.result;
+                if (tipoQrActual === "yape") datosPago.qrYape = e.target.result;
+                else if (tipoQrActual === "plin") datosPago.qrPlin = e.target.result;
                 localStorage.setItem("mi_datos_pago", JSON.stringify(datosPago));
                 if (tieneNubeConfigurada()) subirInventarioNube();
                 tipoQrActual = null;
                 renderizarCarrito();
-                alert("QR de " + metodoSubido.toUpperCase() + " guardado correctamente.");
+                alert("Código QR guardado correctamente.");
             };
             lector.readAsDataURL(archivo);
-        }
-
-        function actualizarPanelEditorQrNumero(metodoActual) {
-            const panel = document.getElementById("panel-editor-qr-numero");
-            if (!panel) return;
-
-            if (metodoActual === "Yape") {
-                const numActual = datosPago.numeroYape !== undefined ? datosPago.numeroYape : NUMERO_PAGO_DEFECTO;
-                panel.style.display = "flex";
-                panel.innerHTML =
-                    "<div><strong>Configurar Yape:</strong> edita el número y sube o cambia la imagen QR.</div>" +
-                    "<div class='fila-editor-pago'>" +
-                        "<input type='text' id='inp-yape-directo' class='input-pago-corto' style='flex:1; min-width:140px;' placeholder='Número Yape (ej. 920484815)' value=\"" + String(numActual).replace(/"/g, """) + "\" onchange=\"actualizarNumeroMetodo('yape', this.value)\">" +
-                        "<button type='button' class='btn-respaldo' onclick=\"abrirSelectorQr('yape')\">Subir imagen QR</button>" +
-                        (datosPago.qrYape ? "<button type='button' class='btn-eliminar' onclick=\"quitarQrPago('yape')\">Quitar QR</button>" : "") +
-                    "</div>";
-            } else if (metodoActual === "Plin") {
-                const numActual = datosPago.numeroPlin !== undefined ? datosPago.numeroPlin : NUMERO_PAGO_DEFECTO;
-                panel.style.display = "flex";
-                panel.innerHTML =
-                    "<div><strong>Configurar Plin:</strong> edita el número y sube o cambia la imagen QR.</div>" +
-                    "<div class='fila-editor-pago'>" +
-                        "<input type='text' id='inp-plin-directo' class='input-pago-corto' style='flex:1; min-width:140px;' placeholder='Número Plin (ej. 920484815)' value=\"" + String(numActual).replace(/"/g, """) + "\" onchange=\"actualizarNumeroMetodo('plin', this.value)\">" +
-                        "<button type='button' class='btn-respaldo' onclick=\"abrirSelectorQr('plin')\">Subir imagen QR</button>" +
-                        (datosPago.qrPlin ? "<button type='button' class='btn-eliminar' onclick=\"quitarQrPago('plin')\">Quitar QR</button>" : "") +
-                    "</div>";
-            } else {
-                panel.style.display = "none";
-                panel.innerHTML = "";
-            }
         }
 
         function obtenerDetalleTarjetaActual() {
@@ -1330,13 +1278,13 @@
         }
 
         function construirTarjetaMetodo(nombreMetodo, numero, qrImg, totalPagar, esSeleccionado) {
-            const claveTipo = nombreMetodo.toLowerCase();
-            let numeroMostrar = (numero && numero.trim() !== "") ? numero.trim() : NUMERO_PAGO_DEFECTO;
-            let textoNumero = "Número: <strong>" + numeroMostrar + "</strong>";
+            let textoNumero = numero
+                ? "Número: <strong>" + numero + "</strong>"
+                : "<span style='color:#fbbf24;'>Número no configurado</span>";
 
             let htmlQr = qrImg
-                ? "<img src='" + qrImg + "' alt='QR " + nombreMetodo + "' class='qr-pago-img' onclick=\"abrirSelectorQr('" + claveTipo + "')\" title='Clic para cambiar QR' style='cursor:pointer;'>"
-                : "<button type='button' class='btn-respaldo' onclick=\"abrirSelectorQr('" + claveTipo + "')\">Subir QR</button>";
+                ? "<img src='" + qrImg + "' alt='QR " + nombreMetodo + "' class='qr-pago-img'>"
+                : "<span class='sin-imagen'>Sin QR</span>";
 
             let etiquetaEstado = esSeleccionado
                 ? " <span style='color:#4ade80; font-size:11px;'>(Seleccionado)</span>"
@@ -1376,8 +1324,6 @@
             if (!caja) return;
             let metodoSelect = document.getElementById("metodo-pago");
             let metodoActual = metodoSelect ? metodoSelect.value : "Efectivo";
-
-            actualizarPanelEditorQrNumero(metodoActual);
 
             if (metodoActual === "Yape") {
                 caja.innerHTML = construirTarjetaMetodo("Yape", datosPago.numeroYape, datosPago.qrYape, totalPagar, true);
@@ -2098,6 +2044,7 @@
         }
 
         inicializarInputsNube();
+        inicializarInputsPagoDigital();
         renderizarInventario();
         renderizarCarrito();
         renderizarHistorial();
