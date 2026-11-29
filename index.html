@@ -28,7 +28,7 @@
       background: var(--fondo);
       color: var(--texto);
       padding-top: 132px;
-      padding-bottom: 156px;
+      padding-bottom: 185px;
     }
 
     /* ENCABEZADO */
@@ -305,7 +305,7 @@
     .carrito-flotante {
       position: fixed;
       right: 16px;
-      bottom: 102px;
+      bottom: 132px;
       z-index: 1800;
       background: var(--verde);
       color: #fff;
@@ -451,51 +451,11 @@
       padding-bottom: 68px;
     }
 
-    .barra-movil {
-      position: fixed;
-      bottom: 58px;
-      left: 14px;
-      right: 14px;
-      background: #fff;
-      border: 1px solid #d1d5db;
-      border-radius: 20px;
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      padding: 10px 8px;
-      z-index: 1500;
-      box-shadow: 0 6px 22px rgba(0,0,0,0.16);
-    }
-
-    .carrito-flotante {
-      position: fixed;
-      right: 16px;
-      bottom: 132px;
-      z-index: 1800;
-      background: var(--verde);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 10px 15px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      font-size: 0.85rem;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(5, 150, 105, 0.35);
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
     @media (min-width: 768px) {
-      .carrito-pie { padding-bottom: 16px; }
-      .barra-movil { display: none; }
-      .carrito-flotante {
-        right: 26px;
-        bottom: 26px;
-        padding: 12px 18px;
-        font-size: 0.9rem;
+      .carrito-pie {
+        padding-bottom: 16px;
       }
+    }
 
     .carrito-lista {
       flex: 1;
@@ -633,7 +593,7 @@
     /* BARRA INFERIOR MÓVIL */
     .barra-movil {
       position: fixed;
-      bottom: 26px;
+      bottom: 58px;
       left: 14px;
       right: 14px;
       background: #fff;
@@ -684,7 +644,7 @@
 
     .aviso {
       position: fixed;
-      bottom: 166px;
+      bottom: 196px;
       left: 50%;
       transform: translateX(-50%);
       background: #1a1a1a;
@@ -1565,7 +1525,6 @@
       abrirPerfil();
     }
 
-    /* CONTROL DE BOTÓN REGRESAR: 1 toque retrocede dentro de la app o avisa; 2 toques seguidos sale */
     let ultimoToqueRegresar = 0;
     let bloqueandoSalida = false;
 
@@ -1614,7 +1573,6 @@
         return;
       }
 
-      // Primer toque: reponemos el estado actual para evitar salir de golpe
       asegurarEntradaHistorial();
 
       if (vistaAbierta) {
