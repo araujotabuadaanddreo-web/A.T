@@ -24,6 +24,11 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       background: var(--fondo);
       color: var(--texto);
@@ -31,6 +36,7 @@
       padding-bottom: 130px;
     }
 
+    /* ENCABEZADO */
     .encabezado {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -53,6 +59,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      min-width: 0;
     }
 
     .logo {
@@ -61,12 +68,14 @@
       color: var(--verde);
       cursor: pointer;
       line-height: 1;
+      flex-shrink: 0;
     }
 
     .acciones-top {
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .btn-top, .select-moneda {
@@ -86,9 +95,11 @@
       color: #854d0e;
     }
 
+    /* BUSCADOR */
     .buscador-wrap {
       position: relative;
       width: 100%;
+      min-width: 0;
     }
 
     .buscador {
@@ -104,6 +115,7 @@
       border: none;
       outline: none;
       width: 100%;
+      min-width: 0;
       font-size: 0.92rem;
       background: transparent;
     }
@@ -116,6 +128,7 @@
       height: 30px;
       border-radius: 16px;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .sugerencias {
@@ -139,6 +152,7 @@
 
     .sugerencia-item:hover { background: #f3f4f6; }
 
+    /* CATEGORÍAS */
     .categorias {
       max-width: 1320px;
       margin: 4px auto 0;
@@ -176,6 +190,7 @@
       .logo { font-size: 2.4rem; }
     }
 
+    /* FILTRO DE TALLAS */
     .filtro-tallas {
       max-width: 1320px;
       margin: 10px auto;
@@ -189,8 +204,8 @@
     .talla-btn {
       border: 1px solid #d1d5db;
       background: #fff;
-      padding: 4px 10px;
-      border-radius: 6px;
+      padding: 5px 11px;
+      border-radius: 8px;
       font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
@@ -202,6 +217,7 @@
       color: var(--verde);
     }
 
+    /* CATÁLOGO PRINCIPAL */
     .contenedor {
       max-width: 1320px;
       margin: 0 auto;
@@ -210,29 +226,30 @@
 
     .grilla-productos {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
     }
 
-    @media (min-width: 640px) { .grilla-productos { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
-    @media (min-width: 1024px) { .grilla-productos { grid-template-columns: repeat(5, 1fr); gap: 16px; } }
+    @media (min-width: 640px) { .grilla-productos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
+    @media (min-width: 1024px) { .grilla-productos { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; } }
 
     .tarjeta {
       background: var(--tarjeta);
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
       box-shadow: 0 1px 4px rgba(0,0,0,0.06);
       display: flex;
       flex-direction: column;
       cursor: pointer;
+      min-width: 0;
     }
 
     .tarjeta img {
       width: 100%;
       height: 175px;
       object-fit: cover;
-      display: block;
       background: #eee;
+      display: block;
     }
 
     .tarjeta-cuerpo {
@@ -240,13 +257,15 @@
       display: flex;
       flex-direction: column;
       flex: 1;
-      gap: 6px;
+      gap: 5px;
+      min-width: 0;
     }
 
     .titulo-prod {
       font-size: 0.88rem;
       font-weight: 600;
       text-transform: capitalize;
+      overflow-wrap: break-word;
     }
 
     .stock-prod {
@@ -272,8 +291,8 @@
       background: #fafafa;
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 4px;
+      padding: 3px 7px;
+      border-radius: 6px;
       cursor: pointer;
     }
 
@@ -288,7 +307,7 @@
       background: var(--verde);
       color: #fff;
       border: none;
-      padding: 7px;
+      padding: 8px;
       border-radius: 18px;
       font-weight: 700;
       font-size: 0.82rem;
@@ -297,23 +316,24 @@
 
     .btn-agregar:disabled { background: #9ca3af; cursor: not-allowed; }
 
+    /* CARRITO FLOTANTE */
     .carrito-flotante {
       position: fixed;
-      right: 16px;
+      right: 14px;
       bottom: 78px;
       z-index: 1800;
       background: var(--verde);
       color: #fff;
-      border: none;
+      border: 2px solid #fff;
       border-radius: 999px;
-      padding: 10px 15px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(5, 150, 105, 0.35);
+      box-shadow: 0 8px 24px rgba(5, 150, 105, 0.38);
       transition: transform 0.2s ease, background 0.2s ease;
     }
 
@@ -331,7 +351,9 @@
       transform: translateY(-2px);
     }
 
-    .carrito-flotante.pulso { transform: scale(1.06); }
+    .carrito-flotante.pulso {
+      transform: scale(1.06);
+    }
 
     .flotante-badge {
       background: #111;
@@ -347,6 +369,7 @@
       padding: 0 6px;
     }
 
+    /* VISTA DENTRO DEL PRODUCTO */
     .vista-detalle {
       display: none;
       max-width: 1050px;
@@ -369,27 +392,121 @@
     .detalle-caja {
       background: #fff;
       border-radius: 12px;
-      padding: 18px;
+      padding: 16px;
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
       box-shadow: 0 2px 10px rgba(0,0,0,0.06);
     }
 
-    @media (min-width: 768px) { .detalle-caja { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 768px) {
+      .detalle-caja {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 18px;
+        gap: 18px;
+      }
+    }
 
-    .detalle-caja img {
+    .detalle-caja img.foto-principal-det {
       width: 100%;
-      height: 320px;
+      height: 300px;
       object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      background: #f3f4f6;
+    }
+
+    @media (min-width: 768px) {
+      .detalle-caja img.foto-principal-det { height: 340px; }
+    }
+
+    /* COLORES / VARIANTES DENTRO DEL PRODUCTO */
+    .bloque-colores-det {
+      background: #f9fafb;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .cabecera-colores-det {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .btn-add-color {
+      background: #111827;
+      color: #fff;
+      border: none;
       border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-add-color:hover {
+      background: var(--verde);
+    }
+
+    .grilla-colores-det {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      align-items: stretch;
+    }
+
+    .opcion-color {
+      border: 2px solid #e5e7eb;
+      background: #fff;
+      border-radius: 8px;
+      padding: 5px;
+      min-width: 68px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .opcion-color.activa {
+      border-color: var(--verde);
+      background: #ecfdf5;
+      transform: translateY(-1px);
+    }
+
+    .opcion-color img {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
       background: #eee;
+    }
+
+    .nombre-color-mini {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #1f2937;
+      max-width: 66px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .resenas-caja {
       background: #fff;
       border-radius: 12px;
-      padding: 18px;
+      padding: 16px;
       margin-top: 14px;
       box-shadow: 0 2px 10px rgba(0,0,0,0.06);
     }
@@ -400,6 +517,7 @@
       font-size: 0.85rem;
     }
 
+    /* CARRITO LATERAL */
     .fondo-oscuro {
       position: fixed;
       inset: 0;
@@ -455,13 +573,48 @@
       border-bottom: 1px solid #f0f0f0;
       padding-bottom: 10px;
       margin-bottom: 10px;
+      min-width: 0;
     }
 
     .carrito-item img {
-      width: 48px;
+      width: 50px;
       height: 58px;
       object-fit: cover;
+      border-radius: 8px;
+      background: #eee;
+      flex-shrink: 0;
+    }
+
+    .controles-item {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .btn-cant {
+      width: 26px;
+      height: 26px;
       border-radius: 6px;
+      border: 1px solid #d1d5db;
+      background: #f3f4f6;
+      color: #111;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-quitar {
+      border: none;
+      background: #fee2e2;
+      color: #b91c1c;
+      border-radius: 6px;
+      padding: 4px 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .btn-principal {
@@ -477,6 +630,7 @@
 
     .btn-principal:disabled { background: #ccc; cursor: not-allowed; }
 
+    /* MODALES */
     .modal {
       position: fixed;
       inset: 0;
@@ -532,6 +686,7 @@
       padding: 4px;
     }
 
+    /* BARRA INFERIOR MÓVIL */
     .barra-movil {
       position: fixed;
       bottom: 14px;
@@ -585,6 +740,8 @@
       transition: opacity 0.25s;
       z-index: 3000;
       pointer-events: none;
+      max-width: 90%;
+      text-align: center;
     }
 
     @media (min-width: 768px) {
@@ -628,6 +785,7 @@
     <nav class="categorias" id="barraCategorias"></nav>
   </header>
 
+  <!-- CATÁLOGO PRINCIPAL -->
   <main id="vistaTienda">
     <section class="filtro-tallas">
       <strong style="font-size:0.84rem; color:var(--suave);">Talla:</strong>
@@ -643,6 +801,7 @@
     </div>
   </main>
 
+  <!-- BOTÓN CARRITO FLOTANTE -->
   <button type="button" class="carrito-flotante" id="btnCarritoFlotante" onclick="abrirCarrito(true)">
     <i class="fa-solid fa-cart-shopping"></i>
     <span>Carrito</span>
@@ -650,17 +809,30 @@
     <span id="totalFlotante">S/ 0.00</span>
   </button>
 
+  <!-- VISTA DENTRO DEL PRODUCTO -->
   <section class="vista-detalle" id="vistaDetalle">
     <button type="button" class="btn-volver" onclick="irInicio()">
       <i class="fa-solid fa-arrow-left"></i> Volver al catálogo
     </button>
 
     <div class="detalle-caja">
-      <img id="detImg" src="" alt="Producto" />
-      <div style="display:flex; flex-direction:column; gap:12px;">
+      <img id="detImg" class="foto-principal-det" src="" alt="Producto" />
+      <div style="display:flex; flex-direction:column; gap:10px; min-width:0;">
         <span id="detStock" class="stock-prod"></span>
-        <h1 id="detTitulo" style="font-size:1.25rem; text-transform:capitalize;"></h1>
+        <h1 id="detTitulo" style="font-size:1.25rem; text-transform:capitalize; overflow-wrap:break-word;"></h1>
         <div id="detPrecio" class="precio-prod" style="font-size:1.45rem;"></div>
+
+        <!-- COLORES / IMÁGENES EXTRA SOLO DENTRO DEL PRODUCTO -->
+        <div class="bloque-colores-det">
+          <div class="cabecera-colores-det">
+            <strong style="font-size:0.84rem;">Color: <span id="detColorActual">Clásico</span></strong>
+            <button type="button" class="btn-add-color" onclick="iniciarAgregarColorProducto()">
+              <i class="fa-solid fa-plus"></i> Agregar imagen y color
+            </button>
+          </div>
+          <div class="grilla-colores-det" id="detColores"></div>
+        </div>
+        <input type="file" id="inputNuevaImagenColor" accept="image/*" style="display:none;" onchange="procesarNuevaImagenColor(event)" />
 
         <div>
           <strong style="font-size:0.85rem;">Talla: <span id="detTallaActual">M</span></strong>
@@ -690,11 +862,15 @@
     </div>
   </section>
 
+  <!-- CARRITO LATERAL -->
   <div class="fondo-oscuro" id="fondoOscuro" onclick="abrirCarrito(false)"></div>
   <aside class="carrito-panel" id="panelCarrito">
     <div class="carrito-cabecera">
       <strong><i class="fa-solid fa-cart-shopping"></i> Tu Carrito</strong>
-      <button type="button" onclick="abrirCarrito(false)" style="background:none; border:none; font-size:1.2rem; cursor:pointer;">✕</button>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button type="button" onclick="vaciarCarritoTienda()" style="background:#fee2e2; color:#b91c1c; border:none; border-radius:6px; padding:4px 8px; font-size:0.72rem; font-weight:700; cursor:pointer;">Vaciar</button>
+        <button type="button" onclick="abrirCarrito(false)" style="background:none; border:none; font-size:1.2rem; cursor:pointer;">✕</button>
+      </div>
     </div>
     <div class="carrito-lista" id="listaCarrito"></div>
     <div class="carrito-pie">
@@ -708,6 +884,7 @@
     </div>
   </aside>
 
+  <!-- MODAL CHECKOUT -->
   <div class="modal" id="modalCheckout">
     <div class="modal-caja">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -772,6 +949,7 @@
     </div>
   </div>
 
+  <!-- MODAL PERFIL -->
   <div class="modal" id="modalPerfil">
     <div class="modal-caja">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -782,6 +960,7 @@
     </div>
   </div>
 
+  <!-- MODAL APP -->
   <div class="modal" id="modalApp">
     <div class="modal-caja" style="text-align:center;">
       <strong style="display:block; margin-bottom:8px;">Instalar Andreo At</strong>
@@ -792,6 +971,7 @@
     </div>
   </div>
 
+  <!-- BARRA INFERIOR MÓVIL -->
   <nav class="barra-movil">
     <button type="button" onclick="irInicio()"><i class="fa-solid fa-house"></i><span>Inicio</span></button>
     <button type="button" onclick="document.getElementById('inputBuscar').focus()"><i class="fa-solid fa-magnifying-glass"></i><span>Buscar</span></button>
@@ -809,7 +989,7 @@
     const CLAVE_ADMIN = "61014229";
     const RUTA_ADMIN = "admin.html";
     const TASA_CAMBIO = 3.75;
-    const FOTO_FALLBACK = "https://via.placeholder.com/400x450?text=Andreo+At";
+    const FOTO_DEFECTO = "https://via.placeholder.com/400x450?text=Sin+Foto";
 
     const PRODUCTOS_BASE = [
       {
@@ -820,6 +1000,10 @@
         precio: 69.90,
         tallas: ["S", "M", "L", "XL"],
         imagen: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80",
+        variantesColor: [
+          { color: "Gris Melange", imagen: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80" },
+          { color: "Negro", imagen: "https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=600&q=80" }
+        ],
         resenas: []
       },
       {
@@ -830,6 +1014,9 @@
         precio: 119.00,
         tallas: ["M", "L", "XL"],
         imagen: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=600&q=80",
+        variantesColor: [
+          { color: "Azul Lavado", imagen: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=600&q=80" }
+        ],
         resenas: []
       },
       {
@@ -840,55 +1027,100 @@
         precio: 45.00,
         tallas: ["S", "M", "L"],
         imagen: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80",
+        variantesColor: [
+          { color: "Blanco", imagen: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80" }
+        ],
+        resenas: []
+      },
+      {
+        id: "PRD-1004",
+        producto: "Pantalón Cargo Streetwear Negro",
+        categoria: "Pantalones",
+        stock: 3,
+        precio: 89.50,
+        tallas: ["S", "M", "L", "XL"],
+        imagen: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=600&q=80",
+        variantesColor: [
+          { color: "Negro", imagen: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=600&q=80" }
+        ],
         resenas: []
       }
     ];
 
+    function normalizarVariantes(item, fotoPrincipal) {
+      let lista = Array.isArray(item.variantesColor)
+        ? item.variantesColor
+        : (Array.isArray(item.colores) ? item.colores : []);
+
+      let limpias = lista
+        .filter(v => v && (v.imagen || v.image || v.src))
+        .map((v, idx) => ({
+          color: String(v.color || v.nombre || v.name || ("Color " + (idx + 1))).trim(),
+          imagen: v.imagen || v.image || v.src || fotoPrincipal
+        }));
+
+      if (!limpias.length) {
+        limpias = [{ color: "Clásico", imagen: fotoPrincipal }];
+      }
+      return limpias;
+    }
+
     function normalizarListaProductos(lista) {
-      return lista.map((item, i) => ({
-        id: item.id || ("PRD-" + (1001 + i)),
-        producto: item.producto || item.name || "Producto",
-        categoria: item.categoria || item.category || "General",
-        stock: Math.max(0, Number(item.stock ?? 0) || 0),
-        precio: Math.max(0, Number(item.precio ?? item.price ?? 0) || 0),
-        tallas: Array.isArray(item.tallas) && item.tallas.length ? item.tallas : (item.sizes || ["S", "M", "L", "XL"]),
-        imagen: (item.imagen || item.image || FOTO_FALLBACK),
-        resenas: Array.isArray(item.resenas) ? item.resenas : (item.reviews || [])
-      }));
+      return lista.map((item, i) => {
+        const fotoMain = item.imagen || item.image || FOTO_DEFECTO;
+        const precioNum = Number(item.precio ?? item.price);
+        return {
+          id: String(item.id || ("PRD-" + (1001 + i))),
+          producto: String(item.producto || item.name || "Producto"),
+          categoria: String(item.categoria || item.category || "General"),
+          stock: Math.max(0, Number(item.stock) || 0),
+          precio: isNaN(precioNum) ? 0 : Math.max(0, precioNum),
+          tallas: Array.isArray(item.tallas) && item.tallas.length ? item.tallas : (item.sizes || ["S", "M", "L", "XL"]),
+          imagen: fotoMain,
+          variantesColor: normalizarVariantes(item, fotoMain),
+          resenas: Array.isArray(item.resenas) ? item.resenas : (item.reviews || [])
+        };
+      });
+    }
+
+    function normalizarCarritoSeguro(lista) {
+      if (!Array.isArray(lista)) return [];
+      return lista
+        .map(i => {
+          if (!i || typeof i !== "object") return null;
+          const cant = parseInt(i.cantidad, 10);
+          const prec = Number(i.precio);
+          const nom = i.nombre || i.producto;
+          if (!nom || isNaN(cant) || cant < 1 || isNaN(prec)) return null;
+          return {
+            id: String(i.id || i.idProducto || "PRD-0"),
+            nombre: String(nom),
+            precio: Math.max(0, prec),
+            imagen: i.imagen || FOTO_DEFECTO,
+            talla: String(i.talla || "M"),
+            color: String(i.color || "Clásico"),
+            cantidad: cant
+          };
+        })
+        .filter(Boolean);
     }
 
     function cargarInventarioConectado() {
       const guardado = localStorage.getItem("mi_inventario");
       if (!guardado) {
         localStorage.setItem("mi_inventario", JSON.stringify(PRODUCTOS_BASE));
-        return [...PRODUCTOS_BASE];
+        return normalizarListaProductos(PRODUCTOS_BASE);
       }
       try {
         const lista = JSON.parse(guardado);
-        if (!Array.isArray(lista) || !lista.length) return [...PRODUCTOS_BASE];
         return normalizarListaProductos(lista);
       } catch {
-        return [...PRODUCTOS_BASE];
+        return normalizarListaProductos(PRODUCTOS_BASE);
       }
     }
 
-    function sanearCarrito(lista) {
-      if (!Array.isArray(lista)) return [];
-      return lista
-        .filter(item => item && item.id && item.nombre && !isNaN(Number(item.precio)))
-        .map(item => ({
-          id: String(item.id),
-          nombre: String(item.nombre),
-          precio: Math.max(0, Number(item.precio) || 0),
-          imagen: String(item.imagen || FOTO_FALLBACK),
-          talla: String(item.talla || "M"),
-          cantidad: Math.max(1, parseInt(item.cantidad, 10) || 1)
-        }));
-    }
-
     let productos = cargarInventarioConectado();
-    let carrito = sanearCarrito(JSON.parse(localStorage.getItem("andreoat_cart") || "[]"));
-    localStorage.setItem("andreoat_cart", JSON.stringify(carrito));
+    let carrito = normalizarCarritoSeguro(JSON.parse(localStorage.getItem("andreoat_cart") || "[]"));
     let usuario = JSON.parse(localStorage.getItem("andreoat_user") || "null");
     let pedidos = JSON.parse(localStorage.getItem("andreoat_orders") || "[]");
 
@@ -899,6 +1131,9 @@
     let tallasElegidas = {};
     let productoActual = null;
     let tallaDetalle = "M";
+    let colorDetalle = "Clásico";
+    let imagenDetalleActiva = "";
+    let nombreNuevoColorPendiente = "";
 
     function guardarTodo() {
       localStorage.setItem("mi_inventario", JSON.stringify(productos));
@@ -907,10 +1142,18 @@
       localStorage.setItem("andreoat_orders", JSON.stringify(pedidos));
     }
 
+    function vaciarCarritoTienda() {
+      carrito = [];
+      guardarTodo();
+      renderCarrito();
+      mostrarAviso("Carrito vaciado");
+    }
+
     function formatoPrecio(montoPen) {
-      const num = Number(montoPen) || 0;
-      if (moneda === "USD") return "$ " + (num / TASA_CAMBIO).toFixed(2);
-      return "S/ " + num.toFixed(2);
+      const num = Number(montoPen);
+      const seguro = isNaN(num) ? 0 : num;
+      if (moneda === "USD") return "$ " + (seguro / TASA_CAMBIO).toFixed(2);
+      return "S/ " + seguro.toFixed(2);
     }
 
     function cambiarMoneda(nueva) {
@@ -998,13 +1241,12 @@
       renderProductos();
     }
 
+    /* En la pantalla principal solo se muestra la foto principal del producto */
     function renderProductos() {
       const filtrados = productos.filter(p => {
         const okCat = categoriaActiva === "todas" || p.categoria.toLowerCase() === categoriaActiva;
         const okTalla = tallaFiltro === "todas" || p.tallas.includes(tallaFiltro);
-        const okBusq = !textoBusqueda ||
-          p.producto.toLowerCase().includes(textoBusqueda) ||
-          p.categoria.toLowerCase().includes(textoBusqueda);
+        const okBusq = !textoBusqueda || p.producto.toLowerCase().includes(textoBusqueda) || p.categoria.toLowerCase().includes(textoBusqueda);
         return okCat && okTalla && okBusq;
       });
 
@@ -1019,10 +1261,11 @@
         const tallaSel = tallasElegidas[p.id];
         const sinStock = p.stock <= 0;
         const textoStock = sinStock ? "Agotado" : (p.stock <= 3 ? `¡Últimas ${p.stock} unidades!` : `Stock: ${p.stock}`);
+        const colorInicial = (p.variantesColor && p.variantesColor[0]) ? p.variantesColor[0].color : "Clásico";
 
         return `
           <article class="tarjeta" onclick="verDetalle('${p.id}')">
-            <img src="${p.imagen || FOTO_FALLBACK}" alt="${p.producto}" onerror="this.src='${FOTO_FALLBACK}'" />
+            <img src="${p.imagen}" alt="${p.producto}" onerror="this.src='${FOTO_DEFECTO}'" />
             <div class="tarjeta-cuerpo">
               <div class="titulo-prod">${p.producto}</div>
               <div class="stock-prod" style="color:${sinStock ? "#dc2626" : "var(--verde)"}">${textoStock}</div>
@@ -1032,7 +1275,7 @@
                   <button type="button" class="talla-mini ${tallaSel === t ? "activa" : ""}" onclick="setTallaTarjeta('${p.id}','${t}')">${t}</button>
                 `).join("")}
               </div>
-              <button type="button" class="btn-agregar" ${sinStock ? "disabled" : ""} onclick="event.stopPropagation(); agregarCarrito('${p.id}', '${tallaSel}')">
+              <button type="button" class="btn-agregar" ${sinStock ? "disabled" : ""} onclick="event.stopPropagation(); agregarCarrito('${p.id}', '${tallaSel}', '${colorInicial.replace(/'/g, "\\'")}', '${(p.imagen || FOTO_DEFECTO).replace(/'/g, "\\'")}')">
                 ${sinStock ? "Sin stock" : "Agregar"}
               </button>
             </div>
@@ -1046,27 +1289,96 @@
       renderProductos();
     }
 
+    /* Dentro del producto: muestra colores/imágenes y permite agregar más */
     function verDetalle(id) {
       const prod = productos.find(p => p.id === id);
       if (!prod) return;
       productoActual = prod;
+      if (!Array.isArray(productoActual.variantesColor) || !productoActual.variantesColor.length) {
+        productoActual.variantesColor = [{ color: "Clásico", imagen: prod.imagen || FOTO_DEFECTO }];
+      }
+
       tallaDetalle = prod.tallas[0] || "M";
+      const primeraVar = productoActual.variantesColor[0];
+      colorDetalle = primeraVar.color;
+      imagenDetalleActiva = primeraVar.imagen || prod.imagen || FOTO_DEFECTO;
 
       document.getElementById("vistaTienda").style.display = "none";
       document.getElementById("vistaDetalle").classList.add("activa");
-      document.getElementById("detImg").src = prod.imagen || FOTO_FALLBACK;
-      document.getElementById("detImg").onerror = function() { this.src = FOTO_FALLBACK; };
+      document.getElementById("detImg").src = imagenDetalleActiva;
       document.getElementById("detStock").textContent = prod.stock > 0 ? `Stock disponible: ${prod.stock}` : "Agotado";
       document.getElementById("detTitulo").textContent = prod.producto;
       document.getElementById("detPrecio").textContent = formatoPrecio(prod.precio);
 
       const btnAdd = document.getElementById("detBtnAgregar");
       btnAdd.disabled = prod.stock <= 0;
-      btnAdd.onclick = () => agregarCarrito(prod.id, tallaDetalle);
+      btnAdd.onclick = () => agregarCarrito(prod.id, tallaDetalle, colorDetalle, imagenDetalleActiva);
 
+      renderColoresDetalle();
       renderTallasDetalle();
       renderResenas();
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function seleccionarColorDetalle(idx) {
+      if (!productoActual || !productoActual.variantesColor[idx]) return;
+      const variante = productoActual.variantesColor[idx];
+      colorDetalle = variante.color;
+      imagenDetalleActiva = variante.imagen || productoActual.imagen || FOTO_DEFECTO;
+      document.getElementById("detImg").src = imagenDetalleActiva;
+      renderColoresDetalle();
+    }
+
+    function renderColoresDetalle() {
+      if (!productoActual) return;
+      document.getElementById("detColorActual").textContent = colorDetalle;
+      const contenedor = document.getElementById("detColores");
+      contenedor.innerHTML = productoActual.variantesColor.map((v, idx) => `
+        <button type="button" class="opcion-color ${v.color === colorDetalle && v.imagen === imagenDetalleActiva ? "activa" : ""}" onclick="seleccionarColorDetalle(${idx})">
+          <img src="${v.imagen}" alt="${v.color}" onerror="this.src='${FOTO_DEFECTO}'" />
+          <span class="nombre-color-mini">${v.color}</span>
+        </button>
+      `).join("");
+    }
+
+    function iniciarAgregarColorProducto() {
+      if (!productoActual) return;
+      const nombre = prompt("Escribe el nombre del color (ej. Negro, Verde, Beige, Azul):");
+      if (nombre === null) return;
+      const limpio = nombre.trim();
+      if (!limpio) {
+        alert("Escribe un nombre de color válido.");
+        return;
+      }
+      nombreNuevoColorPendiente = limpio;
+      const inputFile = document.getElementById("inputNuevaImagenColor");
+      inputFile.value = "";
+      inputFile.click();
+    }
+
+    function procesarNuevaImagenColor(evento) {
+      const archivo = evento.target.files[0];
+      if (!archivo || !productoActual || !nombreNuevoColorPendiente) return;
+      if (archivo.size > 1.5 * 1024 * 1024) {
+        alert("Elige una imagen de menos de 1.5 MB.");
+        return;
+      }
+      const lector = new FileReader();
+      lector.onload = function(e) {
+        const nuevaImg = e.target.result;
+        productoActual.variantesColor.push({
+          color: nombreNuevoColorPendiente,
+          imagen: nuevaImg
+        });
+        colorDetalle = nombreNuevoColorPendiente;
+        imagenDetalleActiva = nuevaImg;
+        document.getElementById("detImg").src = imagenDetalleActiva;
+        nombreNuevoColorPendiente = "";
+        guardarTodo();
+        renderColoresDetalle();
+        mostrarAviso("Color e imagen agregados dentro del producto");
+      };
+      lector.readAsDataURL(archivo);
     }
 
     function renderTallasDetalle() {
@@ -1096,11 +1408,11 @@
       mostrarAviso("Reseña publicada");
     });
 
-    function agregarCarrito(id, talla) {
+    function agregarCarrito(id, talla, color = "Clásico", fotoElegida = "") {
       const prod = productos.find(p => p.id === id);
       if (!prod || prod.stock <= 0) return;
 
-      const actual = carrito.find(i => i.id === id && i.talla === talla);
+      const actual = carrito.find(i => i.id === id && i.talla === talla && i.color === color);
       const cantActual = actual ? actual.cantidad : 0;
 
       if (cantActual + 1 > prod.stock) {
@@ -1108,24 +1420,24 @@
         return;
       }
 
-      if (actual) {
-        actual.cantidad += 1;
-      } else {
-        carrito.push({
-          id: prod.id,
-          nombre: prod.producto,
-          precio: Number(prod.precio) || 0,
-          imagen: prod.imagen || FOTO_FALLBACK,
-          talla: talla || "M",
-          cantidad: 1
-        });
-      }
+      const fotoItem = fotoElegida || prod.imagen || FOTO_DEFECTO;
+
+      if (actual) actual.cantidad += 1;
+      else carrito.push({
+        id: prod.id,
+        nombre: prod.producto,
+        precio: Number(prod.precio) || 0,
+        imagen: fotoItem,
+        talla,
+        color,
+        cantidad: 1
+      });
 
       guardarTodo();
       renderCarrito();
       pulsarFlotante();
       abrirCarrito(true);
-      mostrarAviso(`Agregado: ${prod.producto} (${talla})`);
+      mostrarAviso(`Agregado: ${prod.producto} (${color} • ${talla})`);
     }
 
     function cambiarCantCarrito(idx, delta) {
@@ -1139,6 +1451,12 @@
       else if (nueva <= maxStock) item.cantidad = nueva;
       else { mostrarAviso(`Máximo disponible: ${maxStock}`); return; }
 
+      guardarTodo();
+      renderCarrito();
+    }
+
+    function quitarItemCarrito(idx) {
+      carrito.splice(idx, 1);
       guardarTodo();
       renderCarrito();
     }
@@ -1186,7 +1504,7 @@
     }
 
     function renderCarrito() {
-      carrito = sanearCarrito(carrito);
+      carrito = normalizarCarritoSeguro(carrito);
       const totalUnidades = carrito.reduce((s, i) => s + i.cantidad, 0);
       const totalPen = carrito.reduce((s, i) => s + i.precio * i.cantidad, 0);
       const totalFormateado = formatoPrecio(totalPen);
@@ -1200,15 +1518,16 @@
       document.getElementById("listaCarrito").innerHTML = carrito.length
         ? carrito.map((i, idx) => `
             <div class="carrito-item">
-              <img src="${i.imagen}" alt="${i.nombre}" onerror="this.src='${FOTO_FALLBACK}'" />
-              <div style="flex:1;">
-                <div style="font-size:0.85rem; font-weight:700;">${i.nombre}</div>
-                <div style="font-size:0.75rem; color:#666;">Talla ${i.talla} • ${formatoPrecio(i.precio * i.cantidad)}</div>
+              <img src="${i.imagen || FOTO_DEFECTO}" alt="${i.nombre}" onerror="this.src='${FOTO_DEFECTO}'" />
+              <div style="flex:1; min-width:0;">
+                <div style="font-size:0.85rem; font-weight:700; overflow-wrap:break-word;">${i.nombre}</div>
+                <div style="font-size:0.74rem; color:#666;">${i.color || "Clásico"} • Talla ${i.talla} • ${formatoPrecio(i.precio * i.cantidad)}</div>
               </div>
-              <div style="display:flex; gap:5px; align-items:center;">
-                <button type="button" onclick="cambiarCantCarrito(${idx}, -1)">-</button>
-                <span>${i.cantidad}</span>
-                <button type="button" onclick="cambiarCantCarrito(${idx}, 1)">+</button>
+              <div class="controles-item">
+                <button type="button" class="btn-cant" onclick="cambiarCantCarrito(${idx}, -1)">-</button>
+                <span style="font-weight:700; font-size:0.84rem;">${i.cantidad}</span>
+                <button type="button" class="btn-cant" onclick="cambiarCantCarrito(${idx}, 1)">+</button>
+                <button type="button" class="btn-quitar" onclick="quitarItemCarrito(${idx})">✕</button>
               </div>
             </div>
           `).join("")
@@ -1255,7 +1574,7 @@
         pagoTexto += ` (${tipoTarjeta}${refTarjeta ? " - Ref: " + refTarjeta : ""})`;
       }
 
-      const detalle = carrito.map(i => `• ${i.cantidad}x ${i.nombre} [Talla ${i.talla}]`).join("%0A");
+      const detalle = carrito.map(i => `• ${i.cantidad}x ${i.nombre} (${i.color || "Clásico"} • Talla ${i.talla})`).join("%0A");
       const msg = `Hola *Andreo At*, mi pedido:%0A*Cliente:* ${nombre}%0A*Cel:* ${celular}%0A*Dir:* ${direccion}%0A*Pago:* ${pagoTexto}%0A${detalle}%0A*Total:* ${formatoPrecio(totalPen)}`;
       window.open(`https://wa.me/51920484815?text=${msg}`, "_blank");
 
