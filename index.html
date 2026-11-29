@@ -227,30 +227,12 @@
       cursor: pointer;
     }
 
-    .tarjeta-img-wrap {
-      position: relative;
-      width: 100%;
-      height: 175px;
-      background: #eee;
-    }
-
     .tarjeta img {
       width: 100%;
-      height: 100%;
+      height: 175px;
       object-fit: cover;
       display: block;
-    }
-
-    .etiqueta-color-activa {
-      position: absolute;
-      left: 8px;
-      bottom: 8px;
-      background: rgba(17, 24, 39, 0.82);
-      color: #fff;
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
+      background: #eee;
     }
 
     .tarjeta-cuerpo {
@@ -277,41 +259,6 @@
       font-size: 1.08rem;
       font-weight: 900;
       color: var(--verde);
-    }
-
-    .variantes-mini {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .variante-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      border: 1px solid #d1d5db;
-      background: #f9fafb;
-      border-radius: 7px;
-      padding: 3px 7px 3px 3px;
-      cursor: pointer;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: #374151;
-    }
-
-    .variante-btn img {
-      width: 28px;
-      height: 28px;
-      border-radius: 5px;
-      object-fit: cover;
-    }
-
-    .variante-btn.activa {
-      border-color: var(--verde);
-      background: #ecfdf5;
-      color: #065f46;
-      box-shadow: 0 0 0 1px var(--verde);
     }
 
     .tallas-mini {
@@ -400,6 +347,7 @@
       padding: 0 6px;
     }
 
+    /* DETALLE DEL PRODUCTO: AQUI SE MUESTRAN TODAS SUS FOTOS Y COLORES */
     .vista-detalle {
       display: none;
       max-width: 1050px;
@@ -442,6 +390,7 @@
       height: 320px;
       object-fit: cover;
       border-radius: 8px;
+      background: #eee;
     }
 
     .tira-fotos-detalle {
@@ -451,8 +400,8 @@
     }
 
     .thumb-detalle {
-      width: 62px;
-      height: 62px;
+      width: 64px;
+      height: 64px;
       object-fit: cover;
       border-radius: 7px;
       border: 2px solid #e5e7eb;
@@ -461,6 +410,41 @@
 
     .thumb-detalle.activa {
       border-color: var(--verde);
+    }
+
+    .variantes-mini {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .variante-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      border-radius: 7px;
+      padding: 3px 8px 3px 4px;
+      cursor: pointer;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #374151;
+    }
+
+    .variante-btn img {
+      width: 26px;
+      height: 26px;
+      border-radius: 5px;
+      object-fit: cover;
+    }
+
+    .variante-btn.activa {
+      border-color: var(--verde);
+      background: #ecfdf5;
+      color: #065f46;
+      box-shadow: 0 0 0 1px var(--verde);
     }
 
     .resenas-caja {
@@ -693,7 +677,7 @@
 
       <div class="buscador-wrap" id="buscadorWrap">
         <div class="buscador">
-          <input type="text" id="inputBuscar" placeholder="Buscar prendas, colores o categorías..." autocomplete="off" oninput="buscarProducto()" />
+          <input type="text" id="inputBuscar" placeholder="Buscar prendas o categorías..." autocomplete="off" oninput="buscarProducto()" />
           <button type="button" class="btn-buscar" onclick="buscarProducto()">
             <i class="fa-solid fa-magnifying-glass"></i>
           </button>
@@ -744,7 +728,7 @@
         <div id="detPrecio" class="precio-prod" style="font-size:1.45rem;"></div>
 
         <div>
-          <strong style="font-size:0.85rem;">Colores disponibles: <span id="detColorActual"></span></strong>
+          <strong style="font-size:0.85rem;">Color / Foto: <span id="detColorActual"></span></strong>
           <div class="variantes-mini" id="detVariantes" style="margin-top:6px;"></div>
         </div>
 
@@ -1011,7 +995,6 @@
     let tallaFiltro = "todas";
     let textoBusqueda = "";
     let tallasElegidas = {};
-    let variantesElegidas = {};
     let productoActual = null;
     let tallaDetalle = "M";
     let idxVarianteDetalle = 0;
@@ -1118,11 +1101,9 @@
       const filtrados = productos.filter(p => {
         const okCat = categoriaActiva === "todas" || p.categoria.toLowerCase() === categoriaActiva;
         const okTalla = tallaFiltro === "todas" || p.tallas.includes(tallaFiltro);
-        const coloresTexto = (p.variantes || []).map(v => v.color.toLowerCase()).join(" ");
         const okBusq = !textoBusqueda ||
           p.producto.toLowerCase().includes(textoBusqueda) ||
-          p.categoria.toLowerCase().includes(textoBusqueda) ||
-          coloresTexto.includes(textoBusqueda);
+          p.categoria.toLowerCase().includes(textoBusqueda);
         return okCat && okTalla && okBusq;
       });
 
@@ -1134,41 +1115,24 @@
 
       grilla.innerHTML = filtrados.map(p => {
         if (!tallasElegidas[p.id]) tallasElegidas[p.id] = p.tallas[0] || "M";
-        if (variantesElegidas[p.id] === undefined) variantesElegidas[p.id] = 0;
-
         const tallaSel = tallasElegidas[p.id];
-        const idxVar = Math.min(variantesElegidas[p.id], p.variantes.length - 1);
-        const varSel = p.variantes[idxVar] || { color: "Clásico", imagen: p.imagen };
         const sinStock = p.stock <= 0;
         const textoStock = sinStock ? "Agotado" : (p.stock <= 3 ? `¡Últimas ${p.stock} unidades!` : `Stock: ${p.stock}`);
+        const fotoPrincipal = p.imagen || (p.variantes && p.variantes[0] && p.variantes[0].imagen) || FOTO_FALLBACK;
 
         return `
           <article class="tarjeta" onclick="verDetalle('${p.id}')">
-            <div class="tarjeta-img-wrap">
-              <img src="${varSel.imagen}" alt="${p.producto} - ${varSel.color}" onerror="this.src='${FOTO_FALLBACK}'" />
-              <span class="etiqueta-color-activa">${varSel.color}</span>
-            </div>
+            <img src="${fotoPrincipal}" alt="${p.producto}" onerror="this.src='${FOTO_FALLBACK}'" />
             <div class="tarjeta-cuerpo">
               <div class="titulo-prod">${p.producto}</div>
               <div class="stock-prod" style="color:${sinStock ? "#dc2626" : "var(--verde)"}">${textoStock}</div>
               <div class="precio-prod">${formatoPrecio(p.precio)}</div>
-
-              <div class="variantes-mini" onclick="event.stopPropagation()">
-                ${p.variantes.map((v, vIdx) => `
-                  <button type="button" class="variante-btn ${idxVar === vIdx ? "activa" : ""}" onclick="setVarianteTarjeta('${p.id}', ${vIdx})" title="${v.color}">
-                    <img src="${v.imagen}" alt="${v.color}" onerror="this.src='${FOTO_FALLBACK}'" />
-                    <span>${v.color}</span>
-                  </button>
-                `).join("")}
-              </div>
-
               <div class="tallas-mini" onclick="event.stopPropagation()">
                 ${p.tallas.map(t => `
                   <button type="button" class="talla-mini ${tallaSel === t ? "activa" : ""}" onclick="setTallaTarjeta('${p.id}','${t}')">${t}</button>
                 `).join("")}
               </div>
-
-              <button type="button" class="btn-agregar" ${sinStock ? "disabled" : ""} onclick="event.stopPropagation(); agregarCarrito('${p.id}', '${tallaSel}', ${idxVar})">
+              <button type="button" class="btn-agregar" ${sinStock ? "disabled" : ""} onclick="event.stopPropagation(); agregarCarrito('${p.id}', '${tallaSel}', 0)">
                 ${sinStock ? "Sin stock" : "Agregar"}
               </button>
             </div>
@@ -1182,17 +1146,12 @@
       renderProductos();
     }
 
-    function setVarianteTarjeta(id, idxVar) {
-      variantesElegidas[id] = idxVar;
-      renderProductos();
-    }
-
     function verDetalle(id) {
       const prod = productos.find(p => p.id === id);
       if (!prod) return;
       productoActual = prod;
       tallaDetalle = prod.tallas[0] || "M";
-      idxVarianteDetalle = variantesElegidas[prod.id] || 0;
+      idxVarianteDetalle = 0;
 
       document.getElementById("vistaTienda").style.display = "none";
       document.getElementById("vistaDetalle").classList.add("activa");
@@ -1213,11 +1172,11 @@
     function renderVariantesDetalle() {
       const vars = productoActual.variantes && productoActual.variantes.length
         ? productoActual.variantes
-        : [{ color: "Clásico", imagen: productoActual.imagen }];
+        : [{ color: "Clásico", imagen: productoActual.imagen || FOTO_FALLBACK }];
       const actual = vars[idxVarianteDetalle] || vars[0];
 
       document.getElementById("detColorActual").textContent = actual.color;
-      document.getElementById("detImg").src = actual.imagen;
+      document.getElementById("detImg").src = actual.imagen || productoActual.imagen || FOTO_FALLBACK;
 
       document.getElementById("detTiraFotos").innerHTML = vars.map((v, idx) => `
         <img src="${v.imagen}" alt="${v.color}" title="${v.color}"
@@ -1292,7 +1251,7 @@
       renderCarrito();
       pulsarFlotante();
       abrirCarrito(true);
-      mostrarAviso(`Agregado: ${prod.producto} • ${variante.color} (${talla})`);
+      mostrarAviso(`Agregado: ${prod.producto} (${talla})`);
     }
 
     function cambiarCantCarrito(idx, delta) {
@@ -1370,7 +1329,7 @@
               <img src="${i.imagen}" alt="${i.nombre}" onerror="this.src='${FOTO_FALLBACK}'" />
               <div style="flex:1;">
                 <div style="font-size:0.85rem; font-weight:700;">${i.nombre}</div>
-                <div style="font-size:0.75rem; color:#666;">Color ${i.color} • Talla ${i.talla} • ${formatoPrecio(i.precio * i.cantidad)}</div>
+                <div style="font-size:0.75rem; color:#666;">Talla ${i.talla} • ${formatoPrecio(i.precio * i.cantidad)}</div>
               </div>
               <div style="display:flex; gap:5px; align-items:center;">
                 <button type="button" onclick="cambiarCantCarrito(${idx}, -1)">-</button>
