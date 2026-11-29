@@ -272,7 +272,7 @@
             display: flex;
             flex-direction: column;
             align-items: stretch;
-            gap: 10px;
+            gap: 12px;
             background-color: #1d2329;
             border: 1px solid #2b323a;
             border-radius: 10px;
@@ -281,58 +281,12 @@
             min-width: 0;
         }
 
-        /* TIRA DE IMAGENES / COLORES ARRIBA DE CADA PRODUCTO */
-        .galeria-superior-admin {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-            padding: 8px;
-            background-color: #15191d;
-            border: 1px solid #2b333c;
-            border-radius: 8px;
-        }
-
-        .chip-foto-admin {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background-color: #20272e;
-            border: 1px solid #353e48;
-            border-radius: 7px;
-            padding: 4px 8px 4px 4px;
-            font-size: 11px;
-            color: #e2e8f0;
-        }
-
-        .chip-foto-admin img {
-            width: 34px;
-            height: 34px;
-            object-fit: cover;
-            border-radius: 5px;
-            border: 1px solid #475569;
-        }
-
-        .btn-quitar-chip {
-            background: #3a1d21;
-            color: #fca5a5;
-            padding: 2px 6px;
-            font-size: 10px;
-            border-radius: 5px;
-        }
-
-        .cuerpo-fila-principal {
-            display: flex;
-            flex-direction: column;
-            align-items: stretch;
-            gap: 12px;
-        }
-
         @media (min-width: 720px) {
-            .cuerpo-fila-principal {
+            li.fila-producto {
                 flex-direction: row;
                 align-items: center;
                 justify-content: space-between;
+                padding: 12px 14px;
             }
         }
 
@@ -1230,7 +1184,7 @@
                             imagen: (v && v.imagen) ? String(v.imagen) : imgPrincipal
                         };
                     })
-                    : (imgPrincipal ? [{ color: "Principal", imagen: imgPrincipal }] : []);
+                    : (imgPrincipal ? [{ color: "Clásico", imagen: imgPrincipal }] : []);
 
                 return {
                     id: item.id || ("PRD-" + (1001 + idx)),
@@ -1476,7 +1430,7 @@
             lector.onload = function(e) {
                 item.imagen = e.target.result;
                 if (!Array.isArray(item.variantes) || item.variantes.length === 0) {
-                    item.variantes = [{ color: "Principal", imagen: e.target.result }];
+                    item.variantes = [{ color: "Clásico", imagen: e.target.result }];
                 } else {
                     item.variantes[0].imagen = e.target.result;
                 }
@@ -1496,8 +1450,7 @@
             let color = prompt("Nombre del color o foto (ej. Negro, Beige, Rojo):");
             if (color === null || color.trim() === "") return;
 
-            let subirArchivo = confirm("¿Quieres subir una imagen desde tu dispositivo?\n\n• Aceptar = Subir foto desde archivo/galería\n• Cancelar = Pegar enlace (URL) de imagen");
-
+            let subirArchivo = confirm("¿Quieres subir una foto desde tu archivo/galería?\n\n• Aceptar = Subir archivo\n• Cancelar = Pegar URL");
             if (subirArchivo) {
                 indiceVariantePendiente = indice;
                 colorVariantePendiente = color.trim();
@@ -1509,7 +1462,7 @@
                 return;
             }
 
-            let urlFoto = prompt("Pega la URL de la foto para " + color.trim() + ":");
+            let urlFoto = prompt("Pega la URL de la foto para el color " + color.trim() + ":");
             if (urlFoto === null || urlFoto.trim() === "") return;
 
             guardarNuevaVariante(indice, color.trim(), urlFoto.trim());
@@ -1545,20 +1498,7 @@
                 item.imagen = imagenUrl;
             }
 
-            registrarMovimiento("Edición", "[" + item.id + "] Color/foto agregado: " + color + " (" + item.variantes.length + " en total)");
-            guardarInventario();
-            renderizarInventario();
-        }
-
-        function quitarVarianteColor(indiceProd, indiceVar) {
-            let item = inventario[indiceProd];
-            if (!item || !Array.isArray(item.variantes)) return;
-            let quitada = item.variantes[indiceVar];
-            item.variantes.splice(indiceVar, 1);
-            if (item.variantes.length > 0) {
-                item.imagen = item.variantes[0].imagen;
-            }
-            registrarMovimiento("Edición", "[" + item.id + "] Foto/color quitado: " + (quitada ? quitada.color : ""));
+            registrarMovimiento("Edición", "[" + item.id + "] Color agregado: " + color + " (" + item.variantes.length + " colores/fotos)");
             guardarInventario();
             renderizarInventario();
         }
@@ -2168,25 +2108,11 @@
                 let minStock = prodObj.minimo !== undefined ? prodObj.minimo : STOCK_MINIMO_DEFECTO;
                 let agotado = prodObj.stock === 0;
                 let stockBajo = !agotado && prodObj.stock <= minStock;
-                let vars = Array.isArray(prodObj.variantes) ? prodObj.variantes : [];
-                let cantColores = vars.length;
+                let cantColores = Array.isArray(prodObj.variantes) ? prodObj.variantes.length : 0;
 
                 let clasesFila = ["fila-producto"];
                 if (agotado) clasesFila.push("item-agotado");
                 else if (stockBajo) clasesFila.push("item-stock-bajo");
-
-                let htmlGaleriaArriba = "<div class='galeria-superior-admin'>" +
-                    "<span style='font-size:11px; color:#94a3b8; font-weight:bold;'>Fotos / Colores (" + cantColores + "):</span>" +
-                    (cantColores
-                        ? vars.map(function(v, vIdx) {
-                            return "<span class='chip-foto-admin'>" +
-                                "<img src='" + (v.imagen || prodObj.imagen || "") + "' alt='" + v.color + "'>" +
-                                "<span>" + v.color + "</span>" +
-                                "<button type='button' class='btn-quitar-chip' onclick='quitarVarianteColor(" + i + ", " + vIdx + ")' title='Quitar'>✕</button>" +
-                                "</span>";
-                        }).join("")
-                        : "<span style='font-size:11px; color:#64748b;'>Sin fotos extra aún — usa + Color / Foto</span>") +
-                    "</div>";
 
                 let etiquetaEstado = agotado
                     ? " <span class='sin-stock'>(Sin stock)</span>"
@@ -2197,39 +2123,36 @@
                     : "<span class='sin-imagen'>Sin foto</span>";
 
                 html += "<li class='" + clasesFila.join(" ") + "'>" +
-                    htmlGaleriaArriba +
-                    "<div class='cuerpo-fila-principal'>" +
-                        "<span class='info-producto'>" +
-                            htmlImagen +
-                            "<span class='detalle-texto'>" +
-                                "<span class='linea-titulo'>" +
-                                    "<span class='num-producto'>" + (i + 1) + ".</span> " +
-                                    "<span class='codigo-producto'>" + prodObj.id + "</span> " +
-                                    "<strong>" + prodObj.producto + "</strong> " +
-                                    "<span class='codigo-producto'>" + (prodObj.categoria || "General") + "</span>" +
-                                    (cantColores > 0 ? "<span class='codigo-producto'>" + cantColores + " colores</span>" : "") +
-                                    etiquetaEstado +
-                                "</span>" +
-                                "<span class='linea-meta'>Stock: <strong>" + prodObj.stock + "</strong> (Mín: " + minStock + ") | Precio: <strong>S/ " + precioUnitario.toFixed(2) + "</strong></span>" +
+                    "<span class='info-producto'>" +
+                        htmlImagen +
+                        "<span class='detalle-texto'>" +
+                            "<span class='linea-titulo'>" +
+                                "<span class='num-producto'>" + (i + 1) + ".</span> " +
+                                "<span class='codigo-producto'>" + prodObj.id + "</span> " +
+                                "<strong>" + prodObj.producto + "</strong> " +
+                                "<span class='codigo-producto'>" + (prodObj.categoria || "General") + "</span>" +
+                                (cantColores > 0 ? "<span class='codigo-producto'>" + cantColores + " colores</span>" : "") +
+                                etiquetaEstado +
                             "</span>" +
+                            "<span class='linea-meta'>Stock: <strong>" + prodObj.stock + "</strong> (Mín: " + minStock + ") | Precio: <strong>S/ " + precioUnitario.toFixed(2) + "</strong></span>" +
                         "</span>" +
-                        "<div class='panel-acciones-prod'>" +
-                            "<div class='acciones'>" +
-                                "<button type='button' class='btn-carrito' onclick='agregarAlCarrito(" + i + ", false)'" + (agotado ? " disabled" : "") + ">+ Carrito</button>" +
-                                "<button type='button' class='btn-ir-carrito' onclick='agregarAlCarrito(" + i + ", true)'" + (agotado ? " disabled" : "") + ">Ir al carrito</button>" +
-                                "<button type='button' class='btn-vender' onclick='venderProducto(" + i + ", 1)'>-1</button>" +
-                                "<button type='button' class='btn-reponer' onclick='reponerProducto(" + i + ", 1)'>+1</button>" +
-                            "</div>" +
-                            "<div class='acciones'>" +
-                                "<input type='number' id='cant-" + i + "' class='input-cantidad' min='1' value='1'>" +
-                                "<button type='button' class='btn-vender' onclick='venderProducto(" + i + ", obtenerCantidadFila(" + i + "))'>Vender</button>" +
-                                "<button type='button' class='btn-reponer' onclick='reponerProducto(" + i + ", obtenerCantidadFila(" + i + "))'>Reponer</button>" +
-                                "<button type='button' class='btn-imagen' onclick='abrirSelectorImagen(" + i + ")'>Imagen</button>" +
-                                "<button type='button' class='btn-imagen' onclick='agregarVarianteColor(" + i + ")'>+ Color / Foto</button>" +
-                                "<button type='button' class='btn-editar' onclick='editarNombre(" + i + ")'>Nombre</button>" +
-                                "<button type='button' class='btn-editar' onclick='editarPrecio(" + i + ")'>Precio</button>" +
-                                "<button type='button' class='btn-eliminar' onclick='eliminarProducto(" + i + ")'>Eliminar</button>" +
-                            "</div>" +
+                    "</span>" +
+                    "<div class='panel-acciones-prod'>" +
+                        "<div class='acciones'>" +
+                            "<button type='button' class='btn-carrito' onclick='agregarAlCarrito(" + i + ", false)'" + (agotado ? " disabled" : "") + ">+ Carrito</button>" +
+                            "<button type='button' class='btn-ir-carrito' onclick='agregarAlCarrito(" + i + ", true)'" + (agotado ? " disabled" : "") + ">Ir al carrito</button>" +
+                            "<button type='button' class='btn-vender' onclick='venderProducto(" + i + ", 1)'>-1</button>" +
+                            "<button type='button' class='btn-reponer' onclick='reponerProducto(" + i + ", 1)'>+1</button>" +
+                        "</div>" +
+                        "<div class='acciones'>" +
+                            "<input type='number' id='cant-" + i + "' class='input-cantidad' min='1' value='1'>" +
+                            "<button type='button' class='btn-vender' onclick='venderProducto(" + i + ", obtenerCantidadFila(" + i + "))'>Vender</button>" +
+                            "<button type='button' class='btn-reponer' onclick='reponerProducto(" + i + ", obtenerCantidadFila(" + i + "))'>Reponer</button>" +
+                            "<button type='button' class='btn-imagen' onclick='abrirSelectorImagen(" + i + ")'>Imagen</button>" +
+                            "<button type='button' class='btn-imagen' onclick='agregarVarianteColor(" + i + ")'>+ Color / Foto</button>" +
+                            "<button type='button' class='btn-editar' onclick='editarNombre(" + i + ")'>Nombre</button>" +
+                            "<button type='button' class='btn-editar' onclick='editarPrecio(" + i + ")'>Precio</button>" +
+                            "<button type='button' class='btn-eliminar' onclick='eliminarProducto(" + i + ")'>Eliminar</button>" +
                         "</div>" +
                     "</div>" +
                     "</li>";
