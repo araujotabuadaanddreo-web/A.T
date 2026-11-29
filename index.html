@@ -422,7 +422,7 @@
       position: fixed;
       top: 0; right: -100%;
       width: 100%;
-      max-width: 380px;
+      max-width: 400px;
       height: 100%;
       background: #fff;
       z-index: 2100;
@@ -470,6 +470,47 @@
       height: 58px;
       object-fit: cover;
       border-radius: 6px;
+      background: #f3f4f6;
+      flex-shrink: 0;
+    }
+
+    .controles-cant-carrito {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .btn-cant-mini {
+      width: 24px;
+      height: 24px;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      color: #111;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-eliminar-item {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #dc2626;
+      border-radius: 6px;
+      padding: 4px 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-eliminar-item:hover {
+      background: #fee2e2;
     }
 
     .btn-principal {
@@ -825,6 +866,7 @@
     const CLAVE_ADMIN = "61014229";
     const RUTA_ADMIN = "admin.html";
     const TASA_CAMBIO = 3.75;
+    const IMG_FALLBACK = "https://via.placeholder.com/400x450?text=Sin+Foto";
 
     const PRODUCTOS_BASE = [
       { id: "PRD-1001", producto: "Polera Oversize Urban Essential", categoria: "Poleras", stock: 4, precio: 69.90, tallas: ["S", "M", "L", "XL"], imagen: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80", resenas: [] },
@@ -834,16 +876,48 @@
     ];
 
     function normalizarListaProductos(lista) {
-      return lista.map((item, i) => ({
-        id: item.id || ("PRD-" + (1001 + i)),
-        producto: item.producto || item.name || "Producto",
-        categoria: item.categoria || item.category || "General",
-        stock: Number(item.stock ?? 0),
-        precio: Number(item.precio ?? item.price ?? 0),
-        tallas: Array.isArray(item.tallas) && item.tallas.length ? item.tallas : (item.sizes || ["S", "M", "L", "XL"]),
-        imagen: item.imagen || item.image || "https://via.placeholder.com/400x450?text=Sin+Foto",
-        resenas: Array.isArray(item.resenas) ? item.resenas : (item.reviews || [])
-      }));
+      if (!Array.isArray(lista)) return [];
+      return lista.map((item, i) => {
+        const precioNum = Number(item?.precio ?? item?.price ?? 0);
+        const stockNum = Number(item?.stock ?? 0);
+        return {
+          id: String(item?.id || ("PRD-" + (1001 + i))),
+          producto: String(item?.producto || item?.name || "Producto"),
+          categoria: String(item?.categoria || item?.category || "General"),
+          stock: Number.isFinite(stockNum) ? Math.max(0, stockNum) : 0,
+          precio: Number.isFinite(precioNum) ? Math.max(0, precioNum) : 0,
+          tallas: Array.isArray(item?.tallas) && item.tallas.length ? item.tallas : (Array.isArray(item?.sizes) && item.sizes.length ? item.sizes : ["S", "M", "L", "XL"]),
+          imagen: String(item?.imagen || item?.image || IMG_FALLBACK),
+          resenas: Array.isArray(item?.resenas) ? item.resenas : (Array.isArray(item?.reviews) ? item.reviews : [])
+        };
+      });
+    }
+
+    function normalizarCarrito(lista) {
+      if (!Array.isArray(lista)) return [];
+      const limpios = [];
+      for (const item of lista) {
+        if (!item || typeof item !== "object") continue;
+        const idProd = String(item.id || item.idProducto || "");
+        const prodMatch = productos.find(p => p.id === idProd);
+        const nombreLimpio = String(item.nombre || item.producto || item.name || prodMatch?.producto || "");
+        const precioRaw = Number(item.precio ?? item.price ?? prodMatch?.precio ?? NaN);
+        const cantRaw = Number(item.cantidad ?? item.qty ?? 1);
+
+        if (!nombreLimpio || !Number.isFinite(precioRaw) || precioRaw < 0 || !Number.isFinite(cantRaw) || cantRaw < 1) {
+          continue;
+        }
+
+        limpios.push({
+          id: idProd || (prodMatch?.id || "PRD-1000"),
+          nombre: nombreLimpio,
+          precio: precioRaw,
+          imagen: String(item.imagen || item.image || prodMatch?.imagen || IMG_FALLBACK),
+          talla: String(item.talla || item.size || prodMatch?.tallas?.[0] || "M"),
+          cantidad: Math.floor(cantRaw)
+        });
+      }
+      return limpios;
     }
 
     function cargarInventarioConectado() {
@@ -854,14 +928,21 @@
       }
       try {
         const lista = JSON.parse(guardado);
-        return normalizarListaProductos(lista);
+        const normalizada = normalizarListaProductos(lista);
+        return normalizada.length ? normalizada : [...PRODUCTOS_BASE];
       } catch {
         return [...PRODUCTOS_BASE];
       }
     }
 
     let productos = cargarInventarioConectado();
-    let carrito = JSON.parse(localStorage.getItem("andreoat_cart")) || [];
+    let carrito = [];
+    try {
+      carrito = normalizarCarrito(JSON.parse(localStorage.getItem("andreoat_cart") || "[]"));
+    } catch {
+      carrito = [];
+    }
+
     let usuario = JSON.parse(localStorage.getItem("andreoat_user")) || null;
     let pedidos = JSON.parse(localStorage.getItem("andreoat_orders")) || [];
 
@@ -881,8 +962,10 @@
     }
 
     function formatoPrecio(montoPen) {
-      if (moneda === "USD") return "$ " + (Number(montoPen) / TASA_CAMBIO).toFixed(2);
-      return "S/ " + Number(montoPen).toFixed(2);
+      const num = Number(montoPen);
+      const seguro = Number.isFinite(num) ? num : 0;
+      if (moneda === "USD") return "$ " + (seguro / TASA_CAMBIO).toFixed(2);
+      return "S/ " + seguro.toFixed(2);
     }
 
     function cambiarMoneda(nueva) {
@@ -992,7 +1075,7 @@
 
         return `
           <article class="tarjeta" onclick="verDetalle('${p.id}')">
-            <img src="${p.imagen}" alt="${p.producto}" onerror="this.src='https://via.placeholder.com/400x450?text=Sin+Foto'" />
+            <img src="${p.imagen}" alt="${p.producto}" onerror="this.src='${IMG_FALLBACK}'" />
             <div class="tarjeta-cuerpo">
               <div class="titulo-prod">${p.producto}</div>
               <div class="stock-prod" style="color:${sinStock ? "#dc2626" : "var(--verde)"}">${textoStock}</div>
@@ -1083,8 +1166,7 @@
       guardarTodo();
       renderCarrito();
       pulsarFlotante();
-      abrirCarrito(true);
-      mostrarAviso(`Agregado: ${prod.producto} (${talla})`);
+      mostrarAviso(`Agregado al carrito: ${prod.producto} (${talla})`);
     }
 
     function cambiarCantCarrito(idx, delta) {
@@ -1102,6 +1184,16 @@
       renderCarrito();
     }
 
+    function eliminarItemCarrito(idx) {
+      const item = carrito[idx];
+      if (!item) return;
+      const nombreItem = item.nombre;
+      carrito.splice(idx, 1);
+      guardarTodo();
+      renderCarrito();
+      mostrarAviso(`Eliminado: ${nombreItem}`);
+    }
+
     function actualizarMetodoPagoTienda() {
       const metodo = document.getElementById("cliMetodoPago")?.value || "Yape";
       const pagoGuardado = JSON.parse(localStorage.getItem("mi_datos_pago") || "{}");
@@ -1117,7 +1209,7 @@
       if (boxPlin) boxPlin.style.display = metodo === "Plin" ? "block" : "none";
       if (boxTarjeta) boxTarjeta.style.display = metodo === "Tarjeta" ? "block" : "none";
 
-      const totalPen = carrito.reduce((s, i) => s + i.precio * i.cantidad, 0);
+      const totalPen = carrito.reduce((s, i) => s + (Number(i.precio) || 0) * (Number(i.cantidad) || 0), 0);
       const montoTxt = formatoPrecio(totalPen);
 
       const mYape = document.getElementById("montoTransferirYape");
@@ -1145,6 +1237,9 @@
     }
 
     function renderCarrito() {
+      carrito = normalizarCarrito(carrito);
+      localStorage.setItem("andreoat_cart", JSON.stringify(carrito));
+
       const totalUnidades = carrito.reduce((s, i) => s + i.cantidad, 0);
       const totalPen = carrito.reduce((s, i) => s + i.precio * i.cantidad, 0);
       const totalFormateado = formatoPrecio(totalPen);
@@ -1158,15 +1253,18 @@
       document.getElementById("listaCarrito").innerHTML = carrito.length
         ? carrito.map((i, idx) => `
             <div class="carrito-item">
-              <img src="${i.imagen}" alt="${i.nombre}" />
-              <div style="flex:1;">
-                <div style="font-size:0.85rem; font-weight:700;">${i.nombre}</div>
+              <img src="${i.imagen}" alt="${i.nombre}" onerror="this.src='${IMG_FALLBACK}'" />
+              <div style="flex:1; min-width:0;">
+                <div style="font-size:0.85rem; font-weight:700; overflow-wrap:anywhere;">${i.nombre}</div>
                 <div style="font-size:0.75rem; color:#666;">Talla ${i.talla} • ${formatoPrecio(i.precio * i.cantidad)}</div>
               </div>
-              <div style="display:flex; gap:5px; align-items:center;">
-                <button type="button" onclick="cambiarCantCarrito(${idx}, -1)">-</button>
-                <span>${i.cantidad}</span>
-                <button type="button" onclick="cambiarCantCarrito(${idx}, 1)">+</button>
+              <div class="controles-cant-carrito">
+                <button type="button" class="btn-cant-mini" onclick="cambiarCantCarrito(${idx}, -1)" title="Restar">-</button>
+                <span style="min-width:18px; text-align:center; font-size:0.84rem; font-weight:700;">${i.cantidad}</span>
+                <button type="button" class="btn-cant-mini" onclick="cambiarCantCarrito(${idx}, 1)" title="Sumar">+</button>
+                <button type="button" class="btn-eliminar-item" onclick="eliminarItemCarrito(${idx})" title="Eliminar producto">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
               </div>
             </div>
           `).join("")
