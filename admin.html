@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin | POS & Inventario - Andreo At</title>
+    <title>POS & Inventario — Andreo At</title>
     <style>
         * {
             box-sizing: border-box;
@@ -12,19 +12,22 @@
 
         html {
             scroll-behavior: smooth;
+            max-width: 100%;
+            overflow-x: hidden;
         }
 
         body {
             margin: 0;
-            padding: 12px;
-            background-color: #111315;
+            padding: 10px;
+            background-color: #0e1114;
             color: #f1f5f9;
+            max-width: 100%;
             overflow-x: hidden;
         }
 
         @media (min-width: 768px) {
             body {
-                padding: 20px;
+                padding: 18px;
             }
         }
 
@@ -32,24 +35,24 @@
             width: 100%;
             max-width: 1440px;
             margin: 0 auto;
-            background-color: #171a1d;
-            border: 1px solid #262b30;
+            background-color: #15191d;
+            border: 1px solid #242a30;
             border-radius: 14px;
-            padding: 14px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+            padding: 12px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
             overflow: hidden;
         }
 
         @media (min-width: 768px) {
             .contenedor-app {
-                padding: 24px;
+                padding: 20px;
             }
         }
 
         .rejilla-principal {
             display: grid;
             grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-            gap: 18px;
+            gap: 16px;
             align-items: start;
         }
 
@@ -59,25 +62,27 @@
             flex-direction: column;
             gap: 16px;
             min-width: 0;
+            max-width: 100%;
         }
 
         @media (max-width: 980px) {
             .rejilla-principal {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
             }
         }
 
         .encabezado-sistema {
             display: flex;
             flex-direction: column;
-            align-items: flex-start;
+            align-items: stretch;
             gap: 12px;
-            background-color: #1d2227;
-            border: 1px solid #2a3036;
+            background-color: #1b2226;
+            border: 1px solid #26332c;
             border-left: 4px solid #1db954;
-            border-radius: 10px;
+            border-radius: 12px;
             padding: 14px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
+            min-width: 0;
         }
 
         @media (min-width: 768px) {
@@ -89,10 +94,16 @@
             }
         }
 
+        .encabezado-texto {
+            min-width: 0;
+            flex: 1;
+        }
+
         .encabezado-sistema h1 {
-            margin: 0 0 4px 0;
-            font-size: 19px;
+            margin: 0 0 5px 0;
+            font-size: 18px;
             color: #1db954;
+            overflow-wrap: anywhere;
         }
 
         @media (min-width: 768px) {
@@ -106,6 +117,7 @@
             font-size: 12.5px;
             color: #cbd5e1;
             line-height: 1.45;
+            overflow-wrap: break-word;
         }
 
         .estado-sync {
@@ -116,6 +128,18 @@
             align-items: center;
             gap: 6px;
             flex-wrap: wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .botones-encabezado {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .botones-encabezado a {
+            text-decoration: none;
         }
 
         .alerta-stock-banner {
@@ -124,25 +148,33 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 10px;
-            background-color: #2b2113;
-            border: 1px solid #784f18;
+            background-color: #2a2113;
+            border: 1px solid #6b4917;
             border-left: 4px solid #f59e0b;
-            border-radius: 10px;
+            border-radius: 12px;
             padding: 12px 14px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             font-size: 12.5px;
             color: #fde68a;
+            min-width: 0;
         }
 
         .alerta-stock-banner.visible {
             display: flex;
         }
 
+        #texto-alerta-stock {
+            min-width: 0;
+            flex: 1 1 220px;
+            overflow-wrap: break-word;
+        }
+
         .bloque-seccion {
-            background-color: #1a1f24;
-            border: 1px solid #282e35;
+            background-color: #181d22;
+            border: 1px solid #262c33;
             border-radius: 12px;
             padding: 14px;
+            min-width: 0;
         }
 
         @media (min-width: 768px) {
@@ -155,6 +187,7 @@
             margin: 0 0 4px 0;
             font-size: 17px;
             color: #1db954;
+            overflow-wrap: break-word;
         }
 
         .ayuda-bloque {
@@ -162,22 +195,23 @@
             font-size: 12px;
             color: #94a3b8;
             line-height: 1.4;
+            overflow-wrap: break-word;
         }
 
         .formulario {
             display: grid;
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
             gap: 10px;
             margin-bottom: 14px;
         }
 
-        @media (min-width: 600px) {
+        @media (min-width: 560px) {
             .formulario {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 
-        @media (min-width: 1100px) {
+        @media (min-width: 1120px) {
             .formulario {
                 grid-template-columns: repeat(3, minmax(0, 1fr));
             }
@@ -186,11 +220,12 @@
         input,
         select {
             width: 100%;
+            max-width: 100%;
             min-width: 0;
-            padding: 10px 12px;
+            padding: 9px 11px;
             border-radius: 8px;
-            border: 1px solid #2e343a;
-            background-color: #21262b;
+            border: 1px solid #2d343b;
+            background-color: #20262c;
             color: #fff;
             font-size: 13px;
         }
@@ -202,7 +237,7 @@
         }
 
         button {
-            padding: 9px 12px;
+            padding: 8px 12px;
             border: none;
             border-radius: 8px;
             cursor: pointer;
@@ -211,11 +246,11 @@
             background-color: #1db954;
             color: #000;
             transition: opacity 0.15s ease, transform 0.1s ease;
-            white-space: nowrap;
+            max-width: 100%;
         }
 
         button:hover:not(:disabled) {
-            opacity: 0.9;
+            opacity: 0.92;
         }
 
         button:active:not(:disabled) {
@@ -238,14 +273,15 @@
             flex-direction: column;
             align-items: stretch;
             gap: 12px;
-            background-color: #1e2328;
-            border: 1px solid #2b3137;
+            background-color: #1d2329;
+            border: 1px solid #2b323a;
             border-radius: 10px;
             padding: 12px;
             margin-bottom: 10px;
+            min-width: 0;
         }
 
-        @media (min-width: 640px) {
+        @media (min-width: 720px) {
             li.fila-producto {
                 flex-direction: row;
                 align-items: center;
@@ -256,10 +292,16 @@
 
         .info-producto {
             display: flex;
-            align-items: center;
-            gap: 12px;
+            align-items: flex-start;
+            gap: 11px;
             min-width: 0;
             flex: 1;
+        }
+
+        @media (min-width: 720px) {
+            .info-producto {
+                align-items: center;
+            }
         }
 
         .detalle-texto {
@@ -267,6 +309,7 @@
             flex-direction: column;
             gap: 4px;
             min-width: 0;
+            flex: 1;
         }
 
         .linea-titulo {
@@ -274,37 +317,45 @@
             align-items: center;
             gap: 6px;
             flex-wrap: wrap;
-            font-size: 14.5px;
-            word-break: break-word;
+            font-size: 14px;
+            overflow-wrap: anywhere;
         }
 
         .linea-meta {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             flex-wrap: wrap;
-            font-size: 12.5px;
+            font-size: 12px;
             color: #cbd5e1;
+            overflow-wrap: anywhere;
         }
 
         .miniatura-producto {
-            width: 64px;
-            height: 64px;
+            width: 58px;
+            height: 58px;
             object-fit: cover;
             border-radius: 8px;
             border: 1px solid #343b42;
-            background-color: #15181b;
+            background-color: #14181b;
             flex-shrink: 0;
         }
 
+        @media (min-width: 720px) {
+            .miniatura-producto {
+                width: 64px;
+                height: 64px;
+            }
+        }
+
         .sin-imagen {
-            width: 64px;
-            height: 64px;
+            width: 58px;
+            height: 58px;
             border-radius: 8px;
             border: 1px dashed #373e46;
-            background-color: #15181b;
+            background-color: #14181b;
             color: #64748b;
-            font-size: 11px;
+            font-size: 10.5px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -312,14 +363,22 @@
             flex-shrink: 0;
         }
 
+        @media (min-width: 720px) {
+            .sin-imagen {
+                width: 64px;
+                height: 64px;
+            }
+        }
+
         .panel-acciones-prod {
             display: flex;
             flex-direction: column;
             align-items: stretch;
             gap: 6px;
+            min-width: 0;
         }
 
-        @media (min-width: 640px) {
+        @media (min-width: 720px) {
             .panel-acciones-prod {
                 align-items: flex-end;
             }
@@ -330,6 +389,7 @@
             gap: 6px;
             flex-wrap: wrap;
             align-items: center;
+            min-width: 0;
         }
 
         .btn-vender { background-color: #2b3137; color: #fff; }
@@ -340,7 +400,7 @@
         .btn-ir-carrito { background-color: #38bdf8; color: #000; }
         .btn-eliminar { background-color: #381d20; color: #ff6b6b; }
 
-        .sin-stock { color: #ff6b6b; font-weight: bold; font-size: 12px; }
+        .sin-stock { color: #ff6b6b; font-weight: bold; font-size: 11.5px; }
         .stock-bajo-badge {
             color: #fbbf24;
             background-color: #2e2414;
@@ -354,80 +414,83 @@
         .item-agotado { border-color: #6b2727; }
         .item-stock-bajo { border-color: #7c5318; }
 
-        .buscador { margin-bottom: 14px; }
+        .buscador { margin-bottom: 14px; min-width: 0; }
         .buscador input { width: 100%; }
-        .mensaje-vacio { color: #94a3b8; font-size: 13.5px; padding: 8px 0; }
+        .mensaje-vacio { color: #94a3b8; font-size: 13px; padding: 8px 0; }
 
         .resumen {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
+            gap: 8px;
             margin-bottom: 14px;
         }
 
-        @media (min-width: 768px) {
+        @media (min-width: 640px) {
             .resumen {
-                grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 10px;
             }
         }
 
         .tarjeta-resumen {
-            background-color: #171b1f;
-            border: 1px solid #2a3036;
+            background-color: #15191d;
+            border: 1px solid #282f36;
             border-radius: 10px;
-            padding: 11px 12px;
-            font-size: 11.5px;
+            padding: 10px;
+            font-size: 11px;
             color: #94a3b8;
             min-width: 0;
+            overflow-wrap: break-word;
         }
 
         .tarjeta-resumen strong {
             display: block;
-            font-size: 16px;
+            font-size: 15px;
             color: #1db954;
             margin-top: 4px;
-            word-break: break-word;
+            overflow-wrap: anywhere;
         }
 
         @media (min-width: 768px) {
-            .tarjeta-resumen strong { font-size: 18px; }
+            .tarjeta-resumen strong { font-size: 17px; }
         }
 
         .tarjeta-resumen.destacada strong { color: #38bdf8; }
         .tarjeta-resumen.alerta strong { color: #fbbf24; }
 
         .input-cantidad {
-            width: 58px;
-            padding: 6px 8px;
+            width: 54px;
+            padding: 6px 6px;
             font-size: 12px;
             text-align: center;
         }
 
         .num-producto { color: #1db954; font-weight: bold; }
         .codigo-producto {
-            font-size: 11px;
-            color: #94a3b8;
-            background-color: #15181b;
+            font-size: 10.5px;
+            color: #cbd5e1;
+            background-color: #14181c;
             border: 1px solid #2b3137;
             border-radius: 5px;
             padding: 2px 6px;
+            overflow-wrap: anywhere;
         }
 
         .barra-herramientas {
             display: flex;
-            gap: 7px;
+            gap: 6px;
             margin-top: 10px;
             flex-wrap: wrap;
         }
 
         .btn-ordenar {
-            background-color: #23282d;
+            background-color: #23282e;
             color: #e2e8f0;
-            border: 1px solid #30363d;
+            border: 1px solid #323942;
         }
 
         .btn-respaldo {
-            background-color: #1b2736;
+            background-color: #1a2634;
             color: #38bdf8;
             border: 1px solid #2d3f54;
         }
@@ -439,6 +502,7 @@
         .seccion-historial {
             padding: 14px;
             border-radius: 12px;
+            min-width: 0;
         }
 
         @media (min-width: 768px) {
@@ -451,25 +515,33 @@
             }
         }
 
-        .seccion-carrito { background-color: #19211d; border: 1px solid #2a4434; }
-        .seccion-caja { background-color: #172026; border: 1px solid #293b47; }
-        .seccion-ticket { background-color: #18202a; border: 1px solid #2c3b4d; }
-        .seccion-devolucion { background-color: #221b1c; border: 1px solid #45292c; }
-        .seccion-historial { background-color: #1a1f24; border: 1px solid #282e35; }
+        .seccion-carrito { background-color: #16201b; border: 1px solid #274233; }
+        .seccion-caja { background-color: #161f26; border: 1px solid #273947; }
+        .seccion-ticket { background-color: #171f29; border: 1px solid #2b3a4c; }
+        .seccion-devolucion { background-color: #211a1b; border: 1px solid #44282b; }
+        .seccion-historial { background-color: #181d22; border: 1px solid #262c33; }
 
         .cabecera-carrito, .cabecera-caja, .cabecera-ticket, .cabecera-historial {
             display: flex;
             justify-content: space-between;
-            align-items: center;
+            align-items: flex-start;
             flex-wrap: wrap;
             gap: 10px;
             margin-bottom: 12px;
         }
 
-        .cabecera-carrito h2 { font-size: 17px; color: #f59e0b; margin: 0 0 4px 0; }
-        .cabecera-caja h2, .cabecera-ticket h2 { font-size: 17px; color: #38bdf8; margin: 0 0 4px 0; }
-        .cabecera-devolucion h2 { font-size: 17px; color: #fb7185; margin: 0 0 4px 0; }
-        .cabecera-historial h2 { font-size: 17px; color: #1db954; margin: 0 0 4px 0; }
+        .cabecera-carrito > div,
+        .cabecera-caja > div,
+        .cabecera-ticket > div,
+        .cabecera-historial > div {
+            min-width: 0;
+            flex: 1 1 180px;
+        }
+
+        .cabecera-carrito h2 { font-size: 16.5px; color: #f59e0b; margin: 0 0 4px 0; overflow-wrap: break-word; }
+        .cabecera-caja h2, .cabecera-ticket h2 { font-size: 16.5px; color: #38bdf8; margin: 0 0 4px 0; overflow-wrap: break-word; }
+        .cabecera-devolucion h2 { font-size: 16.5px; color: #fb7185; margin: 0 0 4px 0; overflow-wrap: break-word; }
+        .cabecera-historial h2 { font-size: 16.5px; color: #1db954; margin: 0 0 4px 0; overflow-wrap: break-word; }
 
         .controles-cobro {
             display: flex;
@@ -481,6 +553,7 @@
             border-top: 1px dashed #2b4535;
             font-size: 12.5px;
             color: #e2e8f0;
+            min-width: 0;
         }
 
         .controles-cobro label {
@@ -488,14 +561,17 @@
             align-items: center;
             gap: 6px;
             flex-wrap: wrap;
+            min-width: 0;
+            max-width: 100%;
         }
 
         .controles-cobro input[type="checkbox"] {
             width: auto;
+            flex-shrink: 0;
         }
 
         .input-cobro { width: 105px; padding: 7px 9px; font-size: 13px; }
-        .input-pago-corto { width: 140px; padding: 7px 9px; font-size: 12px; }
+        .input-pago-corto { width: 135px; padding: 7px 9px; font-size: 12px; }
 
         .config-pago-box {
             display: none;
@@ -509,6 +585,8 @@
             border: 1px solid #283f31;
             border-radius: 8px;
             font-size: 12px;
+            min-width: 0;
+            overflow-wrap: break-word;
         }
 
         .config-pago-box.abierto { display: flex; }
@@ -517,8 +595,8 @@
             width: 100%;
             margin-top: 12px;
             display: grid;
-            grid-template-columns: 1fr;
-            gap: 12px;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 10px;
         }
 
         .tarjeta-qr-metodo {
@@ -530,14 +608,15 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
+            min-width: 0;
         }
 
         .tarjeta-qr-metodo.activo { border-color: #1db954; background-color: #13211a; }
-        .info-pago-digital { font-size: 12.5px; color: #e2e8f0; line-height: 1.5; }
+        .info-pago-digital { font-size: 12.5px; color: #e2e8f0; line-height: 1.5; min-width: 0; overflow-wrap: anywhere; }
 
         .badge-tarjeta {
-            width: 68px;
-            height: 68px;
+            width: 64px;
+            height: 64px;
             border-radius: 8px;
             border: 1px solid #38bdf8;
             background-color: #101720;
@@ -553,8 +632,8 @@
         }
 
         .qr-pago-img {
-            width: 76px;
-            height: 76px;
+            width: 72px;
+            height: 72px;
             object-fit: contain;
             background-color: #fff;
             padding: 4px;
@@ -565,12 +644,13 @@
 
         .resumen-cobro-detalle {
             width: 100%;
-            font-size: 12.5px;
+            font-size: 12px;
             color: #cbd5e1;
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
             margin-bottom: 6px;
+            overflow-wrap: break-word;
         }
 
         .vuelto-ok { color: #4ade80; font-weight: bold; }
@@ -585,7 +665,7 @@
             margin-top: 12px;
             padding-top: 12px;
             border-top: 1px solid #2b4535;
-            font-size: 15.5px;
+            font-size: 15px;
             font-weight: bold;
         }
 
@@ -599,10 +679,11 @@
             border-radius: 8px;
             color: #e2e8f0;
             font-family: "Courier New", Courier, monospace;
-            font-size: 12px;
+            font-size: 11.5px;
             line-height: 1.5;
             white-space: pre-wrap;
             overflow-x: auto;
+            max-width: 100%;
         }
 
         .formulario-devolucion {
@@ -610,6 +691,10 @@
             gap: 10px;
             flex-wrap: wrap;
             align-items: center;
+        }
+
+        .formulario-devolucion select {
+            flex: 1 1 200px;
         }
 
         .btn-devolucion { background-color: #fb7185; color: #000; }
@@ -621,15 +706,16 @@
         }
 
         #lista-historial li.fila-historial {
-            font-size: 12.5px;
+            font-size: 12px;
             padding: 8px 10px;
-            background-color: #161a1e;
-            border: 1px solid #262b30;
+            background-color: #15191d;
+            border: 1px solid #252b32;
             border-radius: 8px;
             margin-bottom: 6px;
             display: flex;
             flex-direction: column;
             gap: 4px;
+            overflow-wrap: anywhere;
         }
 
         @media (min-width: 640px) {
@@ -643,35 +729,35 @@
         .mov-venta { color: #f87171; font-weight: bold; }
         .mov-reposicion { color: #4ade80; font-weight: bold; }
         .mov-info { color: #60a5fa; font-weight: bold; }
-        .mov-fecha { color: #94a3b8; font-size: 11.5px; }
+        .mov-fecha { color: #94a3b8; font-size: 11px; flex-shrink: 0; }
     </style>
 </head>
 <body>
     <div class="contenedor-app">
         <header class="encabezado-sistema">
-            <div>
+            <div class="encabezado-texto">
                 <h1>POS & Inventario — Andreo At</h1>
                 <p class="descripcion-sistema">
-                    Gestiona productos, stock, pagos y caja. Configura Supabase en <strong>Nube</strong> para sincronizar PC, celular y web publicada.
+                    Control de stock conectado con tu tienda principal, alertas de stock mínimo, carrito con IGV y vuelto, Yape/Plin/Tarjeta, cierre de caja y respaldo CSV/JSON.
                 </p>
                 <div class="estado-sync" id="estado-sync">
-                    Modo local (este dispositivo). Usa <strong>Nube</strong> para sincronizar PC, celular y web publicada.
+                    Modo local (este dispositivo). Configura <strong>Nube</strong> para sincronizar PC, celular y web publicada.
                 </div>
             </div>
-            <div class="acciones">
+            <div class="botones-encabezado">
                 <button type="button" class="btn-reponer" onclick="window.location.href='index.html'">Ver tienda</button>
                 <button type="button" class="btn-respaldo" onclick="sincronizarNubeManual()">Sincronizar nube</button>
                 <button type="button" class="btn-ordenar" onclick="alternarConfigNube()">Nube</button>
                 <a href="#seccion-carrito">
-                    <button type="button" class="btn-ir-carrito" id="btn-acceso-carrito">Carrito (0)</button>
+                    <button type="button" class="btn-ir-carrito" id="btn-acceso-carrito">Ir al carrito (0)</button>
                 </a>
             </div>
         </header>
 
         <div class="config-pago-box" id="config-nube-box" style="margin-bottom:14px;">
             <span style="width:100%;"><strong>Sincronización en la nube (Supabase REST):</strong> pega tu URL y clave anon para compartir el catálogo en PC, teléfono y web publicada.</span>
-            <input type="text" id="nube-url" class="input-pago-corto" style="flex:1; min-width:210px;" placeholder="https://TU-PROYECTO.supabase.co" oninput="guardarConfigNube()">
-            <input type="text" id="nube-key" class="input-pago-corto" style="flex:1; min-width:210px;" placeholder="Supabase anon key" oninput="guardarConfigNube()">
+            <input type="text" id="nube-url" class="input-pago-corto" style="flex:1 1 200px;" placeholder="https://TU-PROYECTO.supabase.co" oninput="guardarConfigNube()">
+            <input type="text" id="nube-key" class="input-pago-corto" style="flex:1 1 200px;" placeholder="Supabase anon key" oninput="guardarConfigNube()">
             <button type="button" class="btn-reponer" onclick="subirInventarioNube()">Subir ahora</button>
             <button type="button" class="btn-respaldo" onclick="descargarInventarioNube()">Bajar ahora</button>
         </div>
@@ -686,7 +772,7 @@
                 <section class="bloque-seccion" aria-label="Inventario">
                     <h2 class="subtitulo-bloque">Catálogo y stock</h2>
                     <p class="ayuda-bloque">
-                        Agrega productos o sube fotos: se guardan en este dispositivo y se suben a la nube si está configurada.
+                        Agrega productos o sube fotos: se guardan automáticamente para tu tienda principal.
                     </p>
 
                     <div id="resumen-inventario" class="resumen"></div>
@@ -701,11 +787,11 @@
                     </div>
 
                     <div class="buscador">
-                        <input type="text" id="buscar-producto" placeholder="Buscar por nombre, categoría o código (PRD-1001)..." oninput="renderizarInventario()">
+                        <input type="text" id="buscar-producto" placeholder="Buscar por nombre, categoría o código (ej. PRD-1001)..." oninput="renderizarInventario()">
                         <div class="barra-herramientas">
-                            <button type="button" class="btn-ordenar" onclick="ordenarPorNombre()">A-Z</button>
+                            <button type="button" class="btn-ordenar" onclick="ordenarPorNombre()">Ordenar A-Z</button>
                             <button type="button" class="btn-ordenar" onclick="ordenarPorStock()">Menor stock</button>
-                            <button type="button" class="btn-respaldo" onclick="exportarCSV()">CSV</button>
+                            <button type="button" class="btn-respaldo" onclick="exportarCSV()">Exportar CSV</button>
                             <button type="button" class="btn-respaldo" onclick="exportarRespaldoJSON()">Respaldar JSON</button>
                             <button type="button" class="btn-respaldo" onclick="document.getElementById('input-restaurar').click()">Restaurar JSON</button>
                             <input type="file" id="input-restaurar" accept=".json" style="display: none;" onchange="restaurarRespaldoJSON(event)">
@@ -726,7 +812,7 @@
                     <div class="formulario-devolucion">
                         <select id="dev-producto"></select>
                         <input type="number" id="dev-cantidad" class="input-cantidad" min="1" value="1" placeholder="Cant.">
-                        <input type="text" id="dev-motivo" style="flex:1; min-width:170px;" placeholder="Motivo (ej. Cambio de talla)">
+                        <input type="text" id="dev-motivo" style="flex:1 1 170px;" placeholder="Motivo (ej. Cambio de talla)">
                         <button type="button" class="btn-devolucion" onclick="registrarDevolucion()">Registrar devolución</button>
                     </div>
                 </section>
@@ -748,11 +834,11 @@
                     <div class="cabecera-carrito">
                         <div>
                             <h2>Carrito de compras</h2>
-                            <p class="ayuda-bloque">Revisa cantidades, método de pago, IGV y vuelto.</p>
+                            <p class="ayuda-bloque">Revisa cantidades, método de pago, IGV y vuelto antes de finalizar la venta.</p>
                         </div>
                         <div class="acciones">
-                            <button type="button" class="btn-ordenar" onclick="alternarConfigPago()">Config. Yape/Plin</button>
-                            <button type="button" class="btn-eliminar" onclick="vaciarCarrito()">Vaciar</button>
+                            <button type="button" class="btn-ordenar" onclick="alternarConfigPago()">Configurar Yape / Plin</button>
+                            <button type="button" class="btn-eliminar" onclick="vaciarCarrito()">Vaciar carrito</button>
                         </div>
                     </div>
 
@@ -771,11 +857,11 @@
 
                         <label>
                             <input type="checkbox" id="incluir-igv" checked onchange="renderizarCarrito()">
-                            IGV (18%)
+                            Desglosar IGV (18%)
                         </label>
 
                         <label id="bloque-monto-recibido">
-                            Recibido (S/):
+                            Monto recibido (S/):
                             <input type="number" id="monto-recibido" class="input-cobro" min="0" step="0.01" placeholder="0.00" oninput="renderizarCarrito()">
                         </label>
 
@@ -807,8 +893,8 @@
                 <section class="seccion-caja" id="seccion-caja" aria-label="Cierre y resumen de caja">
                     <div class="cabecera-caja">
                         <div>
-                            <h2>Caja del día</h2>
-                            <p class="ayuda-bloque">Ventas de hoy por método de pago.</p>
+                            <h2>Resumen y cierre de caja (Hoy)</h2>
+                            <p class="ayuda-bloque">Consolida las ventas del día por método de pago y registra el corte de turno en el historial.</p>
                         </div>
                         <button type="button" class="btn-respaldo" onclick="cerrarTurnoCaja()">Cerrar turno</button>
                     </div>
@@ -1108,7 +1194,7 @@
         let inventarioCrudo = inventarioGuardado
             ? JSON.parse(inventarioGuardado)
             : [
-                { id: "PRD-1001", producto: "Polera Oversize Urban Essential", categoria: "Poleras", stock: 4, minimo: 3, precio: 69.90, tallas: ["S", "M", "L", "XL"], imagen: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80" },
+                { id: "PRD-1001", producto: "Polera Oversize Urban Essential", categoria: "Poleras", stock: 2, minimo: 3, precio: 69.90, tallas: ["S", "M", "L", "XL"], imagen: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80" },
                 { id: "PRD-1002", producto: "Casaca Denim Vintage Lavada", categoria: "Casacas", stock: 8, minimo: 3, precio: 119.00, tallas: ["M", "L", "XL"], imagen: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=600&q=80" },
                 { id: "PRD-1003", producto: "Polo Boxy Fit Algodón Pima", categoria: "Polos", stock: 12, minimo: 3, precio: 45.00, tallas: ["S", "M", "L"], imagen: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80" }
               ];
@@ -1254,7 +1340,7 @@
             let btn = document.getElementById("btn-acceso-carrito");
             if (!btn) return;
             let totalItems = carrito.reduce(function(acc, item) { return acc + (item.cantidad || 0); }, 0);
-            btn.textContent = "Carrito (" + totalItems + ")";
+            btn.textContent = "Ir al carrito (" + totalItems + ")";
         }
 
         function generarNuevoIdProducto() {
@@ -1616,7 +1702,7 @@
             if (bloqueTarjeta) bloqueTarjeta.style.display = metodoPago === "Tarjeta" ? "inline-flex" : "none";
 
             if (carrito.length === 0) {
-                contenedor.innerHTML = "<p class='mensaje-vacio'>El carrito está vacío. Usa <strong>+ Carrito</strong> en cualquier producto.</p>";
+                contenedor.innerHTML = "<p class='mensaje-vacio'>El carrito está vacío. Usa <strong>+ Carrito</strong> o <strong>Ir al carrito</strong> en cualquier producto.</p>";
                 zonaTotal.innerHTML = "";
                 actualizarCajaPagoDigital(0);
                 return;
@@ -1865,7 +1951,7 @@
 
             if (bannerAlerta && textoAlerta) {
                 if (alertasStock > 0) {
-                    textoAlerta.innerHTML = "<strong>Alerta:</strong> " + alertasStock + (alertasStock === 1 ? " producto con stock bajo/agotado." : " productos con stock bajo/agotado.");
+                    textoAlerta.innerHTML = "<strong>Alerta de inventario:</strong> " + alertasStock + (alertasStock === 1 ? " producto está en o por debajo de su stock mínimo." : " productos están en o por debajo de su stock mínimo.");
                     bannerAlerta.classList.add("visible");
                 } else {
                     bannerAlerta.classList.remove("visible");
@@ -1875,8 +1961,8 @@
             if (resumen) {
                 resumen.innerHTML =
                     "<div class='tarjeta-resumen'>Productos<strong>" + inventario.length + "</strong></div>" +
-                    "<div class='tarjeta-resumen'>Unidades<strong>" + totalUnidades + "</strong></div>" +
-                    "<div class='tarjeta-resumen" + (alertasStock > 0 ? " alerta" : "") + "'>Stock bajo<strong>" + alertasStock + "</strong></div>" +
+                    "<div class='tarjeta-resumen'>Unidades totales<strong>" + totalUnidades + "</strong></div>" +
+                    "<div class='tarjeta-resumen" + (alertasStock > 0 ? " alerta" : "") + "'>Stock bajo / agotado<strong>" + alertasStock + "</strong></div>" +
                     "<div class='tarjeta-resumen'>Valor total<strong>S/ " + valorTotal.toFixed(2) + "</strong></div>";
             }
 
@@ -1910,7 +1996,7 @@
 
                 let etiquetaEstado = agotado
                     ? " <span class='sin-stock'>(Sin stock)</span>"
-                    : (stockBajo ? " <span class='stock-bajo-badge'>Stock bajo</span>" : "");
+                    : (stockBajo ? " <span class='stock-bajo-badge'>Stock bajo (mín. " + minStock + ")</span>" : "");
 
                 let htmlImagen = prodObj.imagen
                     ? "<img src='" + prodObj.imagen + "' alt='" + prodObj.producto + "' class='miniatura-producto'>"
@@ -1927,13 +2013,13 @@
                                 "<span class='codigo-producto'>" + (prodObj.categoria || "General") + "</span>" +
                                 etiquetaEstado +
                             "</span>" +
-                            "<span class='linea-meta'>Stock: <strong>" + prodObj.stock + "</strong> (Mín: " + minStock + ") | <strong>S/ " + precioUnitario.toFixed(2) + "</strong></span>" +
+                            "<span class='linea-meta'>Stock: <strong>" + prodObj.stock + "</strong> (Mín: " + minStock + ") | Precio: <strong>S/ " + precioUnitario.toFixed(2) + "</strong></span>" +
                         "</span>" +
                     "</span>" +
                     "<div class='panel-acciones-prod'>" +
                         "<div class='acciones'>" +
                             "<button type='button' class='btn-carrito' onclick='agregarAlCarrito(" + i + ", false)'" + (agotado ? " disabled" : "") + ">+ Carrito</button>" +
-                            "<button type='button' class='btn-ir-carrito' onclick='agregarAlCarrito(" + i + ", true)'" + (agotado ? " disabled" : "") + ">Ir</button>" +
+                            "<button type='button' class='btn-ir-carrito' onclick='agregarAlCarrito(" + i + ", true)'" + (agotado ? " disabled" : "") + ">Ir al carrito</button>" +
                             "<button type='button' class='btn-vender' onclick='venderProducto(" + i + ", 1)'>-1</button>" +
                             "<button type='button' class='btn-reponer' onclick='reponerProducto(" + i + ", 1)'>+1</button>" +
                         "</div>" +
@@ -1941,7 +2027,7 @@
                             "<input type='number' id='cant-" + i + "' class='input-cantidad' min='1' value='1'>" +
                             "<button type='button' class='btn-vender' onclick='venderProducto(" + i + ", obtenerCantidadFila(" + i + "))'>Vender</button>" +
                             "<button type='button' class='btn-reponer' onclick='reponerProducto(" + i + ", obtenerCantidadFila(" + i + "))'>Reponer</button>" +
-                            "<button type='button' class='btn-imagen' onclick='abrirSelectorImagen(" + i + ")'>Foto</button>" +
+                            "<button type='button' class='btn-imagen' onclick='abrirSelectorImagen(" + i + ")'>Imagen</button>" +
                             "<button type='button' class='btn-editar' onclick='editarNombre(" + i + ")'>Nombre</button>" +
                             "<button type='button' class='btn-editar' onclick='editarPrecio(" + i + ")'>Precio</button>" +
                             "<button type='button' class='btn-eliminar' onclick='eliminarProducto(" + i + ")'>Eliminar</button>" +
