@@ -796,7 +796,6 @@
                             <button type="button" class="btn-respaldo" onclick="document.getElementById('input-restaurar').click()">Restaurar JSON</button>
                             <input type="file" id="input-restaurar" accept=".json" style="display: none;" onchange="restaurarRespaldoJSON(event)">
                             <input type="file" id="input-imagen-producto" accept="image/*" style="display: none;" onchange="procesarImagenProducto(event)">
-                            <input type="file" id="input-variante-archivo" accept="image/*" style="display: none;" onchange="procesarArchivoVariante(event)">
                         </div>
                     </div>
 
@@ -1176,16 +1175,6 @@
                 let minVal = (item.minimo !== undefined && item.minimo !== null && !isNaN(Number(item.minimo)))
                     ? Number(item.minimo)
                     : STOCK_MINIMO_DEFECTO;
-                let imgPrincipal = item.imagen || item.image || "";
-                let variantes = Array.isArray(item.variantes) && item.variantes.length
-                    ? item.variantes.map(function(v, vIdx) {
-                        return {
-                            color: (v && v.color) ? String(v.color) : ("Color " + (vIdx + 1)),
-                            imagen: (v && v.imagen) ? String(v.imagen) : imgPrincipal
-                        };
-                    })
-                    : (imgPrincipal ? [{ color: "Clásico", imagen: imgPrincipal }] : []);
-
                 return {
                     id: item.id || ("PRD-" + (1001 + idx)),
                     producto: item.producto || item.name || "Producto",
@@ -1194,8 +1183,7 @@
                     minimo: minVal < 0 ? 0 : minVal,
                     precio: Number(item.precio ?? item.price) || 0,
                     tallas: Array.isArray(item.tallas) && item.tallas.length ? item.tallas : (item.sizes || ["S", "M", "L", "XL"]),
-                    imagen: imgPrincipal,
-                    variantes: variantes,
+                    imagen: item.imagen || item.image || "",
                     resenas: Array.isArray(item.resenas) ? item.resenas : (item.reviews || [])
                 };
             });
@@ -1213,12 +1201,7 @@
                     minimo: 3,
                     precio: 69.90,
                     tallas: ["S", "M", "L", "XL"],
-                    imagen: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80",
-                    variantes: [
-                        { color: "Gris", imagen: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80" },
-                        { color: "Negro", imagen: "https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=600&q=80" },
-                        { color: "Beige", imagen: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=600&q=80" }
-                    ]
+                    imagen: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80"
                 },
                 {
                     id: "PRD-1002",
@@ -1228,11 +1211,7 @@
                     minimo: 3,
                     precio: 119.00,
                     tallas: ["M", "L", "XL"],
-                    imagen: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=600&q=80",
-                    variantes: [
-                        { color: "Azul Denim", imagen: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=600&q=80" },
-                        { color: "Negro", imagen: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80" }
-                    ]
+                    imagen: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=600&q=80"
                 },
                 {
                     id: "PRD-1003",
@@ -1242,19 +1221,13 @@
                     minimo: 3,
                     precio: 45.00,
                     tallas: ["S", "M", "L"],
-                    imagen: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80",
-                    variantes: [
-                        { color: "Blanco", imagen: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80" },
-                        { color: "Negro", imagen: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=600&q=80" }
-                    ]
+                    imagen: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80"
                 }
               ];
 
         let inventario = normalizarInventario(inventarioCrudo);
         let carrito = [];
         let indiceProductoImagen = null;
-        let indiceVariantePendiente = null;
-        let colorVariantePendiente = "";
 
         let datosPagoGuardados = localStorage.getItem("mi_datos_pago");
         let datosPago = datosPagoGuardados
@@ -1429,11 +1402,6 @@
             let lector = new FileReader();
             lector.onload = function(e) {
                 item.imagen = e.target.result;
-                if (!Array.isArray(item.variantes) || item.variantes.length === 0) {
-                    item.variantes = [{ color: "Clásico", imagen: e.target.result }];
-                } else {
-                    item.variantes[0].imagen = e.target.result;
-                }
                 registrarMovimiento("Edición", "[" + item.id + "] Imagen actualizada para " + item.producto);
                 guardarInventario();
                 renderizarInventario();
@@ -1441,66 +1409,6 @@
                 indiceProductoImagen = null;
             };
             lector.readAsDataURL(archivo);
-        }
-
-        function agregarVarianteColor(indice) {
-            let item = inventario[indice];
-            if (!item) return;
-
-            let color = prompt("Nombre del color o foto (ej. Negro, Beige, Rojo):");
-            if (color === null || color.trim() === "") return;
-
-            let subirArchivo = confirm("¿Quieres subir una foto desde tu archivo/galería?\n\n• Aceptar = Subir archivo\n• Cancelar = Pegar URL");
-            if (subirArchivo) {
-                indiceVariantePendiente = indice;
-                colorVariantePendiente = color.trim();
-                let inp = document.getElementById("input-variante-archivo");
-                if (inp) {
-                    inp.value = "";
-                    inp.click();
-                }
-                return;
-            }
-
-            let urlFoto = prompt("Pega la URL de la foto para el color " + color.trim() + ":");
-            if (urlFoto === null || urlFoto.trim() === "") return;
-
-            guardarNuevaVariante(indice, color.trim(), urlFoto.trim());
-        }
-
-        function procesarArchivoVariante(evento) {
-            let archivo = evento.target.files[0];
-            if (!archivo || indiceVariantePendiente === null) return;
-            if (archivo.size > 1.5 * 1024 * 1024) {
-                alert("Elige una imagen de menos de 1.5 MB.");
-                return;
-            }
-            let lector = new FileReader();
-            lector.onload = function(e) {
-                guardarNuevaVariante(indiceVariantePendiente, colorVariantePendiente || "Color", e.target.result);
-                indiceVariantePendiente = null;
-                colorVariantePendiente = "";
-            };
-            lector.readAsDataURL(archivo);
-        }
-
-        function guardarNuevaVariante(indice, color, imagenUrl) {
-            let item = inventario[indice];
-            if (!item) return;
-            if (!Array.isArray(item.variantes)) item.variantes = [];
-
-            item.variantes.push({
-                color: color,
-                imagen: imagenUrl
-            });
-
-            if (!item.imagen) {
-                item.imagen = imagenUrl;
-            }
-
-            registrarMovimiento("Edición", "[" + item.id + "] Color agregado: " + color + " (" + item.variantes.length + " colores/fotos)");
-            guardarInventario();
-            renderizarInventario();
         }
 
         function venderProducto(indice, cantidad) {
@@ -2030,7 +1938,6 @@
                 precio: precio,
                 tallas: ["S", "M", "L", "XL"],
                 imagen: "",
-                variantes: [],
                 resenas: []
             });
 
@@ -2108,7 +2015,6 @@
                 let minStock = prodObj.minimo !== undefined ? prodObj.minimo : STOCK_MINIMO_DEFECTO;
                 let agotado = prodObj.stock === 0;
                 let stockBajo = !agotado && prodObj.stock <= minStock;
-                let cantColores = Array.isArray(prodObj.variantes) ? prodObj.variantes.length : 0;
 
                 let clasesFila = ["fila-producto"];
                 if (agotado) clasesFila.push("item-agotado");
@@ -2131,7 +2037,6 @@
                                 "<span class='codigo-producto'>" + prodObj.id + "</span> " +
                                 "<strong>" + prodObj.producto + "</strong> " +
                                 "<span class='codigo-producto'>" + (prodObj.categoria || "General") + "</span>" +
-                                (cantColores > 0 ? "<span class='codigo-producto'>" + cantColores + " colores</span>" : "") +
                                 etiquetaEstado +
                             "</span>" +
                             "<span class='linea-meta'>Stock: <strong>" + prodObj.stock + "</strong> (Mín: " + minStock + ") | Precio: <strong>S/ " + precioUnitario.toFixed(2) + "</strong></span>" +
@@ -2149,7 +2054,6 @@
                             "<button type='button' class='btn-vender' onclick='venderProducto(" + i + ", obtenerCantidadFila(" + i + "))'>Vender</button>" +
                             "<button type='button' class='btn-reponer' onclick='reponerProducto(" + i + ", obtenerCantidadFila(" + i + "))'>Reponer</button>" +
                             "<button type='button' class='btn-imagen' onclick='abrirSelectorImagen(" + i + ")'>Imagen</button>" +
-                            "<button type='button' class='btn-imagen' onclick='agregarVarianteColor(" + i + ")'>+ Color / Foto</button>" +
                             "<button type='button' class='btn-editar' onclick='editarNombre(" + i + ")'>Nombre</button>" +
                             "<button type='button' class='btn-editar' onclick='editarPrecio(" + i + ")'>Precio</button>" +
                             "<button type='button' class='btn-eliminar' onclick='eliminarProducto(" + i + ")'>Eliminar</button>" +
