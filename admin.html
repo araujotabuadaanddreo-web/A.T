@@ -268,7 +268,6 @@
             margin: 0;
         }
 
-        /* FILA DE PRODUCTO: ARRIBA FOTOS + DATOS, ABAJO BOTONES */
         li.fila-producto {
             display: flex;
             flex-direction: column;
@@ -416,7 +415,6 @@
             overflow-wrap: anywhere;
         }
 
-        /* PARTE INFERIOR: BOTONES ORDENADOS */
         .panel-acciones-prod {
             display: flex;
             flex-direction: column;
@@ -816,7 +814,7 @@
                 <section class="bloque-seccion" aria-label="Inventario">
                     <h2 class="subtitulo-bloque">Catálogo y stock</h2>
                     <p class="ayuda-bloque">
-                        Agrega productos o sube fotos y colores: se guardan automáticamente para tu tienda principal.
+                        Agrega productos o sube fotos y colores directamente desde aquí.
                     </p>
 
                     <div id="resumen-inventario" class="resumen"></div>
@@ -1521,11 +1519,7 @@
             if (!inventario[indice]) return;
             let nombreColor = prompt("Nombre del color para esta imagen (ej. Negro, Verde, Beige, Azul):");
             if (nombreColor === null) return;
-            let limpio = nombreColor.trim();
-            if (!limpio) {
-                alert("Escribe un nombre de color válido.");
-                return;
-            }
+            let limpio = nombreColor.trim() || "Extra";
             indiceProductoColor = indice;
             nombreColorPendiente = limpio;
             let inputColorImg = document.getElementById("input-imagen-color-admin");
@@ -1544,10 +1538,12 @@
             let lector = new FileReader();
             lector.onload = async function(e) {
                 let fotoLista = await comprimirImagenDataUrl(e.target.result, 700, 0.78);
-                let colorFinal = nombreColorPendiente || "Color extra";
+                let colorFinal = nombreColorPendiente || "Extra";
 
                 if (!Array.isArray(item.variantesColor) || !item.variantesColor.length) {
-                    item.variantesColor = [{ color: "Clásico", imagen: item.imagen || fotoLista }];
+                    item.variantesColor = item.imagen
+                        ? [{ color: "Principal", imagen: item.imagen }]
+                        : [];
                 }
 
                 item.variantesColor.push({
@@ -1559,7 +1555,7 @@
                     item.imagen = fotoLista;
                 }
 
-                registrarMovimiento("Edición", "[" + item.id + "] Agregado color '" + colorFinal + "' con imagen a " + item.producto);
+                registrarMovimiento("Edición", "[" + item.id + "] Agregada imagen '" + colorFinal + "' en admin para " + item.producto);
                 indiceProductoColor = null;
                 nombreColorPendiente = "";
                 guardarInventario();
@@ -2186,7 +2182,6 @@
                     ? " <span class='sin-stock'>(Sin stock)</span>"
                     : (stockBajo ? " <span class='stock-bajo-badge'>Stock bajo (mín. " + minStock + ")</span>" : "");
 
-                /* Tira superior de imágenes: portada + variantes de color + botón agregar */
                 let fotosArriba = [];
                 if (prodObj.imagen) {
                     fotosArriba.push({ color: "Principal", imagen: prodObj.imagen, principal: true });
@@ -2195,7 +2190,8 @@
                 for (let vIdx = 0; vIdx < variantes.length; vIdx++) {
                     let vItem = variantes[vIdx];
                     if (vItem && vItem.imagen) {
-                        fotosArriba.push({ color: vItem.color || ("Color " + (vIdx + 1)), imagen: vItem.imagen, principal: false });
+                        if (vIdx === 0 && prodObj.imagen === vItem.imagen) continue;
+                        fotosArriba.push({ color: vItem.color || ("Extra " + (vIdx + 1)), imagen: vItem.imagen, principal: false });
                     }
                 }
 
